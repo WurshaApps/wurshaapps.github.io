@@ -37,6 +37,20 @@ import { HlComponent } from '../shared/hl.component';
                             </a>
                         }
                     }
+                    <!-- Mac and Windows: the main app's installers, drawn to match the store badges (as on its editions row). -->
+                    @let d = i18n.t().downloads;
+                    @if (main.urls.mac; as url) {
+                        <a class="desktop" [href]="url" rel="noopener">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V15H4zM6 6v7h12V6zM2 16.5h20v.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" /></svg>
+                            <span><small>{{ d.links.mac }}</small>{{ d.columns.mac }}</span>
+                        </a>
+                    }
+                    @if (main.urls.windows; as url) {
+                        <a class="desktop" [href]="url" rel="noopener" [title]="d.winNote">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v6.9L3 18.4zM11.4 12.5H21V21l-9.6-1.4z" /></svg>
+                            <span><small>{{ d.links.windows }}</small>{{ d.columns.windows }}</span>
+                        </a>
+                    }
                 </div>
                 <p class="platforms">{{ t.platforms }}</p>
                 <a class="btn btn--ghost choose" [routerLink]="[]" fragment="editions">{{ t.ctaSecondary }}</a>
@@ -82,6 +96,10 @@ import { HlComponent } from '../shared/hl.component';
         .stores a { display: block; border-radius: 10px; transition: transform 0.15s, filter 0.15s; }
         .stores a:hover { transform: translateY(-2px); filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.35)); }
         .stores img { display: block; width: auto; height: 56px; }
+        .stores .desktop { display: flex; align-items: center; gap: 10px; height: 56px; padding-inline: 14px 18px; border: 1px solid #a6a6a6; border-radius: 10px; background: #000; color: #fff; text-decoration: none; }
+        .desktop svg { flex: none; width: 30px; height: 30px; fill: currentColor; }
+        .desktop span { display: flex; flex-direction: column; font-size: 22px; font-weight: 600; line-height: 1.05; white-space: nowrap; text-align: start; }
+        .desktop small { font-size: 12px; font-weight: 400; letter-spacing: 0.02em; }
         .platforms { margin-top: 18px; color: var(--on-dark-soft); font-size: 14px; }
         .choose { margin-top: 26px; }
 
@@ -91,7 +109,8 @@ import { HlComponent } from '../shared/hl.component';
 
         @media (max-width: 560px) {
             .news { font-size: 14px; }
-            .stores img { height: 48px; }
+            .stores img, .stores .desktop { height: 48px; }
+            .desktop span { font-size: 19px; }
         }
         @media (prefers-reduced-motion: reduce) { .news, .stores a { transition: none; } }
     `,

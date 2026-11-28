@@ -14,14 +14,14 @@
     },
     "hero": {
         "title": "Tanıdığınız *Mushaf*, ətrafındakı hər şeylə birlikdə",
-        "subtitle": "Hər xətm üçün seçə biləcəyiniz 25-dən çox Mushaf, 50-dən çox təfsir və tərcümə kitabı, 200-dən çox qari, canlı Quran radiosu və televiziyası, və əzbər testi bir tətbiqdə. Pulsuz və reklamsız.",
+        "subtitle": "Hər xətm üçün seçə biləcəyiniz 25-dən çox Mushaf, 50-dən çox təfsir və tərcümə kitabı, 200-dən çox qari, canlı Quran radiosu və televiziyası, əzbər testi, qeydlər və işarələmə ilə kitab oxuyucu, və Quranda kök üzrə axtarış bir tətbiqdə. Pulsuz və reklamsız.",
         "cta": "Pulsuz yükləyin",
         "ctaSecondary": "Mushafınızı seçin",
         "platforms": "iPhone, iPad, Android, Mac və Windows üçün.",
         "imageAlt": "Tətbiqdə Mədinə Mushafının qarşı-qarşıya iki səhifəsi",
         "news": {
             "label": "Yeni",
-            "text": "Versiya 38: canlı Quran radiosu və Quran TV, və əzbər testi"
+            "text": "Versiya 39: yeni dizayn, kitab oxuyucu və Quranda kök üzrə axtarış"
         }
     },
     "editions": {

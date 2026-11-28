@@ -14,14 +14,14 @@
     },
     "hero": {
         "title": "The *Mushaf* you know, with everything around it",
-        "subtitle": "25+ Mushafs to choose from for each khatma, 50+ books of tafsir and translation, 200+ reciters, live Quran radio and TV, and a memorization test, in one app. Free, with no ads.",
+        "subtitle": "25+ Mushafs to choose from for each khatma, 50+ books of tafsir and translation, 200+ reciters, live Quran radio and TV, a memorization test, a book reader with highlights and notes, and Quran search by root, in one app. Free, with no ads.",
         "cta": "Download free",
         "ctaSecondary": "Choose your Mushaf",
         "platforms": "For iPhone, iPad, Android, Mac and Windows.",
         "imageAlt": "Two facing pages of the Madina Mushaf in the app",
         "news": {
             "label": "New",
-            "text": "Version 38: live Quran radio and Quran TV, and a memorization test"
+            "text": "Version 39: a new design, a book reader, and Quran search by root"
         }
     },
     "editions": {

@@ -14,14 +14,14 @@
     },
     "hero": {
         "title": "Der *Mushaf*, den du kennst, mit allem, was dazugehört",
-        "subtitle": "Über 25 Mushafs zur Wahl für jede Khatma, über 50 Tafsir- und Übersetzungswerke, über 200 Rezitatoren, Quran-Radio und Quran-TV live und ein Auswendiglern-Test in einer App. Kostenlos und ohne Werbung.",
+        "subtitle": "Über 25 Mushafs zur Wahl für jede Khatma, über 50 Tafsir- und Übersetzungswerke, über 200 Rezitatoren, Quran-Radio und Quran-TV live, ein Auswendiglern-Test, ein Buchleser mit Markierungen und Notizen und die Quransuche nach Wurzel in einer App. Kostenlos und ohne Werbung.",
         "cta": "Kostenlos herunterladen",
         "ctaSecondary": "Wähle deinen Mushaf",
         "platforms": "Für iPhone, iPad, Android, Mac und Windows.",
         "imageAlt": "Zwei gegenüberliegende Seiten des Medina-Mushafs in der App",
         "news": {
             "label": "Neu",
-            "text": "Version 38: Quran-Radio und Quran-TV live, und ein Auswendiglern-Test"
+            "text": "Version 39: neues Design, ein Buchleser und die Quransuche nach Wurzel"
         }
     },
     "editions": {

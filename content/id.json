@@ -14,14 +14,14 @@
     },
     "hero": {
         "title": "*Mushaf* yang Anda kenal, dengan semua yang menyertainya",
-        "subtitle": "25+ mushaf untuk dipilih bagi setiap khatam, 50+ kitab tafsir dan terjemahan, 200+ qari, radio dan TV Al-Qur'an langsung, serta tes hafalan, dalam satu aplikasi. Gratis, tanpa iklan.",
+        "subtitle": "25+ mushaf untuk dipilih bagi setiap khatam, 50+ kitab tafsir dan terjemahan, 200+ qari, radio dan TV Al-Qur'an langsung, tes hafalan, pembaca kitab dengan stabilo dan catatan, serta pencarian Al-Qur'an berdasarkan akar kata, dalam satu aplikasi. Gratis, tanpa iklan.",
         "cta": "Unduh gratis",
         "ctaSecondary": "Pilih Mushaf Anda",
         "platforms": "Untuk iPhone, iPad, Android, Mac, dan Windows.",
         "imageAlt": "Dua halaman Mushaf Madinah yang berhadapan di aplikasi",
         "news": {
             "label": "Baru",
-            "text": "Versi 38: radio dan TV Al-Qur'an langsung, serta tes hafalan"
+            "text": "Versi 39: desain baru, pembaca kitab, dan pencarian Al-Qur'an berdasarkan akar kata"
         }
     },
     "editions": {

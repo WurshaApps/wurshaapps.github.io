@@ -14,14 +14,14 @@
     },
     "hero": {
         "title": "Le *Mushaf* que vous connaissez, et tout ce qui l'accompagne",
-        "subtitle": "Plus de 25 Mushafs à choisir pour chaque khatma, plus de 50 livres de tafsir et de traduction, plus de 200 récitants, la radio et la télévision du Coran en direct, et un test de mémorisation, dans une seule application. Gratuite, sans publicité.",
+        "subtitle": "Plus de 25 Mushafs à choisir pour chaque khatma, plus de 50 livres de tafsir et de traduction, plus de 200 récitants, la radio et la télévision du Coran en direct, un test de mémorisation, un lecteur de livres avec surlignage et notes, et la recherche par racine dans le Coran, dans une seule application. Gratuite, sans publicité.",
         "cta": "Télécharger gratuitement",
         "ctaSecondary": "Choisir votre Mushaf",
         "platforms": "Pour iPhone, iPad, Android, Mac et Windows.",
         "imageAlt": "Deux pages en regard du Mushaf de Médine dans l'application",
         "news": {
             "label": "Nouveau",
-            "text": "Version 38 : radio et télévision du Coran en direct, et un test de mémorisation"
+            "text": "Version 39 : un nouveau design, un lecteur de livres et la recherche par racine dans le Coran"
         }
     },
     "editions": {

@@ -14,14 +14,14 @@
     },
     "hero": {
         "title": "Siz bilgan *Mushaf*, yonida esa kerakli barcha narsa",
-        "subtitle": "Har bir xatm uchun tanlash mumkin bo'lgan 25+ Mushaf, 50+ tafsir va tarjima kitobi, 200+ qori, jonli Qur'on radiosi va televideniyesi hamda yodlash testi, bitta ilovada. Bepul, reklamasiz.",
+        "subtitle": "Har bir xatm uchun tanlash mumkin bo'lgan 25+ Mushaf, 50+ tafsir va tarjima kitobi, 200+ qori, jonli Qur'on radiosi va televideniyesi, yodlash testi, belgilash va eslatmalar bilan kitob o'quvchi hamda Qur'onda o'zak bo'yicha qidiruv, bitta ilovada. Bepul, reklamasiz.",
         "cta": "Bepul yuklab olish",
         "ctaSecondary": "Mushafingizni tanlang",
         "platforms": "iPhone, iPad, Android, Mac va Windows uchun.",
         "imageAlt": "Ilovada Madina Mushafining yonma-yon ikki sahifasi",
         "news": {
             "label": "Yangi",
-            "text": "Versiya 38: jonli Qur'on radiosi va Qur'on TV, hamda yodlash testi"
+            "text": "Versiya 39: yangi dizayn, kitob o'quvchi va Qur'onda o'zak bo'yicha qidiruv"
         }
     },
     "editions": {

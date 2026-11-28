@@ -55,7 +55,8 @@ trimmed of its transparent margin with `magick -trim +repage` so both badges lin
 Apple has no badge for az, fa, hi, ps and uz, Google none for ps: those pages show the English badge. The
 lists of languages that have their own badge are in `badge()` in `src/app/shared/catalog.ts`; update them when
 you add a file. `downloads.links.ios` / `.android` are the badges' alt text. The Mac and Windows buttons
-are drawn in CSS to match the badges (`.desktop` in `src/app/sections/editions.component.ts`).
+are drawn in CSS to match the badges (`.desktop` in `src/app/sections/editions.component.ts`, and the main app's
+in the hero, `src/app/sections/hero.component.ts`).
 
 ## Releases
 

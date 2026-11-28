@@ -2,6 +2,201 @@
     "$schema": "./schemas/blog.schema.json",
     "posts": [
         {
+            "slug": "v39",
+            "version": "39.0.0",
+            "date": "2026-11-28",
+            "text": {
+                "en": {
+                    "title": "A new design… and a deeper journey with books",
+                    "summary": "Quran Holder 39 brings a book reader with highlights, notes and a notebook for each book, Quran search by root, new covers for books and Mushafs, a bottom bar you arrange yourself, and a new design and icon. Still free, with no ads, and offline.",
+                    "image": {
+                        "src": "blog/v39/00-cover.webp",
+                        "alt": "Quran Holder version 39: “A new design… and a deeper journey with books”, with the book reader, root search and new book and Mushaf covers (Arabic)"
+                    },
+                    "sections": [
+                        {
+                            "title": "📚 The book reader",
+                            "intro": "Read tafsir and Quran-sciences books from beginning to end, surah after surah, scrolling or page by page.",
+                            "items": [
+                                "Highlight in five colors",
+                                "Add your notes to the text and to the verse",
+                                "Bookmark places and come back to them",
+                                "A notebook for each book with your highlights, notes and bookmarks, ready to export",
+                                "Search one book, or all your books at once"
+                            ],
+                            "image": {
+                                "src": "blog/v39/01-books.webp",
+                                "alt": "Your journey with the book: Tafsir al-Sa'di with highlights in several colors, a note and a bookmark, next to its notebook (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "🔍 Search the Quran by root",
+                            "intro": "A new search page: type a root and find every word from it in the Mushaf.",
+                            "items": [
+                                "By root, by exact vowel marks, or in the Uthmani script",
+                                "Choose the range: a surah, a juz, a hizb or the whole Quran",
+                                "See the matches in each juz, then move between them in the Mushaf",
+                                "Faster results as you type"
+                            ],
+                            "image": {
+                                "src": "blog/v39/02-search.webp",
+                                "alt": "Root search for صبر: 103 matches in 93 verses, with the matches per juz and the words highlighted in each verse (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "🖼️ New covers for books and Mushafs",
+                            "intro": "Browse the books and Mushafs like the shelves of your own library, with the source of each book.",
+                            "items": [],
+                            "image": {
+                                "src": "blog/v39/03-library.webp",
+                                "alt": "Two shelves of new covers: tafsir books such as Ibn Kathir, al-Sa'di and al-Qurtubi, and Mushafs such as Madina, Shamarly, Tajweed, Warsh and Qalon (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "🎛️ A bottom bar your way",
+                            "intro": "A new bar at the bottom of the page: choose its buttons and arrange them yourself.",
+                            "items": [
+                                "📜 Auto-scroll: the pages move on their own at the speed you choose",
+                                "📖 Page and book: the tafsir or any book next to the Mushaf page in landscape, resized with the divider between them"
+                            ],
+                            "image": {
+                                "src": "blog/v39/04-bar.webp",
+                                "alt": "Customizing the bottom bar, with auto-scroll and a Mushaf page next to its tafsir in landscape (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "🎨 A new design and a new icon",
+                            "intro": "New teal and warm gold colors, a new icon for Quran Holder and its specialized editions, and a new side menu and settings page.",
+                            "items": [],
+                            "image": {
+                                "src": "blog/v39/05-design.webp",
+                                "alt": "The new Quran Holder icon with the Shamarly, Tajweed, Warsh and Qalon icons, and the new side menu and settings (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "✨ And more",
+                            "items": [
+                                "💬 Contact us from inside the app, and get the reply there",
+                                "🔢 Verse numbers by riwaya, as in the printed Mushaf (in the riwayas that support it)",
+                                "Easier Quick jump, with the pages you visited last",
+                                "Easier text size",
+                                "Easier editing and deleting, with undo",
+                                "Faster Quran search and less battery use"
+                            ],
+                            "image": {
+                                "src": "blog/v39/06-more.webp",
+                                "alt": "What's new in version 39: book reader, Quran search, reader bar, auto-scroll, page and book, contact us, verse numbers by riwaya, new design, covers, quick jump, undo and battery (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "🤍 About Quran Holder",
+                            "intro": "A complete Mushaf app with you since 2018: the Madina Mushaf, the Shamarly Mushaf, the color-coded Tajweed Mushaf, and Mushafs in the Warsh and Qalon riwayas, including the Libya Mushaf. Add more than 100 books of tafsir, Quran sciences, qira'at and translations, verse-by-verse recitations by leading reciters, khatmas with their bookmarks and notes, athkar, Quran radio and TV, and the memorization test.",
+                            "items": [
+                                "Completely free",
+                                "No ads",
+                                "Works offline",
+                                "On iPhone, iPad, Android, Mac and Windows"
+                            ]
+                        }
+                    ]
+                },
+                "ar": {
+                    "title": "تصميم جديد… ورحلة أعمق مع الكتب",
+                    "summary": "حامل القرآن 39: قارئ للكتب بالتظليل والملاحظات ودفتر لكل كتاب، والبحث في القرآن بالجذر، وأغلفة جديدة للكتب والمصاحف، وشريط ترتّبه بنفسك، وتصميم جديد وأيقونة جديدة. وما زال مجانيًا، بلا إعلانات، ويعمل دون إنترنت.",
+                    "image": {
+                        "src": "blog/v39/00-cover.webp",
+                        "alt": "الإصدار 39 من حامل القرآن: «تصميم جديد… ورحلة أعمق مع الكتب»، مع قارئ الكتب والبحث بالجذر وأغلفة الكتب والمصاحف الجديدة"
+                    },
+                    "sections": [
+                        {
+                            "title": "📚 قارئ الكتب",
+                            "intro": "اقرأ التفسير وكتب علوم القرآن من أولها إلى آخرها، سورةً بعد سورة، بالتمرير أو صفحةً صفحة.",
+                            "items": [
+                                "ظلّل ما يلفت نظرك بخمسة ألوان",
+                                "علّق على النص وعلى الآية بملاحظاتك",
+                                "ضع علاماتك، وارجع إليها متى شئت",
+                                "دفتر لكل كتاب يجمع تظليلك وملاحظاتك وعلاماتك، وتصدّره بضغطة",
+                                "ابحث في الكتاب، أو في كل كتبك معًا"
+                            ],
+                            "image": {
+                                "src": "blog/v39/01-books.webp",
+                                "alt": "رحلتك مع الكتاب: تفسير السعدي وفيه تظليل بعدة ألوان وملاحظة وعلامة، وبجانبه دفتره"
+                            }
+                        },
+                        {
+                            "title": "🔍 ابحث في القرآن بالجذر",
+                            "intro": "صفحة بحث جديدة: اكتب الجذر، فتجد كل كلماته في المصحف.",
+                            "items": [
+                                "بالجذر، أو بالتشكيل الدقيق، أو بالرسم العثماني",
+                                "حدّد النطاق: سورة أو جزء أو حزب أو القرآن كله",
+                                "شاهد المواضع في كل جزء، ثم تنقّل بينها في المصحف",
+                                "نتائج أسرع وأنت تكتب"
+                            ],
+                            "image": {
+                                "src": "blog/v39/02-search.webp",
+                                "alt": "البحث بالجذر «صبر»: 103 مواضع في 93 آية، مع المواضع في كل جزء والكلمات مظلّلة في كل آية"
+                            }
+                        },
+                        {
+                            "title": "🖼️ أغلفة جديدة للكتب والمصاحف",
+                            "intro": "تصفّح الكتب والمصاحف كما تتصفّح رفوف مكتبتك، مع مصدر كل كتاب.",
+                            "items": [],
+                            "image": {
+                                "src": "blog/v39/03-library.webp",
+                                "alt": "رفّان من الأغلفة الجديدة: كتب التفسير مثل ابن كثير والسعدي والقرطبي، والمصاحف مثل المدينة والشمرلي والتجويد وورش وقالون"
+                            }
+                        },
+                        {
+                            "title": "🎛️ شريطك كما تحب",
+                            "intro": "شريط جديد أسفل الصفحة، تختار أزراره وترتّبها بنفسك.",
+                            "items": [
+                                "📜 القراءة التلقائية: تتحرك الصفحات وحدها بالسرعة التي تختارها",
+                                "📖 صفحة وكتاب: التفسير أو أي كتاب بجانب صفحة المصحف في الوضع الأفقي، وتغيّر حجمهما بالفاصل بينهما"
+                            ],
+                            "image": {
+                                "src": "blog/v39/04-bar.webp",
+                                "alt": "تخصيص الشريط السفلي، مع القراءة التلقائية وصفحة المصحف بجانب التفسير في الوضع الأفقي"
+                            }
+                        },
+                        {
+                            "title": "🎨 تصميم جديد وأيقونة جديدة",
+                            "intro": "ألوان جديدة من الفيروزي والذهبي الدافئ، وأيقونة جديدة لحامل القرآن ومصاحفه المتخصصة، وقائمة جانبية وصفحة إعدادات بتصميم جديد.",
+                            "items": [],
+                            "image": {
+                                "src": "blog/v39/05-design.webp",
+                                "alt": "أيقونة حامل القرآن الجديدة مع أيقونات الشمرلي والتجويد وورش وقالون، والقائمة الجانبية والإعدادات الجديدة"
+                            }
+                        },
+                        {
+                            "title": "✨ ومعها أيضًا",
+                            "items": [
+                                "💬 تواصل مباشر معنا من داخل التطبيق، ويصلك الرد فيه",
+                                "🔢 أرقام الآيات بالرواية كما في المصحف المطبوع، في مصاحف الروايات الداعمة",
+                                "«انتقال سريع» أسهل، مع آخر الصفحات التي زرتها",
+                                "تكبير الخط وتصغيره بسهولة",
+                                "تعديل وحذف أسهل، مع التراجع",
+                                "بحث أسرع في القرآن، واستهلاك أقل للبطارية"
+                            ],
+                            "image": {
+                                "src": "blog/v39/06-more.webp",
+                                "alt": "الجديد في الإصدار 39: قارئ الكتب، والبحث في القرآن، وشريط القارئ، والقراءة التلقائية، وصفحة وكتاب، والتواصل معنا، وأرقام الآيات بالرواية، والتصميم الجديد، والأغلفة، والانتقال السريع، والتراجع، والبطارية"
+                            }
+                        },
+                        {
+                            "title": "🤍 عن حامل القرآن",
+                            "intro": "تطبيق مصحف شامل يرافقكم منذ 2018: مصحف المدينة، ومصحف الشمرلي، ومصحف التجويد الملوّن، ومصاحف برواية ورش ورواية قالون منها مصحف ليبيا، وأكثر من 100 كتاب في التفسير وعلوم القرآن والقراءات والترجمات، وتلاوات كبار القرّاء آيةً آية، وختمات بعلاماتها وملاحظاتها، مع الأذكار وراديو وتلفزيون القرآن واختبار الحفظ.",
+                            "items": [
+                                "مجاني تمامًا",
+                                "بلا إعلانات",
+                                "يعمل دون إنترنت",
+                                "على iPhone و iPad و Android و Mac و Windows"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
             "slug": "recite-test",
             "version": "38.0.0",
             "date": "2026-11-18",
