@@ -200,13 +200,17 @@
         "version": "Version",
         "columns": {
             "mac": "Mac",
-            "windows": "Windows"
+            "windows": "Windows",
+            "linux": "Linux",
+            "ubuntu": "Ubuntu"
         },
         "links": {
             "ios": "App Store",
             "android": "Google Play",
             "mac": "Download .dmg",
-            "windows": "Download .exe"
+            "windows": "Download .exe",
+            "linux": "Download .deb",
+            "flathub": "Flathub"
         },
         "winNote": "Windows 10 and later.",
         "desktopNote": "On Mac or Windows? Download {app}: it has all of this app's Mushafs and features."

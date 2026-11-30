@@ -200,13 +200,17 @@
         "version": "نسخه",
         "columns": {
             "mac": "مک",
-            "windows": "وینډوز"
+            "windows": "وینډوز",
+            "linux": "لینکس",
+            "ubuntu": "اوبونټو"
         },
         "links": {
             "ios": "App Store",
             "android": "Google Play",
             "mac": "‎.dmg ډاونلوډ کړئ",
-            "windows": "‎.exe ډاونلوډ کړئ"
+            "windows": "‎.exe ډاونلوډ کړئ",
+            "linux": "‎.deb ډاونلوډ کړئ",
+            "flathub": "Flathub"
         },
         "winNote": "وینډوز ۱۰ او ورپسې نسخې.",
         "desktopNote": "په مک یا وینډوز؟ {app} ډاونلوډ کړئ: د دې اپلیکیشن ټول مصحفونه او ځانګړتیاوې پکې دي."

@@ -14,7 +14,7 @@ same shape as `en.json` (checked by `npm run check-content`).
 | `library`   | `library`                                   | Four book lists                                                   |
 | `languages` | `library` (languages section)               | Heading and subtitle; names from `locales.ts`                     |
 | `account`   | `account`                                   | Optional account: why to sign in, privacy and deletion links |
-| `downloads` | `editions`, `hero`, `blog`                  | Store badge alt text, Mac/Windows button labels, the blog's version label |
+| `downloads` | `editions`, `hero`, `blog`                  | Store badge alt text, Mac/Windows/Linux button labels, the blog's version label |
 | `footer`    | `footer`                                    | About line, rights, privacy, license and blog links               |
 | `privacy`   | `legal/legal-page.component`, `I18nService` | The privacy policy page `/<lang>/privacy/` and its `<title>`/description |
 | `license`   | `legal/legal-page.component`, `I18nService` | The license page `/<lang>/license/` and its `<title>`/description |
@@ -34,7 +34,7 @@ story:     { title, subtitle, screensNote,
 library:   { title, subtitle, more, groups: [{ title, items: string[] }] }   // 4 groups
 languages: { title, subtitle }
 account:   { title, subtitle, delete }   // the privacy link reuses footer.privacy
-downloads: { version, columns: { mac, windows }, links: { ios, android, mac, windows }, winNote, desktopNote }
+downloads: { version, columns: { mac, windows, linux, ubuntu }, links: { ios, android, mac, windows, linux, flathub }, winNote, desktopNote }
 footer:    { about, rights, privacy, license }
 privacy:   { metaTitle, metaDescription, title, updated, intro,
              sections: [{ title, paragraphs: string[], items: string[] }] }   // same sections in every language
@@ -51,6 +51,8 @@ Notes:
 - `downloads.links.ios` / `.android`: alt text of the store badges (content/README.md "Store badges").
 - `downloads.links.mac` / `.windows` over `downloads.columns.mac` / `.windows`: the two lines of the Mac and Windows
   buttons; `winNote` is the Windows button's tooltip.
+- Linux, on the hero and the main app's row: `links.flathub` over `columns.linux` (Flathub, shown once `apps.json` has
+  `urls.flathub`), then `links.linux` over `columns.ubuntu` (the .deb, shown once it has `urls.linux`).
 - `downloads.desktopNote`: under each specialized edition's badges, pointing Mac and Windows users to the main app;
   must contain `{app}`, which becomes the main app's name linked to its row. `downloads.version` labels the blog posts' version.
 - `hero.title` and every `story.scenes[].title`: `*…*` marks the highlighted phrase (gold).
@@ -58,7 +60,7 @@ Notes:
   `memorize` only exists in the Arabic set (its audio menu is Arabic in every UI language), so non-Arabic
   pages keep its `note`.
 - `story.screensNote`: shown when the screenshots are not in the page's language (empty in en and ar).
-- `editions`: one row per app, each with its promo card and its App Store, Google Play, Mac and Windows buttons;
+- `editions`: one row per app, each with its promo card and its App Store, Google Play, Mac, Windows and Linux buttons;
   there is no download section (`#downloads` is an empty anchor at the top of the editions, for old links).
   The first app in `apps.json` (madina) is the main app, on a dark row with the `mainLabel` badge; the rest sit
   under `specialTitle` / `specialSubtitle`, each listing its Mushafs under `layoutsTitle`.

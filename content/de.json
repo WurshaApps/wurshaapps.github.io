@@ -200,13 +200,17 @@
         "version": "Version",
         "columns": {
             "mac": "Mac",
-            "windows": "Windows"
+            "windows": "Windows",
+            "linux": "Linux",
+            "ubuntu": "Ubuntu"
         },
         "links": {
             "ios": "App Store",
             "android": "Google Play",
             "mac": ".dmg herunterladen",
-            "windows": ".exe herunterladen"
+            "windows": ".exe herunterladen",
+            "linux": ".deb herunterladen",
+            "flathub": "Flathub"
         },
         "winNote": "Ab Windows 10.",
         "desktopNote": "Auf Mac oder Windows? Laden Sie {app}: Es enthält alle Mushafs und Funktionen dieser App."

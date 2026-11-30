@@ -200,13 +200,17 @@
         "version": "Versiya",
         "columns": {
             "mac": "Mac",
-            "windows": "Windows"
+            "windows": "Windows",
+            "linux": "Linux",
+            "ubuntu": "Ubuntu"
         },
         "links": {
             "ios": "App Store",
             "android": "Google Play",
             "mac": ".dmg yuklab olish",
-            "windows": ".exe yuklab olish"
+            "windows": ".exe yuklab olish",
+            "linux": ".deb yuklab olish",
+            "flathub": "Flathub"
         },
         "winNote": "Windows 10 va undan keyingi versiyalar.",
         "desktopNote": "Mac yoki Windowsdami? {app} ni yuklab oling: bu ilovaning barcha Mushaflari va imkoniyatlari unda bor."

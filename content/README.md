@@ -54,14 +54,15 @@ App Store and Google Play links (hero and each edition row) are the stores' offi
 trimmed of its transparent margin with `magick -trim +repage` so both badges line up at the same height).
 Apple has no badge for az, fa, hi, ps and uz, Google none for ps: those pages show the English badge. The
 lists of languages that have their own badge are in `badge()` in `src/app/shared/catalog.ts`; update them when
-you add a file. `downloads.links.ios` / `.android` are the badges' alt text. The Mac and Windows buttons
+you add a file. `downloads.links.ios` / `.android` are the badges' alt text. The Mac, Windows and Linux buttons
 are drawn in CSS to match the badges (`.desktop` in `src/app/sections/editions.component.ts`, and the main app's
 in the hero, `src/app/sections/hero.component.ts`).
 
 ## Releases
 
-`npm run update-links` fetches the newest Mac/Windows downloads from `WurshaApps/QuranHolder_Releases`
-into `apps.json` (editions without a `release` prefix are skipped).
+`npm run update-links` fetches the newest Mac/Windows downloads and, once a release has one, the Linux .deb
+(`urls.linux`) from `WurshaApps/QuranHolder_Releases` into `apps.json` (editions without a `release` prefix are
+skipped). `urls.flathub` (`https://flathub.org/apps/com.wursha.QuranHolder`) is set by hand once the app is listed.
 
 Announce each release on the blog: add a post at the top of `blog.json` with a new `slug` (`v35-1-2`, no
 dots), the `version`, the release `date` and `en` + `ar` text. The Arabic follows the app repo's

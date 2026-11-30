@@ -37,7 +37,7 @@ import { HlComponent } from '../shared/hl.component';
                             </a>
                         }
                     }
-                    <!-- Mac and Windows: the main app's installers, drawn to match the store badges (as on its editions row). -->
+                    <!-- Mac, Windows and Linux: the main app's installers, drawn to match the store badges (as on its editions row). -->
                     @let d = i18n.t().downloads;
                     @if (main.urls.mac; as url) {
                         <a class="desktop" [href]="url" rel="noopener">
@@ -49,6 +49,19 @@ import { HlComponent } from '../shared/hl.component';
                         <a class="desktop" [href]="url" rel="noopener" [title]="d.winNote">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v6.9L3 18.4zM11.4 12.5H21V21l-9.6-1.4z" /></svg>
                             <span><small>{{ d.links.windows }}</small>{{ d.columns.windows }}</span>
+                        </a>
+                    }
+                    <!-- Linux: Flathub once listed, then the .deb for Ubuntu (Wursha_QuranHolder specs/linux-desktop.md §6.2). -->
+                    @if (main.urls.flathub; as url) {
+                        <a class="desktop" [href]="url" rel="noopener">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 14H5L4 7zm2 0h6V6a3 3 0 0 0-6 0z" /></svg>
+                            <span><small>{{ d.links.flathub }}</small>{{ d.columns.linux }}</span>
+                        </a>
+                    }
+                    @if (main.urls.linux; as url) {
+                        <a class="desktop" [href]="url" rel="noopener">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11zm0 2.2 6.6 3.3L12 10.8 5.4 7.5zM5 9.1l6 3v7.6l-6-3zm8 10.6v-7.6l6-3v7.6z" /></svg>
+                            <span><small>{{ d.links.linux }}</small>{{ d.columns.ubuntu }}</span>
                         </a>
                     }
                 </div>

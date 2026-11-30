@@ -200,13 +200,17 @@
         "version": "Versi",
         "columns": {
             "mac": "Mac",
-            "windows": "Windows"
+            "windows": "Windows",
+            "linux": "Linux",
+            "ubuntu": "Ubuntu"
         },
         "links": {
             "ios": "App Store",
             "android": "Google Play",
             "mac": "Muat turun .dmg",
-            "windows": "Muat turun .exe"
+            "windows": "Muat turun .exe",
+            "linux": "Muat turun .deb",
+            "flathub": "Flathub"
         },
         "winNote": "Windows 10 dan ke atas.",
         "desktopNote": "Di Mac atau Windows? Muat turun {app}: semua Mushaf dan ciri aplikasi ini ada di dalamnya."

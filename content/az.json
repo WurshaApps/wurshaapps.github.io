@@ -200,13 +200,17 @@
         "version": "Versiya",
         "columns": {
             "mac": "Mac",
-            "windows": "Windows"
+            "windows": "Windows",
+            "linux": "Linux",
+            "ubuntu": "Ubuntu"
         },
         "links": {
             "ios": "App Store",
             "android": "Google Play",
             "mac": ".dmg yüklə",
-            "windows": ".exe yüklə"
+            "windows": ".exe yüklə",
+            "linux": ".deb yüklə",
+            "flathub": "Flathub"
         },
         "winNote": "Windows 10 və daha yeni versiyalar.",
         "desktopNote": "Mac və ya Windows? {app} yükləyin: bu tətbiqin bütün Mushafları və imkanları onda var."
