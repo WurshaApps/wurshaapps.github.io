@@ -182,7 +182,6 @@
                 "id": "read",
                 "label": "Lesen",
                 "title": "Die Originalseiten des Mushafs",
-                "lede": "In der Riwaya, in der du liest, und in der Schrift, die dein Auge kennt.",
                 "points": [
                     "{mushafs} in Hafs, Warsh, Qalun und weiteren Riwayat, für jede Khatma frei wählbar",
                     "Mehrere Khatmas, jede mit eigenem Mushaf, eigener Stelle und eigenem Rezitator",
@@ -200,7 +199,6 @@
                 "id": "listen",
                 "label": "Hören",
                 "title": "Rezitationen von {tartilReciters}",
-                "lede": "Die ganze Sure oder Vers für Vers, mit dem Vers hervorgehoben auf der Seite.",
                 "points": [
                     "Tartil ganzer Suren mit den Stimmen von {tartilReciters}, mit Playlists und Lieblingssuren",
                     "Rezitation Vers für Vers mit den Stimmen von {verseReciters}, auf der Mushaf-Seite mitzuverfolgen",
@@ -217,7 +215,6 @@
                 "id": "memorize",
                 "label": "Auswendiglernen",
                 "title": "Erst wiederholen, dann aufsagen",
-                "lede": "Stell die Zahl der Wiederholungen, die Länge der Pause und das Tempo ein, dann sag auf: Die App verfolgt deine Rezitation Wort für Wort.",
                 "points": [
                     "Einen Vers oder Abschnitt so oft wiederholen, wie du willst",
                     "Eine Pause zwischen den Versen, um nach dem Rezitator nachzusprechen",
@@ -234,7 +231,6 @@
                 "id": "reflect",
                 "label": "Verstehen",
                 "title": "Die Worte der Tafsir-Gelehrten zu jedem Vers",
-                "lede": "Tafsir, grammatische Analyse, Qira'at und Übersetzungen, direkt bei dem Vers, den du liest.",
                 "points": [
                     "{books} zu Tafsir, Koranwissenschaften, Qira'at und Bedeutungsübersetzungen",
                     "Bedeutung und Grammatik eines Wortes mit einem Tippen",

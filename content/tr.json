@@ -182,7 +182,6 @@
                 "id": "read",
                 "label": "Okuma",
                 "title": "Mushafın asıl sayfaları",
-                "lede": "Okuduğunuz rivayetle, gözünüzün alıştığı hatla.",
                 "points": [
                     "Hafs, Verş, Kalun ve diğer rivayetlerde {mushafs}; her hatim için birini seçin",
                     "Birden çok hatim; her birinin Mushafı, kaldığı yer ve kârisi ayrı saklanır",
@@ -200,7 +199,6 @@
                 "id": "listen",
                 "label": "Dinleme",
                 "title": "{tartilReciters}den tilavetler",
-                "lede": "Sureyi baştan sona ya da ayet ayet dinleyin; okunan ayet sayfada vurgulanır.",
                 "points": [
                     "{tartilReciters}den sure tilavetleri, çalma listeleri ve favori sureler",
                     "{verseReciters}den ayet ayet tilavet; Mushaf sayfasında takip edersiniz",
@@ -217,7 +215,6 @@
                 "id": "memorize",
                 "label": "Ezber",
                 "title": "Önce tekrar, sonra ezberden okuma",
-                "lede": "Tekrar sayısını, aradaki duraklamayı ve tilavet hızını ayarlayın; sonra ezberden okuyun, uygulama sizi kelime kelime takip etsin.",
                 "points": [
                     "Bir ayeti veya bölümü dilediğiniz kadar tekrarlama",
                     "Kâriden sonra tekrar etmeniz için ayetler arasında duraklama",
@@ -234,7 +231,6 @@
                 "id": "reflect",
                 "label": "Tedebbür",
                 "title": "Her ayette müfessirlerin sözleri",
-                "lede": "Tefsir, i'rab, kıraatler ve mealler, okuduğunuz ayetin hemen yanında.",
                 "points": [
                     "Tefsir, Kur'an ilimleri, kıraat ve Kur'an meallerinde {books}",
                     "Bir kelimeye dokunun, anlamını ve i'rabını görün",

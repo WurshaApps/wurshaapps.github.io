@@ -182,7 +182,6 @@
                 "id": "read",
                 "label": "Lecture",
                 "title": "Les pages originales du Mushaf",
-                "lede": "Dans la riwaya que vous lisez, avec l'écriture familière à vos yeux.",
                 "points": [
                     "{mushafs} en Hafs, Warsh, Qalun et d'autres riwayat, à choisir pour chaque khatma",
                     "Plusieurs khatmas, chacune avec son Mushaf, sa page et son récitateur",
@@ -200,7 +199,6 @@
                 "id": "listen",
                 "label": "Écoute",
                 "title": "Les récitations de {tartilReciters}",
-                "lede": "La sourate complète, ou verset par verset avec le verset surligné sur la page.",
                 "points": [
                     "Le tartil de sourates complètes par {tartilReciters}, avec des playlists et des sourates favorites",
                     "La récitation verset par verset par {verseReciters}, à suivre sur la page du Mushaf",
@@ -217,7 +215,6 @@
                 "id": "memorize",
                 "label": "Mémorisation",
                 "title": "Répéter, puis réciter de mémoire",
-                "lede": "Réglez le nombre de répétitions, la durée de la pause et la vitesse de récitation, puis récitez : l'application suit votre lecture mot à mot.",
                 "points": [
                     "Répétez un verset ou un passage autant de fois que vous le souhaitez",
                     "Une pause entre les versets pour répéter après le récitateur",
@@ -234,7 +231,6 @@
                 "id": "reflect",
                 "label": "Méditation",
                 "title": "La parole des exégètes à chaque verset",
-                "lede": "Tafsir, analyse grammaticale, qira'at et traductions, au verset que vous lisez.",
                 "points": [
                     "{books} de tafsir, de sciences du Coran, de qira'at et de traduction du sens",
                     "Le sens d'un mot et son analyse grammaticale, d'une simple touche",

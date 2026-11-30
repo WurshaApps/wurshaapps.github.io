@@ -182,7 +182,6 @@
                 "id": "read",
                 "label": "Membaca",
                 "title": "Halaman asli Mushaf",
-                "lede": "Dalam riwayat yang Anda baca, dengan tulisan yang sudah akrab di mata Anda.",
                 "points": [
                     "{mushafs} riwayat Hafs, Warsy, Qalun, dan lainnya, untuk dipilih bagi setiap khatam",
                     "Beberapa khatam sekaligus, masing-masing menyimpan mushaf, posisi, dan qarinya sendiri",
@@ -200,7 +199,6 @@
                 "id": "listen",
                 "label": "Mendengarkan",
                 "title": "Murattal {tartilReciters}",
-                "lede": "Surah lengkap, atau ayat per ayat dengan sorotan ayat di halaman.",
                 "points": [
                     "Murattal surah lengkap dari {tartilReciters}, dengan daftar putar dan surah favorit",
                     "Bacaan ayat per ayat dari {verseReciters}, yang Anda ikuti di halaman Mushaf",
@@ -217,7 +215,6 @@
                 "id": "memorize",
                 "label": "Menghafal",
                 "title": "Ulangi, lalu setorkan hafalan",
-                "lede": "Atur jumlah pengulangan, lama jeda, dan kecepatan bacaan, lalu setorkan hafalan Anda: aplikasi mengikuti bacaan Anda kata demi kata.",
                 "points": [
                     "Ulangi satu ayat atau satu bagian sebanyak yang Anda pilih",
                     "Jeda di antara ayat agar Anda bisa menirukan bacaan qari",
@@ -234,7 +231,6 @@
                 "id": "reflect",
                 "label": "Tadabur",
                 "title": "Penjelasan para mufasir di setiap ayat",
-                "lede": "Tafsir, i'rab, qiraat, dan terjemahan, tepat di ayat yang sedang Anda baca.",
                 "points": [
                     "{books} tafsir, ilmu Al-Qur'an, qiraat, dan terjemahan makna",
                     "Makna dan i'rab sebuah kata dengan sekali ketuk",

@@ -182,7 +182,6 @@
                 "id": "read",
                 "label": "Oxuma",
                 "title": "Mushafın orijinal səhifələri",
-                "lede": "Oxuduğunuz rəvayətlə, gözünüzün öyrəşdiyi xətlə.",
                 "points": [
                     "Həfs, Vərş, Qalun və digər rəvayətlərdə {mushafs}; hər xətm üçün birini seçin",
                     "Bir neçə xətm; hər birinin Mushafı, yeri və qarisi ayrıca saxlanılır",
@@ -200,7 +199,6 @@
                 "id": "listen",
                 "label": "Dinləmə",
                 "title": "{tartilReciters}dən tilavətlər",
-                "lede": "Surəni tam və ya ayə-ayə dinləyin; oxunan ayə səhifədə vurğulanır.",
                 "points": [
                     "{tartilReciters}dən tam surə tilavətləri, pleylistlər və sevimli surələr",
                     "{verseReciters}dən ayə-ayə tilavət; Mushaf səhifəsində izləyirsiniz",
@@ -217,7 +215,6 @@
                 "id": "memorize",
                 "label": "Əzbərləmə",
                 "title": "Əvvəl təkrar, sonra əzbərdən oxu",
-                "lede": "Təkrar sayını, ayələr arasındakı fasiləni və tilavət sürətini tənzimləyin; sonra əzbərdən oxuyun, tətbiq sizi söz-söz izləsin.",
                 "points": [
                     "Ayəni və ya hissəni seçdiyiniz sayda təkrarlamaq",
                     "Qaridən sonra təkrar etməyiniz üçün ayələr arasında fasilə",
@@ -234,7 +231,6 @@
                 "id": "reflect",
                 "label": "Təfəkkür",
                 "title": "Hər ayədə müfəssirlərin sözləri",
-                "lede": "Təfsir, irab, qiraətlər və tərcümələr, oxuduğunuz ayənin yanında.",
                 "points": [
                     "Təfsir, Quran elmləri, qiraət və mənaların tərcüməsi üzrə {books}",
                     "Sözə toxunun, mənasını və irabını görün",

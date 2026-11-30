@@ -182,7 +182,6 @@
                 "id": "read",
                 "label": "Membaca",
                 "title": "Halaman asal Mushaf",
-                "lede": "Dalam riwayat yang anda baca, dengan tulisan yang sudah biasa di mata anda.",
                 "points": [
                     "{mushafs} riwayat Hafs, Warsy, Qalun dan lain-lain, untuk dipilih bagi setiap khatam",
                     "Beberapa khatam serentak, setiap satu menyimpan mushaf, kedudukan dan qarinya sendiri",
@@ -200,7 +199,6 @@
                 "id": "listen",
                 "label": "Mendengar",
                 "title": "Bacaan {tartilReciters}",
-                "lede": "Surah penuh, atau ayat demi ayat dengan ayat diserlahkan pada halaman.",
                 "points": [
                     "Bacaan tartil surah penuh oleh {tartilReciters}, dengan senarai main dan surah kegemaran",
                     "Bacaan ayat demi ayat oleh {verseReciters}, yang anda ikuti pada halaman Mushaf",
@@ -217,7 +215,6 @@
                 "id": "memorize",
                 "label": "Menghafaz",
                 "title": "Ulang, kemudian tasmik",
-                "lede": "Tetapkan bilangan ulangan, tempoh jeda dan kelajuan bacaan, kemudian tasmik hafazan anda: aplikasi mengikuti bacaan anda perkataan demi perkataan.",
                 "points": [
                     "Ulang satu ayat atau satu bahagian seberapa banyak yang anda pilih",
                     "Jeda antara ayat supaya anda dapat mengikut bacaan qari",
@@ -234,7 +231,6 @@
                 "id": "reflect",
                 "label": "Tadabbur",
                 "title": "Huraian para mufassir pada setiap ayat",
-                "lede": "Tafsir, i'rab, qiraat dan terjemahan, tepat pada ayat yang sedang anda baca.",
                 "points": [
                     "{books} tafsir, ulum al-Quran, qiraat dan terjemahan makna",
                     "Makna dan i'rab sesuatu perkataan dengan satu ketikan",

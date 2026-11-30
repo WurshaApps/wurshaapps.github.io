@@ -57,7 +57,6 @@ const SHOT_ALTS: Record<SceneId, string> = {
                     <div class="copy">
                         <span class="tag tag--gold">{{ tab.label }}</span>
                         <h3>{{ i18n.fill(tab.title) }}</h3>
-                        <p class="lede">{{ tab.lede }}</p>
                         <ul>
                             @for (point of tab.points; track $index) {
                                 <li>{{ i18n.fill(point) }}</li>
@@ -107,7 +106,6 @@ const SHOT_ALTS: Record<SceneId, string> = {
         .panel[hidden] { display: none; }
         .copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; padding: clamp(24px, 4vw, 48px); }
         h3 { font-size: clamp(30px, 3.4vw, 40px); }
-        .lede { max-width: 560px; color: var(--ink-muted); font-size: 21px; }
         ul { display: flex; flex-direction: column; gap: 14px; margin: 6px 0 0; padding: 0; list-style: none; }
         li { display: flex; gap: 14px; align-items: flex-start; font-size: 20px; line-height: 1.45; }
         li::before { content: ''; flex-shrink: 0; width: 7px; height: 7px; margin-top: 12px; background: var(--brand); transform: rotate(45deg); }
