@@ -256,7 +256,8 @@
             "windows": "Windows 10 dan ke atas",
             "linux": "Untuk Ubuntu dan sistem berasaskannya"
         },
-        "editions": "Mahu satu mushaf tertentu sahaja? Ada aplikasi berasingan untuk Android dan iPhone: {apps}. Semua mushafnya juga ada dalam Quran Holder."
+        "editions": "Quran Holder ialah aplikasi utama yang memuatkan semua mushaf. Jika anda mahukan satu mushaf tertentu dalam aplikasi tersendiri, ada edisi khas daripadanya untuk Android dan iPhone: {apps}.",
+        "qr": "Imbas dengan kamera telefon untuk memuat turun aplikasi"
     },
     "editions": {
         "list": {
