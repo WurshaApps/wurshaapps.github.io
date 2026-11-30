@@ -5,7 +5,6 @@ import { LayoutComponent } from '../shared/layout.component';
 import { PageHeadComponent } from '../shared/page-head.component';
 import { SearchFieldComponent } from '../shared/search-field.component';
 import { fold, initial } from './data';
-import { RecitationTabsComponent } from './recitation-tabs.component';
 import type { VerseRecitersPage } from './resolvers';
 import { OTHER, matchesRiwaya, topRiwayat, type RiwayaFilter } from './riwaya-filter';
 
@@ -13,12 +12,11 @@ import { OTHER, matchesRiwaya, topRiwayat, type RiwayaFilter } from './riwaya-fi
 @Component({
     selector: 'app-verse-reciters',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [LayoutComponent, PageHeadComponent, SearchFieldComponent, RecitationTabsComponent, IconComponent],
+    imports: [LayoutComponent, PageHeadComponent, SearchFieldComponent, IconComponent],
     template: `
         @let t = i18n.t().catalogs;
         <app-layout>
             <app-page-head [crumbs]="page().crumbs" [title]="t.recitations.title" [lede]="i18n.fill(t.recitations.verseLede)">
-                <app-recitation-tabs current="verse" />
                 <app-search-field [label]="t.recitations.searchHint" [(query)]="query" />
             </app-page-head>
             <div class="chip-bar">

@@ -5,7 +5,6 @@ import { PageHeadComponent } from '../shared/page-head.component';
 import { SearchFieldComponent } from '../shared/search-field.component';
 import { fold, initial } from './data';
 import { format } from './format';
-import { RecitationTabsComponent } from './recitation-tabs.component';
 import type { TartilPage } from './resolvers';
 import { OTHER, matchesRiwaya, topRiwayat, type RiwayaFilter } from './riwaya-filter';
 
@@ -16,12 +15,11 @@ import { OTHER, matchesRiwaya, topRiwayat, type RiwayaFilter } from './riwaya-fi
 @Component({
     selector: 'app-tartil',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [LayoutComponent, PageHeadComponent, SearchFieldComponent, RecitationTabsComponent],
+    imports: [LayoutComponent, PageHeadComponent, SearchFieldComponent],
     template: `
         @let t = i18n.t().catalogs;
         <app-layout>
             <app-page-head [crumbs]="page().crumbs" [title]="t.recitations.title" [lede]="i18n.fill(t.recitations.lede)">
-                <app-recitation-tabs current="tartil" />
                 <app-search-field [label]="t.recitations.searchHint" [(query)]="query" />
             </app-page-head>
             <div class="chip-bar">
