@@ -5,7 +5,7 @@ import type { IconName } from './icon.component';
 /** The download targets the site shows for the main app, in display order. */
 export type DevicePlatform = 'ios' | 'android' | 'mac' | 'windows' | 'linux';
 export const DEVICE_PLATFORMS: readonly DevicePlatform[] = ['ios', 'android', 'mac', 'windows', 'linux'];
-export const PLATFORM_ICONS: Record<DevicePlatform, IconName> = { ios: 'appstore', android: 'play', mac: 'mac', windows: 'windows', linux: 'linux' };
+export const PLATFORM_ICONS: Record<DevicePlatform, IconName> = { ios: 'appstore', android: 'play', mac: 'apple', windows: 'windows', linux: 'linux' };
 
 /** The main app (Quran Holder): the one app the site is about. */
 export const MAIN_APP = APPS[0];
