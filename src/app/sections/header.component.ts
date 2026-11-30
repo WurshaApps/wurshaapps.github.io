@@ -29,7 +29,7 @@ export const NAV: { key: 'mushafs' | 'library' | 'recitations' | 'athkar' | 'rad
         <header class="on-deep">
             <div class="wrap bar">
                 <a class="logo" [routerLink]="['/', lang]">
-                    <img src="wursha-logo.png" alt="" width="40" height="40" />
+                    <img src="wursha-logo.svg" alt="" width="40" height="40" />
                     <span>{{ t.brand }}</span>
                 </a>
                 <nav class="links" [attr.aria-label]="t.nav.label">
@@ -57,7 +57,7 @@ export const NAV: { key: 'mushafs' | 'library' | 'recitations' | 'athkar' | 'rad
             </div>
             <nav [attr.aria-label]="t.nav.label">
                 <a [routerLink]="['/', lang]" (click)="close()">
-                    <span class="ic"><img src="wursha-logo.png" alt="" width="24" height="24" /></span>{{ t.nav.home }}
+                    <span class="ic"><img src="wursha-logo.svg" alt="" width="24" height="24" /></span>{{ t.nav.home }}
                 </a>
                 @for (item of nav; track item.key) {
                     <a [routerLink]="['/', lang, item.key]" routerLinkActive="on" ariaCurrentWhenActive="page" (click)="close()">
