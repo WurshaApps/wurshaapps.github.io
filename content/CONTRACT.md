@@ -53,7 +53,7 @@ Notes:
   buttons; `winNote` is the Windows button's tooltip.
 - Linux, on the hero and the main app's row: `links.flathub` over `columns.linux` (Flathub, shown once `apps.json` has
   `urls.flathub`), then `links.linux` over `columns.ubuntu` (the .deb, shown once it has `urls.linux`).
-- `downloads.desktopNote`: under each specialized edition's badges, pointing Mac and Windows users to the main app;
+- `downloads.desktopNote`: under each specialized edition's badges, pointing Mac, Windows and Linux users to the main app;
   must contain `{app}`, which becomes the main app's name linked to its row. `downloads.version` labels the blog posts' version.
 - `hero.title` and every `story.scenes[].title`: `*…*` marks the highlighted phrase (gold).
 - `story.scenes` must keep the ten ids in this order; each id picks `public/shots/<set>/<id>.webp` (radio, tv, recite and memorize: the `ar` set only).

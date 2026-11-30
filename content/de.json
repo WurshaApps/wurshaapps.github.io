@@ -213,7 +213,7 @@
             "flathub": "Flathub"
         },
         "winNote": "Ab Windows 10.",
-        "desktopNote": "Auf Mac oder Windows? Laden Sie {app}: Es enthält alle Mushafs und Funktionen dieser App."
+        "desktopNote": "Auf Mac, Windows oder Linux? Laden Sie {app}: Es enthält alle Mushafs und Funktionen dieser App."
     },
     "footer": {
         "about": "Wursha Digital Apps gibt die Mushaf-Apps Quran Holder und Khair Zad heraus.",
