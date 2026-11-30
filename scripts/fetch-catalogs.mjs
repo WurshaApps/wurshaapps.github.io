@@ -271,6 +271,8 @@ const stats = {
     mushafs: data.mushafs.mushafs.length,
     riwayat: new Set(data.mushafs.mushafs.map((m) => m.riwayaKey)).size,
     books: data.books.books.length,
+    // Every reciter of the recitations page once: the Tartil reciters and the verse reciters matched to none of them.
+    reciters: data.tartil.reciters.length + data.reciters.reciters.filter((r) => r.tartil === undefined).length,
     tartilReciters: data.tartil.reciters.length,
     tartilRecordings: data.tartil.reciters.reduce((n, r) => n + r.moshafs.length, 0),
     verseReciters: data.reciters.reciters.length,
