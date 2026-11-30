@@ -20,8 +20,10 @@
             // I18nService.detect() / detectLangFromUserAgent() in src/app/i18n/ (no region fallback).
             // Old single-page anchors (#books, #reciters…) land on the matching new section.
             (function () {
-                // `/privacy` (the address in the app stores) goes to the same page in the visitor's language.
-                var page = location.pathname.replace(/\/+$/, '') === '/privacy' ? 'privacy/' : '';
+                // `/privacy` (the address in the app stores) and `/license` (the Linux metainfo) go to the same
+                // page in the visitor's language.
+                var path = location.pathname.replace(/\/+$/, '');
+                var page = path === '/privacy' || path === '/license' ? path.slice(1) + '/' : '';
                 if (location.pathname !== '/' && !page) return;
                 var langs = ['ar', 'en', 'az', 'bn', 'de', 'fa', 'fr', 'hi', 'id', 'ms', 'ps', 'tr', 'ur', 'uz'];
                 var alias = { in: 'id', prs: 'fa', pbt: 'ps', pbu: 'ps', zsm: 'ms' };

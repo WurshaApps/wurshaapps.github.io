@@ -9,6 +9,16 @@ export type Platform = 'ios' | 'android' | 'mac' | 'windows';
  * Source of truth for copy: `content/<code>.json` files; `npm run check-content` compares every
  * locale's keys with en.json. Text wrapped in `*…*` is highlighted (see `HlComponent`).
  */
+/** A policy-style page (`privacy`, `license`). URLs and emails in the text become links. */
+export interface LegalPage {
+    metaTitle: string;
+    metaDescription: string;
+    title: string;
+    updated: string;
+    intro: string;
+    sections: { title: string; paragraphs: string[]; items: string[] }[];
+}
+
 export interface Dict {
     meta: { title: string; description: string };
     brand: string;
@@ -66,16 +76,13 @@ export interface Dict {
         rights: string;
         /** Footer link to the privacy policy page. */
         privacy: string;
+        /** Footer link to the license page. */
+        license: string;
     };
-    /** The privacy policy page, `/<lang>/privacy/`. URLs and emails in the text become links. */
-    privacy: {
-        metaTitle: string;
-        metaDescription: string;
-        title: string;
-        updated: string;
-        intro: string;
-        sections: { title: string; paragraphs: string[]; items: string[] }[];
-    };
+    /** The privacy policy page, `/<lang>/privacy/`. */
+    privacy: LegalPage;
+    /** The license page, `/<lang>/license/`. */
+    license: LegalPage;
     /** The blog, `/<lang>/blog/` and `/<lang>/blog/<slug>/`. The posts themselves are in `content/blog.json`. */
     blog: {
         metaTitle: string;

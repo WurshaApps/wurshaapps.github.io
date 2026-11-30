@@ -15,8 +15,9 @@ same shape as `en.json` (checked by `npm run check-content`).
 | `languages` | `library` (languages section)               | Heading and subtitle; names from `locales.ts`                     |
 | `account`   | `account`                                   | Optional account: why to sign in, privacy and deletion links |
 | `downloads` | `editions`, `hero`, `blog`                  | Store badge alt text, Mac/Windows button labels, the blog's version label |
-| `footer`    | `footer`                                    | About line, rights, privacy and blog links                        |
-| `privacy`   | `privacy/privacy.component`, `I18nService`  | The privacy policy page `/<lang>/privacy/` and its `<title>`/description |
+| `footer`    | `footer`                                    | About line, rights, privacy, license and blog links               |
+| `privacy`   | `legal/legal-page.component`, `I18nService` | The privacy policy page `/<lang>/privacy/` and its `<title>`/description |
+| `license`   | `legal/legal-page.component`, `I18nService` | The license page `/<lang>/license/` and its `<title>`/description |
 | `blog`      | `blog/blog.component`, `blog/post.component`, `I18nService` | The blog `/<lang>/blog/`: head, heading, link labels; posts are in `blog.json` |
 
 ## Fields
@@ -34,9 +35,10 @@ library:   { title, subtitle, more, groups: [{ title, items: string[] }] }   // 
 languages: { title, subtitle }
 account:   { title, subtitle, delete }   // the privacy link reuses footer.privacy
 downloads: { version, columns: { mac, windows }, links: { ios, android, mac, windows }, winNote, desktopNote }
-footer:    { about, rights, privacy }
+footer:    { about, rights, privacy, license }
 privacy:   { metaTitle, metaDescription, title, updated, intro,
              sections: [{ title, paragraphs: string[], items: string[] }] }   // same sections in every language
+license:   same shape as privacy
 blog:      { metaTitle, metaDescription, title, subtitle, readMore, all, langNote }
 ```
 

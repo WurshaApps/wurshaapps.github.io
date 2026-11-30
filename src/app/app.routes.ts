@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import type { ActivatedRouteSnapshot, CanMatchFn, ResolveFn, Routes, UrlSegment } from '@angular/router';
 import { HomeComponent } from './home/home.component';
-import { PrivacyComponent } from './privacy/privacy.component';
+import { LegalPageComponent } from './legal/legal-page.component';
 import { I18nService } from './i18n/i18n.service';
 import { isLang, type Lang } from './i18n/locales';
 import type { Dict } from './i18n/translations';
@@ -14,8 +14,10 @@ const langDict: ResolveFn<Dict> = (route: ActivatedRouteSnapshot) => inject(I18n
 // `/` is prerendered in Arabic for crawlers and no-JS visitors; the inline script in index.html sends
 // everyone else to their language before Angular starts.
 const rootDict: ResolveFn<Dict> = () => inject(I18nService).use('ar');
-const privacyDict: ResolveFn<Dict> = (route: ActivatedRouteSnapshot) =>
-    inject(I18nService).use((route.paramMap.get('lang') as Lang | null) ?? 'ar', 'privacy');
+const legalDict =
+    (page: 'privacy' | 'license'): ResolveFn<Dict> =>
+    (route: ActivatedRouteSnapshot) =>
+        inject(I18nService).use((route.paramMap.get('lang') as Lang | null) ?? 'ar', page);
 const blogDict: ResolveFn<Dict> = (route: ActivatedRouteSnapshot) =>
     inject(I18nService).use(route.paramMap.get('lang') as Lang, 'blog');
 const postDict: ResolveFn<Dict> = async (route: ActivatedRouteSnapshot) => {
@@ -33,10 +35,12 @@ const postDict: ResolveFn<Dict> = async (route: ActivatedRouteSnapshot) => {
 export const routes: Routes = [
     { path: '', pathMatch: 'full', component: HomeComponent, resolve: { dict: rootDict } },
     { path: ':lang', canMatch: [isLangSegment], component: HomeComponent, resolve: { dict: langDict } },
-    // `/privacy` is the address the app stores link to: Arabic for crawlers, and index.html's script sends
-    // visitors to `/<lang>/privacy/` like it does for `/`.
-    { path: 'privacy', component: PrivacyComponent, resolve: { dict: privacyDict } },
-    { path: ':lang/privacy', canMatch: [isLangSegment], component: PrivacyComponent, resolve: { dict: privacyDict } },
+    // `/privacy` (the app stores) and `/license` (the Linux metainfo) are Arabic for crawlers, and index.html's
+    // script sends visitors to `/<lang>/privacy/` or `/<lang>/license/` like it does for `/`.
+    { path: 'privacy', component: LegalPageComponent, resolve: { dict: legalDict('privacy') } },
+    { path: ':lang/privacy', canMatch: [isLangSegment], component: LegalPageComponent, resolve: { dict: legalDict('privacy') } },
+    { path: 'license', component: LegalPageComponent, resolve: { dict: legalDict('license') } },
+    { path: ':lang/license', canMatch: [isLangSegment], component: LegalPageComponent, resolve: { dict: legalDict('license') } },
     {
         path: ':lang/blog',
         canMatch: [isLangSegment],

@@ -9,6 +9,8 @@ export const serverRoutes: ServerRoute[] = [
     { path: ':lang', renderMode: RenderMode.Prerender, getPrerenderParams: eachLang },
     { path: 'privacy', renderMode: RenderMode.Prerender },
     { path: ':lang/privacy', renderMode: RenderMode.Prerender, getPrerenderParams: eachLang },
+    { path: 'license', renderMode: RenderMode.Prerender },
+    { path: ':lang/license', renderMode: RenderMode.Prerender, getPrerenderParams: eachLang },
     { path: ':lang/blog', renderMode: RenderMode.Prerender, getPrerenderParams: eachLang },
     {
         path: ':lang/blog/:slug',

@@ -19,6 +19,7 @@
         "downloads",
         "footer",
         "privacy",
+        "license",
         "blog"
     ],
     "properties": {
@@ -541,7 +542,8 @@
             "required": [
                 "about",
                 "rights",
-                "privacy"
+                "privacy",
+                "license"
             ],
             "properties": {
                 "about": {
@@ -556,12 +558,74 @@
                     "type": "string",
                     "minLength": 1,
                     "description": "Footer link text to the privacy policy page"
+                },
+                "license": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Footer link text to the license page"
                 }
             },
             "description": "About line, credits and data sources."
         },
         "privacy": {
-            "description": "The privacy policy page, /<lang>/privacy/. URLs and email addresses in the text are turned into links.",
+            "description": "The privacy policy page, /<lang>/privacy/ (/privacy is the address in the app stores).",
+            "$ref": "#/$defs/legalPage"
+        },
+        "license": {
+            "description": "The license page, /<lang>/license/ (/license is the address in the Linux app's AppStream metainfo).",
+            "$ref": "#/$defs/legalPage"
+        },
+        "blog": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "metaTitle",
+                "metaDescription",
+                "title",
+                "subtitle",
+                "readMore",
+                "all",
+                "langNote"
+            ],
+            "properties": {
+                "metaTitle": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "metaDescription": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "title": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "subtitle": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "readMore": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Link from a post in the list to the post"
+                },
+                "all": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Link from a post back to the list"
+                },
+                "langNote": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Shown on a post that has no text in this language, above the English text"
+                }
+            },
+            "description": "The blog, /<lang>/blog/ and /<lang>/blog/<slug>/: page head, list heading and link labels. Posts are in content/blog.json."
+        }
+    },
+    "$defs": {
+        "legalPage": {
+            "description": "A policy-style page. URLs and email addresses in the text are turned into links.",
             "type": "object",
             "additionalProperties": false,
             "required": [
@@ -629,53 +693,6 @@
                     }
                 }
             }
-        },
-        "blog": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "metaTitle",
-                "metaDescription",
-                "title",
-                "subtitle",
-                "readMore",
-                "all",
-                "langNote"
-            ],
-            "properties": {
-                "metaTitle": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "metaDescription": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "title": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "subtitle": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "readMore": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "Link from a post in the list to the post"
-                },
-                "all": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "Link from a post back to the list"
-                },
-                "langNote": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "Shown on a post that has no text in this language, above the English text"
-                }
-            },
-            "description": "The blog, /<lang>/blog/ and /<lang>/blog/<slug>/: page head, list heading and link labels. Posts are in content/blog.json."
         }
     }
 }

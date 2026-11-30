@@ -214,7 +214,8 @@
     "footer": {
         "about": "Wursha Digital Apps menerbitkan aplikasi Mushaf Quran Holder dan Khair Zad.",
         "rights": "© Wursha Digital Apps",
-        "privacy": "Dasar privasi"
+        "privacy": "Dasar privasi",
+        "license": "Lesen"
     },
     "privacy": {
         "metaTitle": "Dasar Privasi — Wursha",
@@ -284,6 +285,60 @@
                 "title": "Perubahan dan hubungan",
                 "paragraphs": [
                     "Jika dasar ini berubah, kami mengemas kini halaman ini dan tarikh di bahagian atas. Untuk soalan atau permintaan, e-mel ke wursha.apps@gmail.com."
+                ],
+                "items": []
+            }
+        ]
+    },
+    "license": {
+        "metaTitle": "Lesen — Wursha",
+        "metaDescription": "Syarat penggunaan aplikasi Mushaf Quran Holder dan Khair Zad: percuma untuk dipasang, digunakan dan dikongsi, manakala kandungannya milik pemiliknya.",
+        "title": "Lesen",
+        "updated": "Kemas kini terakhir: 30 November 2026",
+        "intro": "Lesen ini meliputi aplikasi Mushaf Quran Holder dan Khair Zad oleh Wursha Digital Apps di iPhone, iPad, Android, Mac, Windows dan Linux. Aplikasi ini milik Wursha Digital Apps dan bukan sumber terbuka, tetapi percuma: pasang, gunakan dan kongsikannya dengan sesiapa sahaja.",
+        "sections": [
+            {
+                "title": "Perkara yang dibenarkan",
+                "paragraphs": [],
+                "items": [
+                    "Memasang dan menggunakan aplikasi secara percuma, pada seberapa banyak peranti yang anda mahu: untuk diri sendiri, keluarga, masjid, sekolah atau halaqah tahfiz al-Quran.",
+                    "Berkongsi aplikasi dan fail pemasangnya dengan orang lain, asalkan anda berkongsinya tanpa diubah dan secara percuma."
+                ]
+            },
+            {
+                "title": "Perkara yang tidak dibenarkan",
+                "paragraphs": [],
+                "items": [
+                    "Menjual aplikasi, mengenakan bayaran untuknya, atau memasukkannya ke dalam produk berbayar.",
+                    "Mengubah suai aplikasi, atau menerbitkan salinannya dengan nama lain atau dengan kandungan lain.",
+                    "Mengeluarkan halaman Mushaf, bacaan, buku atau kandungan lain daripada aplikasi untuk diterbitkan di tempat lain."
+                ]
+            },
+            {
+                "title": "Kandungan dalam aplikasi",
+                "paragraphs": [
+                    "Halaman Mushaf, bacaan, buku, tafsir dan terjemahan adalah milik penerbit, qari dan pengarangnya, yang membenarkan kami menyediakannya dalam aplikasi. Aplikasi menyatakan nama mereka, dan sesetengah mereka menetapkan had tersendiri, seperti Mushaf yang hanya disediakan pada telefon. Kandungan mereka hanya boleh digunakan melalui aplikasi."
+                ],
+                "items": []
+            },
+            {
+                "title": "Gedung aplikasi",
+                "paragraphs": [
+                    "Jika anda memasang aplikasi daripada gedung aplikasi seperti App Store, Google Play atau Flathub, syarat penggunaan gedung itu turut terpakai."
+                ],
+                "items": []
+            },
+            {
+                "title": "Tiada jaminan",
+                "paragraphs": [
+                    "Kami amat berhati-hati dengan teks al-Quran dan semua yang dipaparkan oleh aplikasi, dan kami membetulkan setiap kesilapan yang dilaporkan kepada kami. Walau bagaimanapun, aplikasi disediakan seadanya, tanpa sebarang jaminan, dan setakat yang dibenarkan oleh undang-undang, Wursha Digital Apps tidak bertanggungjawab atas sebarang kerugian akibat penggunaannya. Jika anda menemui kesilapan, sila beritahu kami melalui “Hubungi kami terus” dalam aplikasi."
+                ],
+                "items": []
+            },
+            {
+                "title": "Perubahan dan hubungan",
+                "paragraphs": [
+                    "Jika lesen ini berubah, kami mengemas kini halaman ini dan tarikh di bahagian atas. Untuk soalan, e-mel ke wursha.apps@gmail.com."
                 ],
                 "items": []
             }
