@@ -15,6 +15,7 @@
         "download-counts": "node scripts/download-counts.mjs",
         "check-content": "node scripts/check-content.mjs",
         "prebuild": "node scripts/check-content.mjs",
+        "postbuild": "node scripts/seo-files.mjs",
         "import-shots": "node scripts/import-shots.mjs",
         "short-links": "node scripts/short-links.mjs"
     },

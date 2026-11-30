@@ -356,5 +356,11 @@
         "readMore": "Baca lagi",
         "all": "Semua catatan",
         "langNote": "Catatan ini dalam bahasa Inggeris."
+    },
+    "notFound": {
+        "metaTitle": "Halaman tidak dijumpai — Wursha",
+        "title": "Halaman tidak dijumpai",
+        "text": "Halaman ini tidak wujud atau telah dipindahkan. Aplikasi dan semua tentangnya ada di halaman utama.",
+        "home": "Ke halaman utama"
     }
 }

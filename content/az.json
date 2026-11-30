@@ -356,5 +356,11 @@
         "readMore": "Ətraflı",
         "all": "Bütün yazılar",
         "langNote": "Bu yazı ingilis dilindədir."
+    },
+    "notFound": {
+        "metaTitle": "Səhifə tapılmadı — Wursha",
+        "title": "Səhifə tapılmadı",
+        "text": "Bu səhifə mövcud deyil və ya köçürülüb. Tətbiqlər və onlar haqqında hər şey əsas səhifədədir.",
+        "home": "Əsas səhifəyə keçin"
     }
 }

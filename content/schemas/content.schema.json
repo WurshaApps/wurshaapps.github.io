@@ -20,7 +20,8 @@
         "footer",
         "privacy",
         "license",
-        "blog"
+        "blog",
+        "notFound"
     ],
     "properties": {
         "$schema": {
@@ -645,6 +646,36 @@
                 }
             },
             "description": "The blog, /<lang>/blog/ and /<lang>/blog/<slug>/: page head, list heading and link labels. Posts are in content/blog.json."
+        },
+        "notFound": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "The page GitHub Pages shows for an unknown address (404.html)",
+            "required": [
+                "metaTitle",
+                "title",
+                "text",
+                "home"
+            ],
+            "properties": {
+                "metaTitle": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "title": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "text": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "home": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Link to the home page"
+                }
+            }
         }
     },
     "$defs": {

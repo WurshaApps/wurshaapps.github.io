@@ -356,5 +356,11 @@
         "readMore": "Read more",
         "all": "All posts",
         "langNote": "This post is in English."
+    },
+    "notFound": {
+        "metaTitle": "Page not found — Wursha",
+        "title": "Page not found",
+        "text": "This page doesn't exist or has moved. The apps and everything about them are on the home page.",
+        "home": "Go to the home page"
     }
 }

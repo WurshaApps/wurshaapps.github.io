@@ -356,5 +356,11 @@
         "readMore": "Devamını oku",
         "all": "Tüm yazılar",
         "langNote": "Bu yazı İngilizcedir."
+    },
+    "notFound": {
+        "metaTitle": "Sayfa bulunamadı — Wursha",
+        "title": "Sayfa bulunamadı",
+        "text": "Bu sayfa yok ya da taşındı. Uygulamalar ve onlarla ilgili her şey ana sayfada.",
+        "home": "Ana sayfaya git"
     }
 }

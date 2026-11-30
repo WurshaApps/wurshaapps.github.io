@@ -2,20 +2,26 @@ import { isPlatformBrowser } from '@angular/common';
 import { DOCUMENT, Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { LOCALES, RTL_LANGS, detectLangFromUserAgent, getLocale, isLang, type Direction, type Lang } from './locales';
+import { homeLd, type JsonLd } from './structured-data';
 import { loadDict, type Dict } from './translations';
 
 const STORAGE_KEY = 'wursha-lang';
 const FALLBACK: Lang = 'ar';
 export const SITE_URL = 'https://wursha.com';
 
-/** The site's pages; each exists once per language at `/<lang>/<page>/`. A blog post is `blog/<slug>`. */
-export type Page = 'home' | 'privacy' | 'license' | 'blog' | `blog/${string}`;
+/**
+ * The site's pages; each exists once per language at `/<lang>/<page>/`. A blog post is `blog/<slug>`.
+ * `notFound` is the one page with no address of its own: `404.html`, shown for any unknown address.
+ */
+export type Page = 'home' | 'privacy' | 'license' | 'blog' | `blog/${string}` | 'notFound';
 const pagePath = (page: Page) => (page === 'home' ? '' : `${page}/`);
 
 /** `<title>` and meta description of a page. */
 export interface HeadText {
     title: string;
     description: string;
+    /** schema.org data for the page (`structured-data.ts`); the home page builds its own. */
+    ld?: JsonLd;
 }
 
 /** Each language is its own prerendered page at `/<lang>/`; the route decides the language. */
@@ -33,7 +39,10 @@ export class I18nService {
     readonly lang = this._lang.asReadonly();
     readonly page = this._page.asReadonly();
     /** Router link to this page in `lang`. */
-    readonly pageLink = (lang: Lang): string[] => (this._page() === 'home' ? ['/', lang] : ['/', lang, ...this._page().split('/')]);
+    readonly pageLink = (lang: Lang): string[] => {
+        const page = this._page();
+        return page === 'home' || page === 'notFound' ? ['/', lang] : ['/', lang, ...page.split('/')];
+    };
     readonly dir = computed<Direction>(() => (RTL_LANGS.has(this._lang()) ? 'rtl' : 'ltr'));
     readonly locales = LOCALES;
     readonly currentLocale = computed(() => getLocale(this._lang()));
@@ -56,7 +65,7 @@ export class I18nService {
         this._dict.set(dict);
         this._lang.set(lang);
         this._page.set(page);
-        this.applyHead(lang, page, head?.(dict) ?? this.headText(dict, page));
+        this.applyHead(lang, page, head?.(dict) ?? this.headText(dict, lang, page));
         return dict;
     }
 
@@ -85,13 +94,14 @@ export class I18nService {
         return detectLangFromUserAgent() ?? FALLBACK;
     }
 
-    private headText(dict: Dict, page: Page): HeadText {
+    private headText(dict: Dict, lang: Lang, page: Page): HeadText {
         if (page === 'privacy' || page === 'license') return { title: dict[page].metaTitle, description: dict[page].metaDescription };
         if (page === 'blog') return { title: dict.blog.metaTitle, description: dict.blog.metaDescription };
-        return dict.meta;
+        if (page === 'notFound') return { title: dict.notFound.metaTitle, description: dict.notFound.text };
+        return { ...dict.meta, ld: homeLd(dict, lang) };
     }
 
-    private applyHead(lang: Lang, page: Page, { title, description }: HeadText) {
+    private applyHead(lang: Lang, page: Page, { title, description, ld }: HeadText) {
         const html = this.document.documentElement;
         html.lang = lang;
         html.dir = RTL_LANGS.has(lang) ? 'rtl' : 'ltr';
@@ -100,11 +110,18 @@ export class I18nService {
         this.meta.updateTag({ name: 'description', content: description });
         this.meta.updateTag({ property: 'og:title', content: title });
         this.meta.updateTag({ property: 'og:description', content: description });
-        this.meta.updateTag({ property: 'og:url', content: `${SITE_URL}/${lang}/${path}` });
         this.meta.updateTag({ property: 'og:locale', content: lang });
 
         const head = this.document.head;
-        head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+        head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], script[type="application/ld+json"]').forEach((el) => el.remove());
+        // The 404 page has no address of its own: no canonical, language links or og:url, and kept out of search.
+        if (page === 'notFound') {
+            this.meta.removeTag('property="og:url"');
+            this.meta.updateTag({ name: 'robots', content: 'noindex' });
+            return;
+        }
+        this.meta.removeTag('name="robots"');
+        this.meta.updateTag({ property: 'og:url', content: `${SITE_URL}/${lang}/${path}` });
         const link = (attrs: Record<string, string>) => {
             const el = this.document.createElement('link');
             for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -115,5 +132,13 @@ export class I18nService {
         // `/`, `/privacy` and `/license` pick the visitor's language; the blog has no such page, so its default is Arabic like `/`.
         const xDefault = page === 'home' || page === 'privacy' || page === 'license' ? path : `ar/${path}`;
         link({ rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/${xDefault}` });
+
+        if (ld) {
+            const script = this.document.createElement('script');
+            script.type = 'application/ld+json';
+            // `<` escaped so post text can never close the script element.
+            script.textContent = JSON.stringify(ld).replace(/</g, '\\u003c');
+            head.appendChild(script);
+        }
     }
 }
