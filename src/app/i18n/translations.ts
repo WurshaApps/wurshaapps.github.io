@@ -96,7 +96,7 @@ export interface Dict {
     features: {
         title: string;
         subtitle: string;
-        tabs: { id: SectionId; label: string; title: string; lede: string; points: string[]; note?: string; shots: SceneId[] }[];
+        tabs: { id: SectionId; label: string; title: string; points: string[]; note?: string; shots: SceneId[] }[];
     };
     download: {
         title: string;

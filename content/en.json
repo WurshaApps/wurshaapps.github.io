@@ -182,7 +182,6 @@
                 "id": "read",
                 "label": "Read",
                 "title": "The original Mushaf pages",
-                "lede": "In the riwaya you recite, and in the script your eyes already know.",
                 "points": [
                     "{mushafs} in the riwayat of Hafs, Warsh, Qalun and others, with a choice for each khatma",
                     "Several khatmas, each keeping its own Mushaf, place and reciter",
@@ -200,7 +199,6 @@
                 "id": "listen",
                 "label": "Listen",
                 "title": "Recitations by {tartilReciters}",
-                "lede": "Whole surahs, or verse by verse with the verse highlighted on the page.",
                 "points": [
                     "Whole-surah recitations by {tartilReciters}, with playlists and favorite surahs",
                     "Verse-by-verse recitation by {verseReciters}, followed on the Mushaf page",
@@ -217,7 +215,6 @@
                 "id": "memorize",
                 "label": "Memorize",
                 "title": "Repeat, then recite from memory",
-                "lede": "Set the number of repeats, the pause and the recitation speed. Then recite, and the app follows you word by word.",
                 "points": [
                     "Repeat a verse or a passage as many times as you choose",
                     "A pause between verses, so you can recite after the reciter",
@@ -234,7 +231,6 @@
                 "id": "reflect",
                 "label": "Reflect",
                 "title": "The commentators on every verse",
-                "lede": "Tafsir, i'rab, qira'at and translations, right at the verse in front of you.",
                 "points": [
                     "{books} of tafsir, Quran sciences, qira'at and translations of the meanings",
                     "A word's meaning and grammar with a tap",

@@ -537,7 +537,6 @@
                             "id",
                             "label",
                             "title",
-                            "lede",
                             "points",
                             "shots"
                         ],
@@ -557,10 +556,6 @@
                                 "minLength": 1
                             },
                             "title": {
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "lede": {
                                 "type": "string",
                                 "minLength": 1
                             },
