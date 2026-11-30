@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RevealDirective } from '../shared/motion';
 import { I18nService } from '../i18n/i18n.service';
 import type { EditionId } from '../i18n/translations';
-import { APPS, storeUrl } from '../shared/catalog';
+import { APPS } from '../shared/catalog';
 import { DEVICE_PLATFORMS, PLATFORM_ICONS, downloadUrl, type DevicePlatform } from '../shared/download';
 import { IconComponent } from '../shared/icon.component';
 
@@ -17,7 +17,7 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
 
 /**
  * «تنزيل حامل القرآن»: the main app for every platform, then the specialized editions in one line (the front page
- * is about the main app only; specs/website-redesign.md §2). On wider screens a QR code of wursha.com/madina (which
+ * is about the main app only; specs/website-redesign.md §2), each a card with its icon. On wider screens a QR code of wursha.com/madina (which
  * opens Google Play or the App Store by device; public/madina/) sits beside the heading, for scanning with a phone.
  */
 @Component({
@@ -49,8 +49,20 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
                     }
                 }
             </div>
-            <!-- One line: whitespace between the parts would show as spaces around the links. -->
-            <p class="editions">@for (part of editionParts(); track $index) {@if (part.href) {<a [href]="part.href" rel="noopener">{{ part.text }}</a>} @else {{{ part.text }}}}</p>
+            <div class="editions">
+                <p>{{ editionsText().lead }}</p>
+                <ul>
+                    @for (app of editionApps; track app.id) {
+                        <li>
+                            <a class="card edition" [href]="'/' + app.release">
+                                <img [src]="'editions/' + app.id + '-icon.webp'" alt="" width="52" height="52" loading="lazy" />
+                                <b>{{ t.editions.list[app.id].name }}</b>
+                            </a>
+                        </li>
+                    }
+                </ul>
+                <p class="muted">{{ editionsText().tail }}</p>
+            </div>
         </section>
     `,
     styles: `
@@ -65,8 +77,12 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
         .ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--brand-soft); color: var(--on-brand-soft); }
         .target b { font-size: 22px; line-height: 1.2; }
         .target .muted { font-size: 16px; line-height: 1.3; }
-        .editions { padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 18px; }
-        @media (max-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        .editions { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 18px; }
+        .editions ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+        .edition { display: flex; align-items: center; gap: 12px; height: 100%; padding: 12px 14px; }
+        .edition img { flex-shrink: 0; width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 4px 10px rgb(13 72 74 / 0.18); }
+        .edition b { font-size: 18px; line-height: 1.3; }
+        @media (max-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .editions ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         /* Phones open the store from the cards; there is nothing to scan with. */
         @media (max-width: 760px) { .qr { display: none; } }
         @media (max-width: 560px) {
@@ -85,22 +101,12 @@ export class DownloadComponent {
         return downloadUrl(p, this.i18n.lang());
     }
 
-    /**
-     * `download.editions` with `{apps}` replaced by the editions' names, each linked to its store: App Store on Apple
-     * devices once known, Google Play otherwise (every edition is on both).
-     */
-    readonly editionParts = computed(() => {
-        const t = this.i18n.t();
-        const lang = this.i18n.lang();
-        const [before, after] = t.download.editions.split('{apps}');
-        const apps = APPS.slice(1);
-        const parts: { text: string; href?: string }[] = [{ text: before }];
-        const joiners = this.i18n.listJoiners(apps.length);
-        apps.forEach((app, i) => {
-            if (joiners[i]) parts.push({ text: joiners[i] });
-            parts.push({ text: t.editions.list[app.id as EditionId].name, href: storeUrl(app, 'android', lang) ?? storeUrl(app, 'ios', lang) });
-        });
-        parts.push({ text: after ?? '' });
-        return parts;
+    /** The specialized editions, each linked to its short link (`/tjwid`…, public/<release>/), which opens its store. */
+    readonly editionApps = APPS.slice(1).map((app) => ({ id: app.id as EditionId, release: app.release }));
+
+    /** `download.editions` around `{apps}`: the line before the edition cards, and the one after (without its stop). */
+    readonly editionsText = computed(() => {
+        const [lead, tail = ''] = this.i18n.t().download.editions.split('{apps}');
+        return { lead: lead.trim(), tail: tail.replace(/^[\s.।۔]+/, '').trim() };
     });
 }
