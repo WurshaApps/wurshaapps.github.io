@@ -42,6 +42,13 @@
             "many": "{n} Bücher",
             "hundred": "{n} Bücher"
         },
+        "reciters": {
+            "one": "1 Rezitator",
+            "two": "2 Rezitatoren",
+            "few": "{n} Rezitatoren",
+            "many": "{n} Rezitatoren",
+            "hundred": "{n} Rezitatoren"
+        },
         "tartilReciters": {
             "one": "1 Rezitator",
             "two": "2 Rezitatoren",
@@ -458,10 +465,10 @@
             "mb": "{n} MB"
         },
         "recitations": {
-            "metaTitle": "Rezitationen: ganze Suren als Tartil von {tartilReciters} — Quran Holder",
-            "metaDescription": "Ganze Suren als Tartil von {tartilReciters} in {tartilRecordings} und mehreren Riwayat, zum Anhören in der App Quran Holder oder zum Herunterladen und Offline-Hören.",
+            "metaTitle": "Rezitationen von {reciters} — Quran Holder",
+            "metaDescription": "Rezitationen von {reciters} in verschiedenen Riwayat, zum Anhören in Quran Holder oder zum Herunterladen und Offline-Hören.",
             "title": "Rezitationen",
-            "lede": "Ganze Suren als Tartil von {tartilReciters} in {tartilRecordings}, zum Anhören in Quran Holder oder zum Herunterladen und Offline-Hören. {verseRecordings} Vers für Vers von {verseReciters}, in Quran Holder auf der Mushaf-Seite mitzuverfolgen und zum Auswendiglernen zu wiederholen.",
+            "lede": "Rezitationen von {reciters} in verschiedenen Riwayat, zum Anhören in Quran Holder oder zum Herunterladen und Offline-Hören.",
             "searchHint": "Nach Rezitator oder Riwaya suchen",
             "otherRiwayat": "Weitere Riwayat",
             "letter": "Buchstabe {letter}"

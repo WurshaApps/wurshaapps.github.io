@@ -42,6 +42,13 @@
             "many": "{n} livres",
             "hundred": "{n} livres"
         },
+        "reciters": {
+            "one": "1 récitateur",
+            "two": "2 récitateurs",
+            "few": "{n} récitateurs",
+            "many": "{n} récitateurs",
+            "hundred": "{n} récitateurs"
+        },
         "tartilReciters": {
             "one": "1 récitateur",
             "two": "2 récitateurs",
@@ -458,10 +465,10 @@
             "mb": "{n} Mo"
         },
         "recitations": {
-            "metaTitle": "Récitations : le tartil de sourates complètes par {tartilReciters} — Quran Holder",
-            "metaDescription": "Le tartil de sourates complètes par {tartilReciters}, en {tartilRecordings} dans plusieurs riwayat, à écouter dans l'application Quran Holder ou à télécharger pour une écoute hors ligne.",
+            "metaTitle": "Récitations par {reciters} — Quran Holder",
+            "metaDescription": "Des récitations par {reciters} dans plusieurs riwayat, à écouter dans Quran Holder ou à télécharger pour une écoute hors ligne.",
             "title": "Récitations",
-            "lede": "Le tartil de sourates complètes par {tartilReciters}, en {tartilRecordings}, à écouter dans Quran Holder ou à télécharger pour une écoute hors ligne. {verseRecordings} verset par verset par {verseReciters}, à suivre dans Quran Holder sur la page du Mushaf et à répéter pour mémoriser.",
+            "lede": "Des récitations par {reciters} dans plusieurs riwayat, à écouter dans Quran Holder ou à télécharger pour une écoute hors ligne.",
             "searchHint": "Rechercher par récitateur ou par riwaya",
             "otherRiwayat": "Autres riwayat",
             "letter": "Lettre {letter}"

@@ -42,6 +42,13 @@
             "many": "{n} kitab",
             "hundred": "{n} kitab"
         },
+        "reciters": {
+            "one": "1 qari",
+            "two": "2 qari",
+            "few": "{n} qari",
+            "many": "{n} qari",
+            "hundred": "{n} qari"
+        },
         "tartilReciters": {
             "one": "1 qari",
             "two": "2 qari",
@@ -458,10 +465,10 @@
             "mb": "{n} MB"
         },
         "recitations": {
-            "metaTitle": "Murattal: surah lengkap dari {tartilReciters} — Quran Holder",
-            "metaDescription": "Murattal surah lengkap dari {tartilReciters} dalam {tartilRecordings} dengan berbagai riwayat. Dengarkan di aplikasi Quran Holder atau unduh untuk didengarkan tanpa internet.",
+            "metaTitle": "Murattal dari {reciters} — Quran Holder",
+            "metaDescription": "Murattal dari {reciters} dalam berbagai riwayat, untuk didengarkan di Quran Holder atau diunduh dan didengarkan tanpa internet.",
             "title": "Murattal",
-            "lede": "Murattal surah lengkap dari {tartilReciters} dalam {tartilRecordings}. Dengarkan di Quran Holder atau unduh untuk didengarkan tanpa internet. {verseRecordings} ayat per ayat dari {verseReciters}. Ikuti di halaman Mushaf di Quran Holder dan ulangi untuk menghafal.",
+            "lede": "Murattal dari {reciters} dalam berbagai riwayat, untuk didengarkan di Quran Holder atau diunduh dan didengarkan tanpa internet.",
             "searchHint": "Cari nama qari atau riwayat",
             "otherRiwayat": "Riwayat lainnya",
             "letter": "Huruf {letter}"

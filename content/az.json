@@ -42,6 +42,13 @@
             "many": "{n} kitab",
             "hundred": "{n} kitab"
         },
+        "reciters": {
+            "one": "1 qari",
+            "two": "2 qari",
+            "few": "{n} qari",
+            "many": "{n} qari",
+            "hundred": "{n} qari"
+        },
         "tartilReciters": {
             "one": "1 qari",
             "two": "2 qari",
@@ -458,10 +465,10 @@
             "mb": "{n} MB"
         },
         "recitations": {
-            "metaTitle": "Tilavətlər: {tartilReciters}dən tam surə tilavətləri — Quran Hafizi",
-            "metaDescription": "Müxtəlif rəvayətlərdə {tartilReciters}dən {tartilRecordings} tam surə tilavəti. Quran Hafizi tətbiqində dinləyin və ya yükləyib internetsiz dinləyin.",
+            "metaTitle": "Tilavətlər: {reciters}dən — Quran Hafizi",
+            "metaDescription": "{reciters}dən müxtəlif rəvayətlərdə tilavətlər: Quran Hafizində dinləyin və ya yükləyib internetsiz dinləyin.",
             "title": "Tilavətlər",
-            "lede": "{tartilReciters}dən {tartilRecordings} tam surə tilavəti. Quran Hafizində dinləyin və ya yükləyib internetsiz dinləyin. {verseReciters}dən ayə-ayə {verseRecordings}. Quran Hafizində Mushaf səhifəsində izləyin və əzbərləmək üçün təkrarlayın.",
+            "lede": "{reciters}dən müxtəlif rəvayətlərdə tilavətlər: Quran Hafizində dinləyin və ya yükləyib internetsiz dinləyin.",
             "searchHint": "Qarinin və ya rəvayətin adı ilə axtarın",
             "otherRiwayat": "Digər rəvayətlər",
             "letter": "{letter} hərfi"

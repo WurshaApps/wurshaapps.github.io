@@ -12,6 +12,7 @@ export type CountKey =
     | 'mushafs'
     | 'riwayat'
     | 'books'
+    | 'reciters'
     | 'tartilReciters'
     | 'tartilRecordings'
     | 'verseReciters'

@@ -42,6 +42,13 @@
             "many": "{n} ta kitob",
             "hundred": "{n} ta kitob"
         },
+        "reciters": {
+            "one": "1 qori",
+            "two": "2 qori",
+            "few": "{n} qori",
+            "many": "{n} qori",
+            "hundred": "{n} qori"
+        },
         "tartilReciters": {
             "one": "1 qori",
             "two": "2 qori",
@@ -458,10 +465,10 @@
             "mb": "{n} MB"
         },
         "recitations": {
-            "metaTitle": "Tilovatlar: {tartilReciters} ijrosida toʻliq suralar — Hamil Al-Quran",
-            "metaDescription": "Turli rivoyatlarda {tartilReciters} ijrosidagi toʻliq suralar, {tartilRecordings}. Hamil Al-Quran ilovasida tinglang yoki yuklab olib, internetsiz tinglang.",
+            "metaTitle": "Tilovatlar: {reciters} ijrosida — Hamil Al-Quran",
+            "metaDescription": "{reciters} ijrosidagi turli rivoyatlardagi tilovatlar: Hamil Al-Quran ilovasida tinglang yoki yuklab olib, internetsiz tinglang.",
             "title": "Tilovatlar",
-            "lede": "{tartilReciters} ijrosidagi toʻliq suralar, {tartilRecordings}. Hamil Al-Quran ilovasida tinglang yoki yuklab olib, internetsiz tinglang. {verseReciters} ijrosida oyatma-oyat tilovatlar, {verseRecordings}. Hamil Al-Quran ilovasida Mushaf sahifasida kuzatib boring va yodlash uchun takrorlang.",
+            "lede": "{reciters} ijrosidagi turli rivoyatlardagi tilovatlar: Hamil Al-Quran ilovasida tinglang yoki yuklab olib, internetsiz tinglang.",
             "searchHint": "Qori yoki rivoyat nomi boʻyicha qidiring",
             "otherRiwayat": "Boshqa rivoyatlar",
             "letter": "«{letter}» harfi"

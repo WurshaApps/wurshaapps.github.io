@@ -42,6 +42,13 @@
             "many": "{n} kitap",
             "hundred": "{n} kitap"
         },
+        "reciters": {
+            "one": "1 kâri",
+            "two": "2 kâri",
+            "few": "{n} kâri",
+            "many": "{n} kâri",
+            "hundred": "{n} kâri"
+        },
         "tartilReciters": {
             "one": "1 kâri",
             "two": "2 kâri",
@@ -458,10 +465,10 @@
             "mb": "{n} MB"
         },
         "recitations": {
-            "metaTitle": "Tilavetler: {tartilReciters}den baştan sona sure tilavetleri — Kur'an Hafızı",
-            "metaDescription": "Farklı rivayetlerde {tartilReciters}den {tartilRecordings} sure tilaveti. Kur'an Hafızı uygulamasında dinleyin ya da indirip internetsiz dinleyin.",
+            "metaTitle": "Tilavetler: {reciters}den — Kur'an Hafızı",
+            "metaDescription": "{reciters}den farklı rivayetlerde tilavetler; Kur'an Hafızı'nda dinleyin ya da indirip internetsiz dinleyin.",
             "title": "Tilavetler",
-            "lede": "{tartilReciters}den {tartilRecordings} sure tilaveti. Kur'an Hafızı'nda dinleyin ya da indirip internetsiz dinleyin. {verseReciters}den ayet ayet {verseRecordings}. Kur'an Hafızı'nda Mushaf sayfasında takip edin, ezber için tekrarlayın.",
+            "lede": "{reciters}den farklı rivayetlerde tilavetler; Kur'an Hafızı'nda dinleyin ya da indirip internetsiz dinleyin.",
             "searchHint": "Kâri veya rivayet adıyla arayın",
             "otherRiwayat": "Diğer rivayetler",
             "letter": "{letter} harfi"

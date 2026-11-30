@@ -138,6 +138,7 @@
                 "mushafs",
                 "riwayat",
                 "books",
+                "reciters",
                 "tartilReciters",
                 "tartilRecordings",
                 "verseReciters",
@@ -155,6 +156,9 @@
                     "$ref": "#/$defs/countForms"
                 },
                 "books": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "reciters": {
                     "$ref": "#/$defs/countForms"
                 },
                 "tartilReciters": {
