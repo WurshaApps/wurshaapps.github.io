@@ -1,36 +1,264 @@
 {
     "$schema": "./schemas/content.schema.json",
     "meta": {
-        "title": "Wursha — Tefsir ve tilavetli Mushaf uygulamaları",
-        "description": "Beş Mushaf (Medine, Tecvidli, Verş, Kalun, Şemerli), 50+ tefsir ve meal kitabı, 200+ kâri. Ücretsiz ve reklamsız; iPhone, iPad, Android, Mac ve Windows için."
+        "title": "Kur'an Hafızı: Mushafınızda okuyun, âlimlerin sözleriyle tedebbür edin — Wursha",
+        "description": "Wursha'dan Kur'an Hafızı: asıl sayfalarıyla {mushafs}; tefsir, kıraat, Kur'an ilimleri ve mealde {books}; {tartilReciters}den tilavetler, ezkâr ve Kur'an radyoları. iPhone, iPad, Android, Mac, Windows ve Linux için ücretsiz ve reklamsız."
     },
     "brand": "Wursha",
     "nav": {
-        "editions": "Mushaflar",
-        "features": "Özellikler",
+        "label": "Bölümler",
+        "home": "Ana sayfa",
+        "mushafs": "Mushaflar",
         "library": "Kütüphane",
+        "recitations": "Tilavetler",
+        "athkar": "Ezkâr",
+        "radio": "Radyo ve TV",
         "blog": "Blog",
-        "language": "Dil"
+        "download": "Uygulamayı indir",
+        "language": "Dil",
+        "menu": "Menü",
+        "close": "Menüyü kapat",
+        "skip": "İçeriğe geç"
     },
-    "hero": {
-        "title": "Bildiğiniz *Mushaf*, etrafındaki her şeyle birlikte",
-        "subtitle": "Her hatim için seçebileceğiniz 25'ten fazla Mushaf, 50'den fazla tefsir ve meal kitabı, 200'ü aşkın kâri, canlı Kuran radyosu ve televizyonu, ezber testi, vurgulama ve notlarla kitap okuyucu, ve Kuran'da köke göre arama tek bir uygulamada. Ücretsiz ve reklamsız.",
-        "cta": "Ücretsiz indirin",
-        "ctaSecondary": "Mushafınızı seçin",
-        "platforms": "iPhone, iPad, Android, Mac ve Windows için.",
-        "imageAlt": "Uygulamada Medine Mushafının karşılıklı iki sayfası",
-        "news": {
-            "label": "Yeni",
-            "text": "Sürüm 39: yeni tasarım, kitap okuyucu ve Kuran'da köke göre arama"
+    "counts": {
+        "mushafs": {
+            "one": "1 Mushaf",
+            "two": "2 Mushaf",
+            "few": "{n} Mushaf",
+            "many": "{n} Mushaf",
+            "hundred": "{n} Mushaf"
+        },
+        "riwayat": {
+            "one": "1 rivayet",
+            "two": "2 rivayet",
+            "few": "{n} rivayet",
+            "many": "{n} rivayet",
+            "hundred": "{n} rivayet"
+        },
+        "books": {
+            "one": "1 kitap",
+            "two": "2 kitap",
+            "few": "{n} kitap",
+            "many": "{n} kitap",
+            "hundred": "{n} kitap"
+        },
+        "tartilReciters": {
+            "one": "1 kâri",
+            "two": "2 kâri",
+            "few": "{n} kâri",
+            "many": "{n} kâri",
+            "hundred": "{n} kâri"
+        },
+        "tartilRecordings": {
+            "one": "1 kayıt",
+            "two": "2 kayıt",
+            "few": "{n} kayıt",
+            "many": "{n} kayıt",
+            "hundred": "{n} kayıt"
+        },
+        "verseReciters": {
+            "one": "1 kâri",
+            "two": "2 kâri",
+            "few": "{n} kâri",
+            "many": "{n} kâri",
+            "hundred": "{n} kâri"
+        },
+        "verseRecordings": {
+            "one": "1 kayıt",
+            "two": "2 kayıt",
+            "few": "{n} kayıt",
+            "many": "{n} kayıt",
+            "hundred": "{n} kayıt"
+        },
+        "athkarChapters": {
+            "one": "1 bölüm",
+            "two": "2 bölüm",
+            "few": "{n} bölüm",
+            "many": "{n} bölüm",
+            "hundred": "{n} bölüm"
+        },
+        "athkar": {
+            "one": "1 zikir",
+            "two": "2 zikir",
+            "few": "{n} zikir",
+            "many": "{n} zikir",
+            "hundred": "{n} zikir"
+        },
+        "stations": {
+            "one": "1 radyo istasyonu",
+            "two": "2 radyo istasyonu",
+            "few": "{n} radyo istasyonu",
+            "many": "{n} radyo istasyonu",
+            "hundred": "{n} radyo istasyonu"
+        },
+        "channels": {
+            "one": "1 kanal",
+            "two": "2 kanal",
+            "few": "{n} kanal",
+            "many": "{n} kanal",
+            "hundred": "{n} kanal"
         }
     },
+    "hero": {
+        "title": "Mushafınızda okuyun, *âlimlerin sözleriyle tedebbür edin*",
+        "subtitle": "Asıl sayfalarıyla {mushafs}; tefsir, kıraat, Kur'an ilimleri ve mealde {books}; {tartilReciters}den tilavetler bir arada. Ücretsiz ve reklamsız.",
+        "cta": "Uygulamayı indir",
+        "download": {
+            "any": {
+                "title": "Uygulamayı indir",
+                "sub": "Tüm cihazlar için ücretsiz"
+            },
+            "ios": {
+                "title": "iPhone ve iPad için indir",
+                "sub": "App Store'dan ücretsiz"
+            },
+            "android": {
+                "title": "Android için indir",
+                "sub": "Google Play'den ücretsiz"
+            },
+            "mac": {
+                "title": "Mac için indir",
+                "sub": "Ücretsiz · .dmg dosyası"
+            },
+            "windows": {
+                "title": "Windows için indir",
+                "sub": "Ücretsiz · Windows 10 ve üzeri"
+            },
+            "linux": {
+                "title": "Linux için indir",
+                "sub": "Ücretsiz · .deb paketi"
+            }
+        },
+        "more": "{platforms} için de mevcut",
+        "imageAlt": "Uygulamada Medine Mushafının karşılıklı iki sayfası",
+        "phoneAlt": "Uygulamada bir ayetin tefsir ekranı",
+        "news": {
+            "label": "Yeni",
+            "text": "Sürüm 39: kitap okuyucu ve Kur'an'da köke göre arama"
+        }
+    },
+    "sections": {
+        "title": "Uygulamanın bölümleri",
+        "subtitle": "İlgilendiğiniz bölümden başlayın.",
+        "tiles": {
+            "read": {
+                "title": "Okuma",
+                "text": "{riwayat}te {mushafs}, birden çok hatim"
+            },
+            "listen": {
+                "title": "Dinleme",
+                "text": "{tartilReciters}den tilavetler, sure sure ya da ayet ayet"
+            },
+            "memorize": {
+                "title": "Ezber",
+                "text": "Tekrar ve hataları gösteren ezber testi"
+            },
+            "reflect": {
+                "title": "Tedebbür",
+                "text": "Tefsir, kıraat ve Kur'an ilimlerinde {books}"
+            },
+            "athkar": {
+                "title": "Ezkâr",
+                "text": "Günlük ezkârdan {athkarChapters}"
+            },
+            "radio": {
+                "title": "Radyo ve TV",
+                "text": "{stations} ve Harameyn'den canlı yayın"
+            }
+        }
+    },
+    "features": {
+        "title": "Uygulamada neler var",
+        "subtitle": "Her bölümde size yardımcı olacak araçlar.",
+        "tabs": [
+            {
+                "id": "read",
+                "label": "Okuma",
+                "title": "Mushafın asıl sayfaları",
+                "lede": "Okuduğunuz rivayetle, gözünüzün alıştığı hatla.",
+                "points": [
+                    "Hafs, Verş, Kalun ve diğer rivayetlerde {mushafs}; her hatim için birini seçin",
+                    "Birden çok hatim; her birinin Mushafı, kaldığı yer ve kârisi ayrı saklanır",
+                    "Gece modu, farklı sayfa renkleri ve cihazı yan çevirince yan yana iki sayfa",
+                    "Kur'an'da harekeli, harekesiz ve köke göre arama",
+                    "Ayeti görsel olarak ya da tefsiriyle birlikte metin olarak paylaşma"
+                ],
+                "shots": [
+                    "night",
+                    "tracks",
+                    "share"
+                ]
+            },
+            {
+                "id": "listen",
+                "label": "Dinleme",
+                "title": "{tartilReciters}den tilavetler",
+                "lede": "Sureyi baştan sona ya da ayet ayet dinleyin; okunan ayet sayfada vurgulanır.",
+                "points": [
+                    "{tartilReciters}den sure tilavetleri, çalma listeleri ve favori sureler",
+                    "{verseReciters}den ayet ayet tilavet; Mushaf sayfasında takip edersiniz",
+                    "Sureleri indirip internetsiz dinleme",
+                    "Kur'an ve Kur'an ilimleri yayını yapan {stations} ve Harameyn-i Şerifeyn'den canlı yayın"
+                ],
+                "shots": [
+                    "tartil",
+                    "radio",
+                    "tv"
+                ]
+            },
+            {
+                "id": "memorize",
+                "label": "Ezber",
+                "title": "Önce tekrar, sonra ezberden okuma",
+                "lede": "Tekrar sayısını, aradaki duraklamayı ve tilavet hızını ayarlayın; sonra ezberden okuyun, uygulama sizi kelime kelime takip etsin.",
+                "points": [
+                    "Bir ayeti veya bölümü dilediğiniz kadar tekrarlama",
+                    "Kâriden sonra tekrar etmeniz için ayetler arasında duraklama",
+                    "Her hata sayfada yerinde gösterilir; internetsiz çalışır, sesiniz cihazınızdan çıkmaz",
+                    "Tekrar edilecek ayetler ve her oturum için bir sonuç"
+                ],
+                "note": "Ezber testi beta aşamasındadır.",
+                "shots": [
+                    "memorize",
+                    "recite"
+                ]
+            },
+            {
+                "id": "reflect",
+                "label": "Tedebbür",
+                "title": "Her ayette müfessirlerin sözleri",
+                "lede": "Tefsir, i'rab, kıraatler ve mealler, okuduğunuz ayetin hemen yanında.",
+                "points": [
+                    "Tefsir, Kur'an ilimleri, kıraat ve Kur'an meallerinde {books}",
+                    "Bir kelimeye dokunun, anlamını ve i'rabını görün",
+                    "Vurgulama ve notlarla kitap okuma, her kitap için ayrı bir defter",
+                    "Günlük ezkâr, her zikir için sayaçla"
+                ],
+                "shots": [
+                    "meaning",
+                    "athkar"
+                ]
+            }
+        ]
+    },
+    "download": {
+        "title": "Kur'an Hafızı'nı indirin",
+        "subtitle": "Tüm cihazlarınızda ücretsiz ve reklamsız.",
+        "platforms": {
+            "ios": "iPhone ve iPad",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "notes": {
+            "mac": "Apple ve Intel işlemcili Mac'ler için",
+            "windows": "Windows 10 ve üzeri",
+            "linux": "Ubuntu ve ona dayalı dağıtımlar için"
+        },
+        "editions": "Belirli bir Mushafı isteyenler için Android ve iPhone'da ayrı uygulamalar da var: {apps}. Bunların tüm Mushafları Kur'an Hafızı'nda da bulunur."
+    },
     "editions": {
-        "title": "Mushafınızı seçin",
-        "subtitle": "Kur'an Hafızı ana uygulamadır: tüm Mushaflar, tüm rivayetler ve kütüphanenin tamamı tek yerde. Özel sürümler tek bir Mushaf veya rivayetle sınırlıdır; kütüphane, tilavetler ve araçlar aynıdır.",
-        "mainLabel": "Ana uygulama",
-        "specialTitle": "Özel sürümler",
-        "specialSubtitle": "Tek bir Mushaf veya rivayet etrafında kurulmuş daha küçük uygulamalar. Her biri kendi Mushafıyla açılır ve yalnızca kartında listelenen Mushafları indirir. Hepsi Kur'an Hafızı'nda da var.",
-        "layoutsTitle": "Bu uygulamadaki Mushaflar",
         "list": {
             "madina": {
                 "name": "Kur'an Hafızı",
@@ -38,11 +266,11 @@
             },
             "tajweed": {
                 "name": "Tecvidli Mushaf",
-                "line": "Her tecvid kuralı renkle işaretli, Hafs ve Verş rivayetinde, her rengin açıklamasıyla"
+                "line": "Hafs ve Verş rivayetinde, tecvid kuralları renkli; her rengi açıklayan bir rehberle"
             },
             "warsh": {
                 "name": "Verş Mushafı",
-                "line": "Üç Verş Mushafı; biri Verş'in Hafs'tan ayrıldığı yerleri renkle gösterir"
+                "line": "Verş rivayetinde üç Mushaf; biri Hafs'tan ayrıldığı yerleri renkle gösterir"
             },
             "qalon": {
                 "name": "Kalun ve Libya Mushafı",
@@ -50,151 +278,22 @@
             },
             "shamarli": {
                 "name": "Şemerli Mushafı",
-                "line": "Şemerli düzeninde sekiz Mushaf; kenarlarda kıraat notları olan asıl Şemerli de aralarında"
+                "line": "Şemerli düzeninde sekiz Mushaf; kenarında kıraat notları olan Şemerli de aralarında"
             }
         }
     },
-    "story": {
-        "title": "Her Mushafın içinde",
-        "subtitle": "Beş Mushafın hepsinde aynı araçlar var.",
-        "screensNote": "Ekran görüntüleri uygulamanın İngilizce arayüzünü gösterir; uygulama Türkçe olarak da kullanılabilir.",
-        "scenes": [
-            {
-                "id": "radio",
-                "title": "Kuran radyosu, *canlı*",
-                "subtitle": "80+ istasyon: tilavet, tefsir ve mealler",
-                "items": [
-                    "Mısır, Suudi Arabistan, BAE ve diğer ülkelerden resmî Kuran radyoları",
-                    "Tefsir ve Kuran ilimleri, meal, kıraat ve zikir istasyonları",
-                    "İstasyon veya ülkeye göre arayın, favorilerinizi listenin başında tutun"
-                ]
-            },
-            {
-                "id": "tv",
-                "title": "*Harameyn* canlı",
-                "subtitle": "Kuran TV kanalları, seçtiğiniz kalitede",
-                "items": [
-                    "Mekke'den Kuran kanalı ve Medine'den Sünnet kanalı",
-                    "İkra ve Huda gibi ilmî kanallar",
-                    "Bağlantınıza uygun yayın kalitesini seçin, 1080p'ye kadar"
-                ]
-            },
-            {
-                "id": "recite",
-                "title": "Ezberden okuyun, *uygulama düzeltsin*",
-                "subtitle": "Sizi kelime kelime takip eden ezber testi (beta)",
-                "items": [
-                    "Ezberden okuyun: uygulama her kelimeyi takip eder ve her hatayı sayfada yerinde işaretler",
-                    "İnternetsiz çalışır, sesiniz cihazınızdan çıkmaz",
-                    "Tekrar edilecek ayetler ve her oturum için bir puan"
-                ],
-                "note": "Kur'an Hafızı, Tecvidli Mushaf ve Şemerli Mushafı uygulamalarında."
-            },
-            {
-                "id": "meaning",
-                "title": "Her ayetin *anlamı*",
-                "subtitle": "Tefsir, meal ve kelime anlamları",
-                "items": [
-                    "Tefsirini görmek için bir ayete, anlamı ve i'rabı için bir kelimeye dokunun",
-                    "El-Muhtasar, El-Müyesser, İbn Kesîr, Sa'dî, Kurtubî ve daha fazlası",
-                    "Türkçe, İngilizce, Fransızca, Almanca, Endonezce, Malayca, Urduca ve diğer dillerde meal"
-                ]
-            },
-            {
-                "id": "tartil",
-                "title": "*200+ kâriyi* dinleyin",
-                "subtitle": "Tam sureler ve çalma listeleri",
-                "items": [
-                    "Tilavet kütüphanesi Tertil'de baştan sona sure tilavetleri",
-                    "Çalma listeleri ve favori sureler",
-                    "Sureleri indirip internetsiz dinleyin",
-                    "Okurken sizinle kalan mini oynatıcı"
-                ]
-            },
-            {
-                "id": "memorize",
-                "title": "Tekrarla, *ezberle*",
-                "subtitle": "Tekrar, ara ve hızı ayarlayın",
-                "items": [
-                    "Okunan ayeti vurgulayan, ayet ayet tilavet",
-                    "Bir ayeti veya bir bölümü dilediğiniz kadar tekrarlayın",
-                    "Tekrarlar arasında ara ve hız ayarı"
-                ],
-                "note": "Ses menüsü, arayüz dili ne olursa olsun Arapçadır."
-            },
-            {
-                "id": "night",
-                "title": "*Gece* göz yormadan okuyun",
-                "subtitle": "Gece modu ve sayfa renkleri",
-                "items": [
-                    "Gece modu ve farklı sayfa renkleri",
-                    "Dilediğiniz hızda otomatik kaydırma",
-                    "Cihazı çevirdiğinizde yan yana iki sayfa"
-                ]
-            },
-            {
-                "id": "tracks",
-                "title": "Aynı anda birden çok *hatim*",
-                "subtitle": "Her birinin kendi Mushafı, yeri ve kârisi",
-                "items": [
-                    "Her hatmin kendi Mushafı, yeri, yer imleri, notları ve kârisi",
-                    "Harekeli, harekesiz veya kök ile arama",
-                    "Sure, cüz ve hizip fihristleri"
-                ]
-            },
-            {
-                "id": "athkar",
-                "title": "Günlük *zikirleriniz*",
-                "subtitle": "Sayaç, tesbih ve kendi listeniz",
-                "items": [
-                    "Sayaç, tesbih ve sesli okuma",
-                    "Kur'an ve Sünnet'ten dualar",
-                    "Kendi zikirlerinizi ekleyin"
-                ],
-                "note": "Zikir metinleri Arapçadır."
-            },
-            {
-                "id": "share",
-                "title": "Ayeti *görsel olarak* paylaşın",
-                "subtitle": "Şık ve paylaşıma hazır",
-                "items": [
-                    "Görsel olarak ya da tefsiriyle birlikte metin olarak paylaşın",
-                    "Fotoğraflar'a yalnızca siz isterseniz kaydedilir"
-                ]
-            }
-        ]
-    },
     "library": {
         "title": "Kütüphane",
-        "subtitle": "Tefsir, Kur'an ilimleri, kıraat ve meal alanında 50'den fazla kitap. Bazıları bir kez indirilir, sonra cihazınızda kalır.",
-        "more": "ve daha fazlası",
-        "groups": [
-            {
-                "title": "Tefsir",
-                "items": ["İbn Kesîr", "Taberî", "Kurtubî", "Sa'dî", "Begavî", "El-Müyesser", "El-Muhtasar", "Et-Tahrîr ve't-Tenvîr"]
-            },
-            {
-                "title": "Kur'an ilimleri",
-                "items": ["Esbâbü'n-Nüzûl (Vâhidî)", "İ'râbü'l-Kur'ân (Da'âs)", "El-Cedvel (i'râb ve sarf)", "Ed-Dürrü'l-Masûn", "En-Neşr (İbnü'l-Cezerî)", "El-Vakf ve'l-İbtidâ"]
-            },
-            {
-                "title": "Kıraatler",
-                "items": ["Kalun an Nâfi", "Verş an Nâfi", "İbn Kesîr", "Ebû Amr", "İbn Âmir", "Şu'be an Âsım", "Hamza", "Kisâî"]
-            },
-            {
-                "title": "Mealler",
-                "items": ["Saheeh International", "Hilali & Khan", "Pickthall", "Fransızca", "Almanca", "Türkçe", "Endonezce", "Urduca"]
-            }
-        ]
+        "text": "Tefsir, kıraat, Kur'an ilimleri ve Kur'an meallerinde {books}. Bazıları bir kez indirilir, sonra cihazınızda kalır.",
+        "all": "Tüm kitaplar"
     },
     "languages": {
-        "title": "Sizin dilinizde",
-        "subtitle": "Uygulama arayüzü 14 dilde sunulur."
+        "title": "14 dilde",
+        "subtitle": "Uygulama arayüzü 14 dilde kullanılabilir."
     },
     "account": {
-        "title": "İsteğe bağlı hesapla eşitleyin",
-        "subtitle": "Hatimlerinizi, zikirlerinizi ve Tartil çalma listelerinizi yedeklemek ve diğer cihazlarınızda kaldığınız yerden devam etmek için Wursha'ya Google veya Apple ile giriş yapın. Giriş yapmak isteğe bağlıdır; tüm özellikler onsuz da çalışır.",
-        "delete": "Hesabınızı silin"
+        "title": "İsteğe bağlı hesapla verilerinizi eşitleyin",
+        "subtitle": "Hatimlerinizi, zikirlerinizi ve Tertil listelerinizi yedeklemek ve diğer cihazlarınızda kaldığınız yerden devam etmek için Wursha'ya Google veya Apple ile giriş yapın. Giriş yapmak isteğe bağlıdır; tüm özellikler onsuz da çalışır."
     },
     "downloads": {
         "version": "Sürüm",
@@ -212,26 +311,249 @@
             "linux": ".deb indir",
             "flathub": "Flathub"
         },
-        "winNote": "Windows 10 ve üzeri.",
-        "desktopNote": "Mac, Windows veya Linux'ta mı? {app} uygulamasını indirin: bu uygulamanın tüm Mushafları ve özellikleri onda var."
+        "winNote": "Windows 10 ve üzeri."
     },
     "footer": {
-        "about": "Wursha Digital Apps, Kur'an Hafızı ve Khair Zad Mushaf uygulamalarını yayımlar.",
+        "about": "Mushaf uygulamaları Wursha Digital Apps tarafından geliştirilir.",
         "rights": "© Wursha Digital Apps",
         "privacy": "Gizlilik politikası",
-        "license": "Lisans"
+        "license": "Lisans",
+        "columns": {
+            "download": "İndir",
+            "sections": "Bölümler",
+            "about": "Wursha hakkında"
+        }
+    },
+    "catalogs": {
+        "breadcrumb": "Sayfa yolu",
+        "search": "Ara",
+        "all": "Tümü",
+        "noResults": "“{q}” için sonuç yok.",
+        "getApp": "Kur'an Hafızı'nda okuyun",
+        "getAppNote": {
+            "any": "Cihazınızı seçmeniz için ana sayfadaki indirme bölümüne gider.",
+            "ios": "Ücretsiz indirmeniz için Kur'an Hafızı'nın App Store sayfasını açar.",
+            "android": "Ücretsiz indirmeniz için Kur'an Hafızı'nın Google Play sayfasını açar.",
+            "mac": "Kur'an Hafızı'nın Mac kurulum dosyasını (.dmg) ücretsiz indirir.",
+            "windows": "Kur'an Hafızı'nın Windows kurulum dosyasını (.exe) ücretsiz indirir.",
+            "linux": "Kur'an Hafızı'nın Ubuntu paketini (.deb) ücretsiz indirir.",
+            "flathub": "Ücretsiz indirmeniz için Kur'an Hafızı'nın Flathub sayfasını açar."
+        },
+        "mushafs": {
+            "metaTitle": "Mushaflar: asıl sayfalarıyla {mushafs} — Kur'an Hafızı",
+            "metaDescription": "{riwayat}te {mushafs}: Medine Mushafı, Kral Fahd Kompleksi Mushafları, Şemerli, Tecvidli, Khair Zad ve Nahhas Mushafları, asıl sayfalarıyla Kur'an Hafızı uygulamasında.",
+            "title": "Mushaflar",
+            "lede": "{riwayat}te, asıl sayfalarıyla {mushafs}. Dilediğinizi Kur'an Hafızı'na indirin.",
+            "other": "Diğer Mushaflar"
+        },
+        "mushaf": {
+            "riwaya": "{riwaya} rivayeti",
+            "facts": {
+                "pages": "sayfa",
+                "lines": "sayfa başına satır",
+                "size": "İndirme boyutu",
+                "version": "Sürüm"
+            },
+            "previews": "Sayfa önizlemeleri",
+            "previewAlt": "{name}, sayfa {n}",
+            "page": "Sayfa {n}",
+            "features": "Özellikler",
+            "unavailable": "Bu Mushafta yok",
+            "featureNames": {
+                "words": {
+                    "title": "Kelime seçimi",
+                    "text": "Anlamı ve okunuşu için bir kelimeye dokunun"
+                },
+                "farsh": {
+                    "title": "Ferş işaretleri",
+                    "text": "Kıraat imamlarının ayrıldığı yerleri okuyuşlarıyla işaretler"
+                },
+                "lines": {
+                    "title": "Hassas ayet vurgulama",
+                    "text": "Ayeti satır satır tam olarak vurgular"
+                },
+                "info": {
+                    "title": "Giriş sayfaları",
+                    "text": "Mushafın giriş ve kapanış sayfaları"
+                },
+                "hamsh": {
+                    "title": "Kenar notları",
+                    "text": "Sayfa kenarında notlar"
+                },
+                "tajweed": {
+                    "title": "Tecvid renkleri",
+                    "text": "Tecvid kuralları sayfada renkli"
+                },
+                "colors": {
+                    "title": "Fark renkleri",
+                    "text": "Rivayetin farklılıkları renkli"
+                }
+            },
+            "credits": "Teşekkür",
+            "roles": {
+                "printed": "Basan",
+                "published": "Yayımlayan",
+                "prepared": "Hazırlayan"
+            },
+            "info": {
+                "riwaya": "Rivayet",
+                "publisher": "Yayıncı",
+                "year": "Baskı yılı",
+                "updated": "Son güncelleme"
+            },
+            "related": "Aynı rivayetten",
+            "series": "Aynı seriden",
+            "coverAlt": "{name} kapağı"
+        },
+        "library": {
+            "metaTitle": "Kütüphane: tefsir, kıraat ve Kur'an ilimleri kitapları — Kur'an Hafızı",
+            "metaDescription": "Tefsir, kıraat, Kur'an ilimleri ve Kur'an meallerinde {books}; aralarında İbn Kesîr, Taberî, Kurtubî ve Sa'dî tefsirleri var. Kur'an Hafızı uygulamasında her ayetin yanında okuyun.",
+            "title": "Kütüphane",
+            "lede": "Tefsir, kıraat, Kur'an ilimleri ve Kur'an meallerinde {books}; Kur'an Hafızı'nda her ayetin yanında okuyun.",
+            "searchHint": "Kitap veya yazar adıyla arayın",
+            "categories": {
+                "tafseer": {
+                    "title": "Tefsirler",
+                    "tab": "Tefsir"
+                },
+                "short": {
+                    "title": "Özet tefsirler",
+                    "tab": "Özet"
+                },
+                "qeraat": {
+                    "title": "Kıraatler",
+                    "tab": "Kıraatler"
+                },
+                "quranSciences": {
+                    "title": "Kur'an ilimleri",
+                    "tab": "Kur'an İlimleri"
+                },
+                "translation": {
+                    "title": "Kur'an mealleri",
+                    "tab": "Çeviriler"
+                }
+            }
+        },
+        "book": {
+            "facts": {
+                "download": "İndirme boyutu",
+                "coverage": "Kapsam",
+                "full": "Tüm ayetler",
+                "language": "Dil",
+                "arabic": "Arapça",
+                "rev": "Revizyon"
+            },
+            "sample": "Kitaptan bir örnek",
+            "about": "Kitap hakkında",
+            "source": "Kitabın kaynağı: {source}",
+            "tags": "Konu",
+            "where": "Uygulamada nerede",
+            "whereText": "Ayet sayfasında, “{tab}” sekmesinde.",
+            "related": "{category} bölümünden diğerleri",
+            "died": "ö.",
+            "hijri": "{n} H.",
+            "coverAlt": "{title} kitabının kapağı",
+            "kb": "{n} KB",
+            "mb": "{n} MB"
+        },
+        "recitations": {
+            "metaTitle": "Tilavetler: {tartilReciters}den baştan sona sure tilavetleri — Kur'an Hafızı",
+            "metaDescription": "Farklı rivayetlerde {tartilReciters}den {tartilRecordings} sure tilaveti. Kur'an Hafızı uygulamasında dinleyin ya da indirip internetsiz dinleyin.",
+            "title": "Tilavetler",
+            "lede": "{tartilReciters}den {tartilRecordings} sure tilaveti. Kur'an Hafızı'nda dinleyin ya da indirip internetsiz dinleyin.",
+            "tartil": "Tam sureler",
+            "verse": "Ayet ayet",
+            "verseLede": "{verseReciters}den ayet ayet {verseRecordings}. Kur'an Hafızı'nda Mushaf sayfasında takip edin, ezber için tekrarlayın.",
+            "verseMetaTitle": "Ayet ayet tilavetler: {verseRecordings} — Kur'an Hafızı",
+            "verseMetaDescription": "Husarî, Minşâvî ve Abdülbâsıt'ın da aralarında olduğu {verseReciters}den ayet ayet {verseRecordings}. Kur'an Hafızı uygulamasında Mushaf sayfasında takip edin, ezber için tekrarlayın.",
+            "searchHint": "Kâri veya rivayet adıyla arayın",
+            "kind": "Tilavet türü",
+            "otherRiwayat": "Diğer rivayetler",
+            "more": "ve {n} tane daha",
+            "wholeSurahs": "Tam sureler",
+            "verseByVerse": "Ayet ayet",
+            "letter": "{letter} harfi"
+        },
+        "athkar": {
+            "metaTitle": "Ezkâr: günlük ezkâr ve özel durum duaları — Kur'an Hafızı",
+            "metaDescription": "Günlük ezkâr ve özel durum dualarından {athkarChapters}; kaynakları ve tekrar sayılarıyla {athkar}: sabah ve akşam, uyku, namaz ezkârı ve dahası.",
+            "title": "Ezkâr",
+            "lede": "Günlük ezkâr ve özel durum dualarından {athkarChapters}; kaynakları ve tekrar sayılarıyla {athkar}. Kur'an Hafızı'nda her zikir için bir sayaç var.",
+            "daily": "Günlük ezkâr",
+            "all": "Tüm bölümler",
+            "searchHint": "Bölümlerde arayın",
+            "times": {
+                "one": "bir kez",
+                "two": "iki kez",
+                "few": "{n} kez",
+                "many": "{n} kez",
+                "hundred": "{n} kez"
+            },
+            "next": "Sonraki bölüm",
+            "prev": "Önceki bölüm",
+            "inApp": "Kur'an Hafızı'nda her bölümde kaldığınız yeri saklayan bir sayaç ve ezkârı vaktinde hatırlatan bildirimler var.",
+            "chapterDescription": "{title}: kaynakları ve tekrar sayılarıyla {count}. Kur'an Hafızı uygulamasındaki ezkârdan."
+        },
+        "radio": {
+            "metaTitle": "Radyo ve TV: Kur'an radyoları ve Harameyn'den canlı yayın — Kur'an Hafızı",
+            "metaDescription": "Kur'an-ı Kerim ve Kur'an ilimleri yayını yapan, Kahire ve Riyad'ın resmî Kur'an radyolarının da aralarında olduğu {stations} ve Harameyn'den canlı yayının da bulunduğu {channels}, Kur'an Hafızı uygulamasında.",
+            "title": "Radyo ve TV",
+            "lede": "Kur'an-ı Kerim ve Kur'an ilimleri yayını yapan {stations} ve Harameyn'den canlı yayının da bulunduğu {channels}. Kur'an Hafızı'nda dinleyin ve izleyin.",
+            "tv": "TV",
+            "live": "Canlı",
+            "kinds": {
+                "official": "Resmî radyolar",
+                "knowledge": "İlim ve tefsir",
+                "qiraat": "Kıraatler",
+                "themed": "Çeşitli tilavetler",
+                "athkar": "Ezkâr",
+                "translation": "Kur'an mealleri"
+            },
+            "tvKinds": {
+                "haramain": "Harameyn",
+                "official": "Resmî",
+                "reciter": "Kâriler",
+                "knowledge": "İlim"
+            },
+            "countries": {
+                "EG": "Mısır",
+                "SA": "Suudi Arabistan",
+                "KW": "Kuveyt",
+                "AE": "Birleşik Arap Emirlikleri",
+                "JO": "Ürdün",
+                "MA": "Fas",
+                "DZ": "Cezayir",
+                "TN": "Tunus",
+                "LY": "Libya",
+                "SD": "Sudan",
+                "PS": "Filistin",
+                "QA": "Katar",
+                "OM": "Umman",
+                "BH": "Bahreyn",
+                "YE": "Yemen",
+                "IQ": "Irak",
+                "SY": "Suriye",
+                "LB": "Lübnan",
+                "MR": "Moritanya",
+                "SO": "Somali",
+                "TR": "Türkiye",
+                "NG": "Nijerya",
+                "PK": "Pakistan"
+            },
+            "inApp": "Kur'an Hafızı'nda dinleyin ve izleyin."
+        }
     },
     "privacy": {
         "metaTitle": "Gizlilik Politikası — Wursha",
-        "metaDescription": "Kur'an Hafızı ve Khair Zad Mushaf uygulamaları verilerinizi nasıl işler: reklam yok, takip yok ve eşitleme için isteğe bağlı bir hesap.",
+        "metaDescription": "Wursha Digital Apps'in Mushaf uygulamaları verilerinizi nasıl işler: reklam yok, takip yok ve eşitleme için isteğe bağlı bir hesap.",
         "title": "Gizlilik Politikası",
-        "updated": "Son güncelleme: 26 Ekim 2026",
-        "intro": "Bu politika, Wursha Digital Apps'in iPhone, iPad, Android, Mac ve Windows için Kur'an Hafızı ve Khair Zad Mushaf uygulamalarını kapsar. Kısacası: uygulamalar hesap olmadan çalışır, reklam göstermez, analiz veya takip aracı içermez; verilerinizi satmayız ve paylaşmayız.",
+        "updated": "Son güncelleme: 30 Kasım 2026",
+        "intro": "Bu politika, Wursha Digital Apps'in iPhone, iPad, Android, Mac ve Windows için Mushaf uygulamalarını kapsar. Kısacası: uygulamalar hesap olmadan çalışır, reklam göstermez, analiz veya takip aracı içermez; verilerinizi satmayız ve paylaşmayız.",
         "sections": [
             {
                 "title": "Cihazınızdaki veriler",
                 "paragraphs": [
-                    "Ayarlarınız, hatimleriniz (okuma konumu, yer imleri ve notlar), zikir ilerlemeniz, Tartil favorileriniz ve çalma listeleriniz ile indirdiğiniz her şey (tilavetler, kitaplar ve veritabanları) yalnızca cihazınızda saklanır. İsteğe bağlı hesabı kullanmadığınız sürece bunların hiçbiri bize ulaşmaz. Ayar dışa aktarımı, sizin oluşturup sakladığınız bir dosyadır."
+                    "Ayarlarınız, hatimleriniz (okuma konumu, yer imleri ve notlar), zikir ilerlemeniz, favorileriniz ve Tertil çalma listeleriniz ile indirdiğiniz her şey (tilavetler, kitaplar ve veritabanları) yalnızca cihazınızda saklanır. İsteğe bağlı hesabı kullanmadığınız sürece bunların hiçbiri bize ulaşmaz. Ayarları dışa aktarma dosyası, sizin oluşturup sakladığınız bir dosyadır."
                 ],
                 "items": []
             },
@@ -239,20 +561,20 @@
                 "title": "İsteğe bağlı hesap",
                 "paragraphs": [
                     "Verilerinizi yedeklemek ve cihazlarınız arasında eşitlemek için Google veya Apple ile giriş yapabilirsiniz. Giriş yapmak isteğe bağlıdır; tüm özellikler onsuz da çalışır.",
-                    "Giriş yaptığınızda bir hesap kimliği, sağlayıcınızın paylaştığı e-posta adresi (Apple bunun yerine özel bir aktarma adresi verebilir) ve sağlayıcı paylaşırsa adınız bize ulaşır. Girişli olduğunuz sürece her Mushaf uygulaması kendi verilerini, diğer uygulamalardan ayrı olarak eşitler:"
+                    "Giriş yaptığınızda bir hesap kimliği, hesap sağlayıcınızın paylaştığı e-posta adresi (Apple bunun yerine özel bir aktarma adresi verebilir) ve sağlayıcı paylaşırsa adınız bize ulaşır. Giriş yaptığınız sürece her Mushaf uygulaması kendi verilerini, diğer uygulamalardan ayrı olarak eşitler:"
                 ],
                 "items": [
-                    "Hatimler: ad, renk, okuma konumu, yer imleri, notlar ve seçilen kıraat ile kari",
-                    "Zikirler: ilerleme, favoriler ve eklediğiniz zikirler",
-                    "Tartil: favori kariler ve sureler, çalma listeleri ve seçili kari",
-                    "Cihazlarınız: cihaz türü (örneğin iPhone veya Android), hangi uygulama, son eşitleme zamanı ve rastgele bir cihaz kimliği"
+                    "Hatimler: ad, renk, okuma konumu, yer imleri, notlar ve seçilen kıraat ile kâri",
+                    "Ezkâr: ilerleme, favoriler ve eklediğiniz zikirler",
+                    "Tertil: favori kâriler ve sureler, çalma listeleri ve seçili kâri",
+                    "Cihazlarınız: cihaz türü (örneğin iPhone veya Android), uygulama, son eşitleme zamanı ve rastgele bir cihaz kimliği"
                 ]
             },
             {
                 "title": "Hesap verilerini kim görebilir",
                 "paragraphs": [
-                    "Hesap verileri bulut sunucularımızda saklanır ve aktarım sırasında şifrelenir. Uygulamalar üzerinden onları yalnızca siz okuyabilirsiniz. Biz yalnızca bildirdiğiniz bir sorunu çözmek için ya da yasa gerektirdiğinde bakarız.",
-                    "Onları yalnızca verilerinizi eşitlemek ve geri yüklemek için kullanırız. Satmayız, reklamverenlerle paylaşmayız ve sizin hakkınızda profil oluşturmak için kullanmayız."
+                    "Hesap verileri bulut sunucularımızda saklanır ve aktarım sırasında şifrelenir. Uygulamalar üzerinden onları sizden başka kimse okuyamaz. Biz de yalnızca bildirdiğiniz bir sorunu çözmek için ya da yasa gerektirdiğinde bakarız.",
+                    "Onları yalnızca verilerinizi eşitlemek ve geri yüklemek için kullanırız. Satmayız, reklamverenlerle paylaşmayız ve hakkınızda profil oluşturmak için kullanmayız."
                 ],
                 "items": []
             },
@@ -260,28 +582,28 @@
                 "title": "Verilerinizin saklanması ve silinmesi",
                 "paragraphs": [
                     "Hesap verileri siz silene kadar saklanır. Sildiğiniz hatimler ve çalma listeleri, silindikten 90 gün sonra sunucularımızdan kaldırılır.",
-                    "Hesabınızı ve tüm verilerini istediğiniz zaman silebilirsiniz: uygulamada (Hesap, ardından Hesabı sil), https://wursha.com/delete-account adresinde ya da wursha.apps@gmail.com adresine e-posta göndererek (30 gün içinde yanıt veririz). Silme işlemi hemen gerçekleşir ve tüm Mushaf uygulamalarını kapsar; cihazınızdaki kopya kalır. Apple ile giriş yaptıysanız uygulamanın Apple Kimliğinize erişimi de iptal edilir. Yalnızca bir arızayı gidermek için kullanılan acil durum kurtarma kopyasında silinen veriler en fazla 7 gün kalır, ardından otomatik olarak silinir."
+                    "Hesabınızı ve tüm verilerini istediğiniz zaman silebilirsiniz: uygulamada (Hesap, ardından Hesabı sil), https://wursha.com/delete-account adresinde ya da wursha.apps@gmail.com adresine e-posta göndererek (30 gün içinde yanıt veririz). Silme işlemi hemen gerçekleşir ve tüm Mushaf uygulamalarını kapsar; cihazınızdaki kopya kalır. Apple ile giriş yaptıysanız uygulamanın Apple hesabınıza erişimi de iptal edilir. Yalnızca bir arızayı gidermek için kullanılan bir acil durum yedeği tutarız; silinen veriler bu yedekte en fazla 7 gün kalır, ardından otomatik olarak silinir."
                 ],
                 "items": []
             },
             {
                 "title": "Hesap olmadan internet bağlantıları",
                 "paragraphs": [
-                    "Bazı özellikler internet kullanır. Tilavet dinlemek veya indirmek, kitap ve veritabanı indirmek, bunları barındıran sunuculara bağlanır; örneğin mp3quran.net ve everyayah.com. Masaüstü uygulamaları güncellemeleri denetler. Her web sitesinde olduğu gibi bu sunucular IP adresinizi görür; uygulamalar onlara sizinle ilgili başka bir şey göndermez."
+                    "Bazı özellikler internet kullanır: tilavet dinlemek veya indirmek, kitap ve veritabanı indirmek, bunları barındıran sunuculara bağlanır; örneğin mp3quran.net ve everyayah.com. Bilgisayar uygulamaları güncellemeleri denetler. Her web sitesinde olduğu gibi bu sunucular IP adresinizi görür; uygulamalar onlara sizinle ilgili başka hiçbir şey göndermez."
                 ],
                 "items": []
             },
             {
                 "title": "İzinler",
                 "paragraphs": [
-                    "Uygulamalar konumunuzu, kişilerinizi, kameranızı veya mikrofonunuzu istemez. Bir ayeti görsel olarak paylaştığınızda resmi fotoğraf arşivinize kaydedebilirsiniz; uygulamalar fotoğraflarınızı asla okumaz."
+                    "Uygulamalar konumunuzu, kişilerinizi, kameranızı veya mikrofonunuzu istemez. Bir ayeti görsel olarak paylaştığınızda onu fotoğraf arşivinize kaydedebilirsiniz; uygulamalar fotoğraflarınızı asla okumaz."
                 ],
                 "items": []
             },
             {
                 "title": "Çocuklar",
                 "paragraphs": [
-                    "Uygulamalar her yaşa uygundur ve giriş yapmayan hiç kimseden veri toplamaz. İsteğe bağlı hesap, yaşadığı yerde Google veya Apple hesabı açabilecek yaştaki kişiler içindir."
+                    "Uygulamalar her yaşa uygundur ve giriş yapmayan hiç kimseden veri toplamaz. İsteğe bağlı hesap, ülkesinde Google veya Apple hesabı açabilecek yaştaki kişiler içindir."
                 ],
                 "items": []
             },
@@ -296,10 +618,10 @@
     },
     "license": {
         "metaTitle": "Lisans — Wursha",
-        "metaDescription": "Kur'an Hafızı ve Khair Zad Mushaf uygulamalarının kullanım koşulları: yüklemek, kullanmak ve paylaşmak ücretsizdir; içerikleri ise sahiplerine aittir.",
+        "metaDescription": "Wursha Digital Apps'in Mushaf uygulamalarının kullanım koşulları: yüklemek, kullanmak ve paylaşmak ücretsizdir; içerikleri ise sahiplerine aittir.",
         "title": "Lisans",
         "updated": "Son güncelleme: 30 Kasım 2026",
-        "intro": "Bu lisans, Wursha Digital Apps'in iPhone, iPad, Android, Mac, Windows ve Linux için Kur'an Hafızı ve Khair Zad Mushaf uygulamalarını kapsar. Uygulamalar Wursha Digital Apps'e aittir ve açık kaynak değildir, ancak ücretsizdir: yükleyin, kullanın ve dilediğiniz kişiyle paylaşın.",
+        "intro": "Bu lisans, Wursha Digital Apps'in iPhone, iPad, Android, Mac, Windows ve Linux için Mushaf uygulamalarını kapsar. Uygulamalar Wursha Digital Apps'e aittir ve açık kaynak değildir, ancak ücretsizdir: yükleyin, kullanın ve dilediğiniz kişiyle paylaşın.",
         "sections": [
             {
                 "title": "Yapabilecekleriniz",
@@ -321,21 +643,21 @@
             {
                 "title": "Uygulamalardaki içerik",
                 "paragraphs": [
-                    "Mushaf sayfaları, tilavetler, kitaplar, tefsirler ve çeviriler; bunları uygulamalarda sunmamıza izin veren yayıncılarına, karilerine ve yazarlarına aittir. Uygulamalar onların adlarını belirtir ve bazıları kendi sınırlamalarını koyar; örneğin yalnızca telefonlarda sunulan bir Mushaf. İçerikleri yalnızca uygulamalar aracılığıyla kullanılabilir."
+                    "Mushaf sayfaları, tilavetler, kitaplar, tefsirler ve mealler; bunları uygulamalarda sunmamıza izin veren yayıncılarına, kârilerine ve yazarlarına aittir. Uygulamalar onların adlarını belirtir; bazılarının kendi şartları vardır, örneğin yalnızca telefonlarda sunulan bir Mushaf. İçerikleri yalnızca uygulamalar aracılığıyla kullanılabilir."
                 ],
                 "items": []
             },
             {
                 "title": "Uygulama mağazaları",
                 "paragraphs": [
-                    "Bir uygulamayı App Store, Google Play veya Flathub gibi bir uygulama mağazasından yüklerseniz, o mağazanın kullanım koşulları da geçerlidir."
+                    "Bir uygulamayı App Store, Google Play veya Flathub gibi bir uygulama mağazasından yüklerseniz, o mağazanın kullanım koşulları da sizin için geçerlidir."
                 ],
                 "items": []
             },
             {
-                "title": "Garanti verilmez",
+                "title": "Sorumluluk reddi",
                 "paragraphs": [
-                    "Kur'an metnine ve uygulamaların gösterdiği her şeye büyük özen gösteriyor, bize bildirilen her hatayı düzeltiyoruz. Yine de uygulamalar hiçbir garanti verilmeksizin olduğu gibi sunulur ve yasaların izin verdiği ölçüde Wursha Digital Apps, kullanımlarından doğan hiçbir kayıptan sorumlu değildir. Bir hata bulursanız lütfen uygulamadaki “Bize doğrudan ulaşın” üzerinden bize bildirin."
+                    "Kur'an metnine ve uygulamaların gösterdiği her şeye büyük özen gösteriyor, bize bildirilen her hatayı düzeltiyoruz. Yine de uygulamalar hiçbir garanti verilmeksizin olduğu gibi sunulur ve yasaların izin verdiği ölçüde Wursha Digital Apps, kullanımlarından doğan hiçbir zarardan sorumlu değildir. Bir hata bulursanız lütfen uygulamadaki “Bize doğrudan ulaşın” üzerinden bize bildirin."
                 ],
                 "items": []
             },
@@ -360,7 +682,7 @@
     "notFound": {
         "metaTitle": "Sayfa bulunamadı — Wursha",
         "title": "Sayfa bulunamadı",
-        "text": "Bu sayfa yok ya da taşındı. Uygulamalar ve onlarla ilgili her şey ana sayfada.",
+        "text": "Bu sayfa yok ya da taşındı.",
         "home": "Ana sayfaya git"
     }
 }

@@ -1,36 +1,264 @@
 {
     "$schema": "./schemas/content.schema.json",
     "meta": {
-        "title": "Wursha — Aplikasi Mushaf Al-Qur'an dengan tafsir dan murottal",
-        "description": "Lima Mushaf (Madinah, Tajwid, Warsy, Qalun, Syamarli), 50+ kitab tafsir dan terjemahan, 200+ qari. Gratis, tanpa iklan, untuk iPhone, iPad, Android, Mac, Windows."
+        "title": "Quran Holder: baca dengan tartil di Mushaf Anda, renungkan bersama penjelasan ulama — Wursha",
+        "description": "Aplikasi Quran Holder dari Wursha: {mushafs} dengan halaman aslinya, {books} tafsir, qiraat, ilmu Al-Qur'an, dan terjemahan, murattal {tartilReciters}, zikir, serta radio Al-Qur'an. Gratis dan tanpa iklan untuk iPhone, iPad, Android, Mac, Windows, dan Linux."
     },
     "brand": "Wursha",
     "nav": {
-        "editions": "Mushaf",
-        "features": "Fitur",
+        "label": "Bagian",
+        "home": "Beranda",
+        "mushafs": "Mushaf",
         "library": "Pustaka",
+        "recitations": "Murattal",
+        "athkar": "Zikir",
+        "radio": "Radio & TV",
         "blog": "Blog",
-        "language": "Bahasa"
+        "download": "Unduh aplikasi",
+        "language": "Bahasa",
+        "menu": "Menu",
+        "close": "Tutup menu",
+        "skip": "Langsung ke konten"
     },
-    "hero": {
-        "title": "*Mushaf* yang Anda kenal, dengan semua yang menyertainya",
-        "subtitle": "25+ mushaf untuk dipilih bagi setiap khatam, 50+ kitab tafsir dan terjemahan, 200+ qari, radio dan TV Al-Qur'an langsung, tes hafalan, pembaca kitab dengan stabilo dan catatan, serta pencarian Al-Qur'an berdasarkan akar kata, dalam satu aplikasi. Gratis, tanpa iklan.",
-        "cta": "Unduh gratis",
-        "ctaSecondary": "Pilih Mushaf Anda",
-        "platforms": "Untuk iPhone, iPad, Android, Mac, dan Windows.",
-        "imageAlt": "Dua halaman Mushaf Madinah yang berhadapan di aplikasi",
-        "news": {
-            "label": "Baru",
-            "text": "Versi 39: desain baru, pembaca kitab, dan pencarian Al-Qur'an berdasarkan akar kata"
+    "counts": {
+        "mushafs": {
+            "one": "1 mushaf",
+            "two": "2 mushaf",
+            "few": "{n} mushaf",
+            "many": "{n} mushaf",
+            "hundred": "{n} mushaf"
+        },
+        "riwayat": {
+            "one": "1 riwayat",
+            "two": "2 riwayat",
+            "few": "{n} riwayat",
+            "many": "{n} riwayat",
+            "hundred": "{n} riwayat"
+        },
+        "books": {
+            "one": "1 kitab",
+            "two": "2 kitab",
+            "few": "{n} kitab",
+            "many": "{n} kitab",
+            "hundred": "{n} kitab"
+        },
+        "tartilReciters": {
+            "one": "1 qari",
+            "two": "2 qari",
+            "few": "{n} qari",
+            "many": "{n} qari",
+            "hundred": "{n} qari"
+        },
+        "tartilRecordings": {
+            "one": "1 rekaman",
+            "two": "2 rekaman",
+            "few": "{n} rekaman",
+            "many": "{n} rekaman",
+            "hundred": "{n} rekaman"
+        },
+        "verseReciters": {
+            "one": "1 qari",
+            "two": "2 qari",
+            "few": "{n} qari",
+            "many": "{n} qari",
+            "hundred": "{n} qari"
+        },
+        "verseRecordings": {
+            "one": "1 rekaman",
+            "two": "2 rekaman",
+            "few": "{n} rekaman",
+            "many": "{n} rekaman",
+            "hundred": "{n} rekaman"
+        },
+        "athkarChapters": {
+            "one": "1 bab",
+            "two": "2 bab",
+            "few": "{n} bab",
+            "many": "{n} bab",
+            "hundred": "{n} bab"
+        },
+        "athkar": {
+            "one": "1 zikir",
+            "two": "2 zikir",
+            "few": "{n} zikir",
+            "many": "{n} zikir",
+            "hundred": "{n} zikir"
+        },
+        "stations": {
+            "one": "1 stasiun radio",
+            "two": "2 stasiun radio",
+            "few": "{n} stasiun radio",
+            "many": "{n} stasiun radio",
+            "hundred": "{n} stasiun radio"
+        },
+        "channels": {
+            "one": "1 saluran TV",
+            "two": "2 saluran TV",
+            "few": "{n} saluran TV",
+            "many": "{n} saluran TV",
+            "hundred": "{n} saluran TV"
         }
     },
+    "hero": {
+        "title": "Baca dengan tartil di Mushaf Anda, *renungkan bersama penjelasan ulama*",
+        "subtitle": "{mushafs} dengan halaman aslinya, {books} tafsir, qiraat, ilmu Al-Qur'an, dan terjemahan, serta murattal {tartilReciters}, dalam satu aplikasi. Gratis dan tanpa iklan.",
+        "cta": "Unduh aplikasi",
+        "download": {
+            "any": {
+                "title": "Unduh aplikasi",
+                "sub": "Gratis untuk semua perangkat"
+            },
+            "ios": {
+                "title": "Unduh untuk iPhone dan iPad",
+                "sub": "Gratis di App Store"
+            },
+            "android": {
+                "title": "Unduh untuk Android",
+                "sub": "Gratis di Google Play"
+            },
+            "mac": {
+                "title": "Unduh untuk Mac",
+                "sub": "Gratis · berkas .dmg"
+            },
+            "windows": {
+                "title": "Unduh untuk Windows",
+                "sub": "Gratis · Windows 10 dan yang lebih baru"
+            },
+            "linux": {
+                "title": "Unduh untuk Linux",
+                "sub": "Gratis · paket .deb"
+            }
+        },
+        "more": "Juga tersedia untuk {platforms}",
+        "imageAlt": "Dua halaman Mushaf Madinah yang berhadapan di aplikasi",
+        "phoneAlt": "Layar tafsir sebuah ayat di aplikasi",
+        "news": {
+            "label": "Baru",
+            "text": "Versi 39: pembaca kitab dan pencarian Al-Qur'an berdasarkan akar kata"
+        }
+    },
+    "sections": {
+        "title": "Isi aplikasi",
+        "subtitle": "Mulailah dari bagian yang Anda perlukan.",
+        "tiles": {
+            "read": {
+                "title": "Membaca",
+                "text": "{mushafs} dalam {riwayat}, dan beberapa khatam sekaligus"
+            },
+            "listen": {
+                "title": "Mendengarkan",
+                "text": "Murattal {tartilReciters}, surah lengkap atau ayat per ayat"
+            },
+            "memorize": {
+                "title": "Menghafal",
+                "text": "Pengulangan, dan setoran hafalan yang menandai kesalahan"
+            },
+            "reflect": {
+                "title": "Tadabur",
+                "text": "{books} tafsir, qiraat, dan ilmu Al-Qur'an"
+            },
+            "athkar": {
+                "title": "Zikir",
+                "text": "{athkarChapters} zikir harian pagi, petang, dan malam"
+            },
+            "radio": {
+                "title": "Radio & TV",
+                "text": "{stations}, dan siaran langsung dari Dua Masjid Suci"
+            }
+        }
+    },
+    "features": {
+        "title": "Fitur aplikasi",
+        "subtitle": "Setiap bagian dilengkapi apa yang Anda butuhkan.",
+        "tabs": [
+            {
+                "id": "read",
+                "label": "Membaca",
+                "title": "Halaman asli Mushaf",
+                "lede": "Dalam riwayat yang Anda baca, dengan tulisan yang sudah akrab di mata Anda.",
+                "points": [
+                    "{mushafs} riwayat Hafs, Warsy, Qalun, dan lainnya, untuk dipilih bagi setiap khatam",
+                    "Beberapa khatam sekaligus, masing-masing menyimpan mushaf, posisi, dan qarinya sendiri",
+                    "Mode malam dan beberapa warna latar halaman, serta dua halaman berdampingan saat perangkat diputar",
+                    "Cari di Al-Qur'an dengan atau tanpa harakat, atau berdasarkan akar kata",
+                    "Bagikan ayat sebagai gambar, atau sebagai teks beserta tafsirnya"
+                ],
+                "shots": [
+                    "night",
+                    "tracks",
+                    "share"
+                ]
+            },
+            {
+                "id": "listen",
+                "label": "Mendengarkan",
+                "title": "Murattal {tartilReciters}",
+                "lede": "Surah lengkap, atau ayat per ayat dengan sorotan ayat di halaman.",
+                "points": [
+                    "Murattal surah lengkap dari {tartilReciters}, dengan daftar putar dan surah favorit",
+                    "Bacaan ayat per ayat dari {verseReciters}, yang Anda ikuti di halaman Mushaf",
+                    "Unduh surah untuk didengarkan tanpa internet",
+                    "{stations} Al-Qur'an dan ilmu-ilmunya, serta siaran langsung dari Dua Masjid Suci"
+                ],
+                "shots": [
+                    "tartil",
+                    "radio",
+                    "tv"
+                ]
+            },
+            {
+                "id": "memorize",
+                "label": "Menghafal",
+                "title": "Ulangi, lalu setorkan hafalan",
+                "lede": "Atur jumlah pengulangan, lama jeda, dan kecepatan bacaan, lalu setorkan hafalan Anda: aplikasi mengikuti bacaan Anda kata demi kata.",
+                "points": [
+                    "Ulangi satu ayat atau satu bagian sebanyak yang Anda pilih",
+                    "Jeda di antara ayat agar Anda bisa menirukan bacaan qari",
+                    "Setiap kesalahan ditandai di tempatnya pada halaman, tanpa internet, dan suara Anda tidak keluar dari perangkat",
+                    "Ayat untuk diulang dan hasil untuk setiap sesi"
+                ],
+                "note": "Tes hafalan masih beta.",
+                "shots": [
+                    "memorize",
+                    "recite"
+                ]
+            },
+            {
+                "id": "reflect",
+                "label": "Tadabur",
+                "title": "Penjelasan para mufasir di setiap ayat",
+                "lede": "Tafsir, i'rab, qiraat, dan terjemahan, tepat di ayat yang sedang Anda baca.",
+                "points": [
+                    "{books} tafsir, ilmu Al-Qur'an, qiraat, dan terjemahan makna",
+                    "Makna dan i'rab sebuah kata dengan sekali ketuk",
+                    "Baca kitab dengan stabilo dan catatan, serta buku catatan untuk setiap kitab",
+                    "Zikir harian pagi, petang, dan malam, dengan penghitung untuk setiap zikir"
+                ],
+                "shots": [
+                    "meaning",
+                    "athkar"
+                ]
+            }
+        ]
+    },
+    "download": {
+        "title": "Unduh Quran Holder",
+        "subtitle": "Gratis dan tanpa iklan, di semua perangkat Anda.",
+        "platforms": {
+            "ios": "iPhone dan iPad",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "notes": {
+            "mac": "Untuk Mac dengan chip Apple dan Intel",
+            "windows": "Windows 10 dan yang lebih baru",
+            "linux": "Untuk Ubuntu dan turunannya"
+        },
+        "editions": "Ingin satu mushaf tertentu saja? Ada aplikasi terpisah untuk Android dan iPhone: {apps}. Semua mushafnya juga ada di Quran Holder."
+    },
     "editions": {
-        "title": "Pilih Mushaf Anda",
-        "subtitle": "Quran Holder adalah aplikasi utama: semua mushaf, semua riwayat, dan seluruh pustaka di satu tempat. Edisi khusus terbatas pada satu mushaf atau riwayat, dengan pustaka, murottal, dan fitur yang sama.",
-        "mainLabel": "Aplikasi utama",
-        "specialTitle": "Edisi khusus",
-        "specialSubtitle": "Aplikasi yang lebih kecil untuk satu mushaf atau riwayat. Masing-masing terbuka pada mushafnya sendiri dan hanya mengunduh mushaf yang tercantum di kartunya. Semuanya juga ada di Quran Holder.",
-        "layoutsTitle": "Mushaf di aplikasi ini",
         "list": {
             "madina": {
                 "name": "Quran Holder",
@@ -38,7 +266,7 @@
             },
             "tajweed": {
                 "name": "Mushaf Tajwid",
-                "line": "Setiap hukum tajwid ditandai dengan warna, dalam riwayat Hafs dan Warsy, dengan panduan arti setiap warna"
+                "line": "Hukum tajwid ditandai dengan warna, dalam riwayat Hafs dan Warsy, dengan panduan arti setiap warna"
             },
             "warsh": {
                 "name": "Mushaf Warsy",
@@ -46,155 +274,26 @@
             },
             "qalon": {
                 "name": "Mushaf Qalun dan Libya",
-                "line": "Mushaf Qalun berwarna dan Mushaf Libya, dilengkapi qari dengan riwayat Qalun"
+                "line": "Mushaf Qalun berwarna dan Mushaf Libya, dilengkapi murattal riwayat Qalun"
             },
             "shamarli": {
                 "name": "Mushaf Syamarli",
-                "line": "Delapan mushaf dengan tata letak Syamarli, termasuk aslinya dengan catatan qiraat di pinggir halaman"
+                "line": "Delapan mushaf dengan tata letak Syamarli, termasuk Syamarli dengan catatan qiraat di pinggir halaman"
             }
         }
     },
-    "story": {
-        "title": "Di dalam setiap edisi",
-        "subtitle": "Fitur yang sama hadir di kelima Mushaf.",
-        "screensNote": "Tangkapan layar menampilkan antarmuka aplikasi dalam bahasa Inggris; aplikasinya juga tersedia dalam bahasa Indonesia.",
-        "scenes": [
-            {
-                "id": "radio",
-                "title": "Radio Al-Qur'an, *langsung*",
-                "subtitle": "80+ stasiun: tilawah, tafsir, dan terjemahan",
-                "items": [
-                    "Radio Al-Qur'an resmi dari Mesir, Arab Saudi, UEA, dan negara lainnya",
-                    "Stasiun tafsir dan ulumul Qur'an, terjemahan makna, qiraat, dan zikir",
-                    "Cari berdasarkan stasiun atau negara, dan simpan favorit di urutan teratas"
-                ]
-            },
-            {
-                "id": "tv",
-                "title": "*Dua Masjid Suci* secara langsung",
-                "subtitle": "Saluran TV Al-Qur'an, dengan kualitas pilihan Anda",
-                "items": [
-                    "Saluran Al-Qur'an dari Makkah dan saluran Sunnah dari Madinah",
-                    "Saluran ilmiah seperti Iqraa dan Huda",
-                    "Pilih kualitas siaran sesuai koneksi Anda, hingga 1080p"
-                ]
-            },
-            {
-                "id": "recite",
-                "title": "Setorkan hafalan, *aplikasi mengoreksi*",
-                "subtitle": "Tes hafalan yang mengikuti Anda kata demi kata (beta)",
-                "items": [
-                    "Baca dari hafalan: aplikasi mengikuti setiap kata dan menandai setiap kesalahan di tempatnya pada halaman",
-                    "Berfungsi tanpa internet, dan suara Anda tetap di perangkat Anda",
-                    "Ayat untuk diulang dan skor untuk setiap sesi"
-                ],
-                "note": "Di aplikasi Quran Holder, Mushaf Tajwid, dan Mushaf Syamarli."
-            },
-            {
-                "id": "meaning",
-                "title": "*Makna* setiap ayat",
-                "subtitle": "Tafsir, terjemahan, dan makna kata",
-                "items": [
-                    "Ketuk ayat untuk melihat tafsirnya, atau kata untuk makna dan i'rabnya",
-                    "Al-Mukhtashar, Al-Muyassar, Ibnu Katsir, As-Sa'di, Al-Qurthubi, dan lainnya",
-                    "Terjemahan dalam bahasa Indonesia, Inggris, Prancis, Jerman, Turki, Melayu, Urdu, dan lainnya"
-                ]
-            },
-            {
-                "id": "tartil",
-                "title": "Dengarkan *200+ qari*",
-                "subtitle": "Surah lengkap dan daftar putar",
-                "items": [
-                    "Murottal surah lengkap di Tartil, perpustakaan murottal",
-                    "Daftar putar dan surah favorit",
-                    "Unduh surah untuk didengarkan secara offline",
-                    "Pemutar mini yang menemani Anda selama membaca"
-                ]
-            },
-            {
-                "id": "memorize",
-                "title": "Ulangi hingga *hafal*",
-                "subtitle": "Atur pengulangan, jeda, dan kecepatan",
-                "items": [
-                    "Murottal ayat per ayat dengan sorotan pada ayat yang sedang dibacakan",
-                    "Ulangi satu ayat atau satu bagian sebanyak yang Anda mau",
-                    "Jeda antar-pengulangan dan pengaturan kecepatan"
-                ],
-                "note": "Menu audio berbahasa Arab di semua bahasa antarmuka."
-            },
-            {
-                "id": "night",
-                "title": "Nyaman di mata *saat malam*",
-                "subtitle": "Mode malam dan warna halaman",
-                "items": [
-                    "Mode malam dan beberapa pilihan warna halaman",
-                    "Gulir otomatis dengan kecepatan pilihan Anda",
-                    "Dua halaman berdampingan saat perangkat diputar"
-                ]
-            },
-            {
-                "id": "tracks",
-                "title": "Beberapa *khatam* sekaligus",
-                "subtitle": "Masing-masing dengan mushaf, posisi, dan qarinya",
-                "items": [
-                    "Setiap khatam memiliki mushaf, posisi, penanda, catatan, dan qarinya sendiri",
-                    "Cari dengan atau tanpa harakat, atau berdasarkan akar kata",
-                    "Daftar isi surah, juz, dan hizb"
-                ]
-            },
-            {
-                "id": "athkar",
-                "title": "*Dzikir* harian Anda",
-                "subtitle": "Penghitung, tasbih, dan daftar sendiri",
-                "items": [
-                    "Penghitung, tasbih, dan audio",
-                    "Doa-doa dari Al-Qur'an dan Sunnah",
-                    "Tambahkan dzikir Anda sendiri"
-                ],
-                "note": "Teks dzikir dalam bahasa Arab."
-            },
-            {
-                "id": "share",
-                "title": "Bagikan ayat *jadi gambar*",
-                "subtitle": "Indah dan siap diunggah",
-                "items": [
-                    "Bagikan sebagai gambar, atau sebagai teks beserta tafsirnya",
-                    "Disimpan ke Foto hanya jika Anda memilihnya"
-                ]
-            }
-        ]
-    },
     "library": {
         "title": "Pustaka",
-        "subtitle": "50+ kitab tafsir, ilmu Al-Qur'an, qiraat, dan terjemahan. Sebagian diunduh sekali, lalu tetap tersimpan di perangkat Anda.",
-        "more": "dan lainnya",
-        "groups": [
-            {
-                "title": "Tafsir",
-                "items": ["Ibnu Katsir", "Ath-Thabari", "Al-Qurthubi", "As-Sa'di", "Al-Baghawi", "Al-Muyassar", "Al-Mukhtashar", "At-Tahrir wat-Tanwir"]
-            },
-            {
-                "title": "Ilmu Al-Qur'an",
-                "items": ["Asbab An-Nuzul (Al-Wahidi)", "I'rab Al-Qur'an (Ad-Da'as)", "Al-Jadwal dalam i'rab dan sharaf", "Ad-Durr Al-Mashun", "An-Nasyr (Ibnul Jazari)", "Al-Waqf wal-Ibtida"]
-            },
-            {
-                "title": "Qiraat",
-                "items": ["Qalun dari Nafi", "Warsy dari Nafi", "Ibnu Katsir", "Abu Amr", "Ibnu Amir", "Syu'bah dari Ashim", "Hamzah", "Al-Kisa'i"]
-            },
-            {
-                "title": "Terjemahan",
-                "items": ["Saheeh International", "Hilali & Khan", "Pickthall", "Prancis", "Jerman", "Turki", "Indonesia", "Urdu"]
-            }
-        ]
+        "text": "{books} tafsir, qiraat, ilmu Al-Qur'an, dan terjemahan makna. Sebagian diunduh sekali, lalu tetap tersimpan di perangkat Anda.",
+        "all": "Semua kitab"
     },
     "languages": {
-        "title": "Dalam bahasa Anda",
+        "title": "Dalam 14 bahasa",
         "subtitle": "Antarmuka aplikasi tersedia dalam 14 bahasa."
     },
     "account": {
-        "title": "Sinkronkan dengan akun opsional",
-        "subtitle": "Masuk ke Wursha dengan Google atau Apple untuk mencadangkan khatam, dzikir, dan daftar putar Tartil Anda, lalu lanjutkan di perangkat lain. Masuk bersifat opsional; semua fitur tetap berfungsi tanpanya.",
-        "delete": "Hapus akun Anda"
+        "title": "Sinkronkan data Anda dengan akun opsional",
+        "subtitle": "Masuk ke Wursha dengan akun Google atau Apple untuk mencadangkan khatam, zikir, dan daftar putar Tartil Anda, lalu lanjutkan dari posisi terakhir di perangkat lain. Masuk bersifat opsional; semua fitur tetap berfungsi tanpanya."
     },
     "downloads": {
         "version": "Versi",
@@ -212,46 +311,269 @@
             "linux": "Unduh .deb",
             "flathub": "Flathub"
         },
-        "winNote": "Windows 10 dan yang lebih baru.",
-        "desktopNote": "Di Mac, Windows, atau Linux? Unduh {app}: semua Mushaf dan fitur aplikasi ini ada di sana."
+        "winNote": "Windows 10 dan yang lebih baru."
     },
     "footer": {
-        "about": "Wursha Digital Apps menerbitkan aplikasi Mushaf Quran Holder dan Khair Zad.",
+        "about": "Aplikasi Mushaf dari Wursha Digital Apps.",
         "rights": "© Wursha Digital Apps",
         "privacy": "Kebijakan privasi",
-        "license": "Lisensi"
+        "license": "Lisensi",
+        "columns": {
+            "download": "Unduh",
+            "sections": "Bagian",
+            "about": "Tentang Wursha"
+        }
+    },
+    "catalogs": {
+        "breadcrumb": "Jejak halaman",
+        "search": "Cari",
+        "all": "Semua",
+        "noResults": "Tidak ada hasil untuk “{q}”.",
+        "getApp": "Baca di Quran Holder",
+        "getAppNote": {
+            "any": "Membawa Anda ke bagian unduhan di beranda untuk memilih perangkat Anda.",
+            "ios": "Membuka halaman Quran Holder di App Store untuk diunduh gratis.",
+            "android": "Membuka halaman Quran Holder di Google Play untuk diunduh gratis.",
+            "mac": "Mengunduh berkas instalasi Quran Holder untuk Mac (.dmg) secara gratis.",
+            "windows": "Mengunduh berkas instalasi Quran Holder untuk Windows (.exe) secara gratis.",
+            "linux": "Mengunduh paket Quran Holder untuk Ubuntu (.deb) secara gratis.",
+            "flathub": "Membuka halaman Quran Holder di Flathub untuk diunduh gratis."
+        },
+        "mushafs": {
+            "metaTitle": "Mushaf: {mushafs} dengan halaman aslinya — Quran Holder",
+            "metaDescription": "{mushafs} dalam {riwayat}: Mushaf Madinah, mushaf Kompleks Raja Fahd, Syamarli, Tajwid, Khair Zad, dan An-Nahhas, dengan halaman aslinya, di aplikasi Quran Holder.",
+            "title": "Mushaf",
+            "lede": "{mushafs} dengan halaman aslinya, dalam {riwayat}. Unduh mana pun yang Anda inginkan di Quran Holder.",
+            "other": "Mushaf lainnya"
+        },
+        "mushaf": {
+            "riwaya": "Riwayat {riwaya}",
+            "facts": {
+                "pages": "halaman",
+                "lines": "baris per halaman",
+                "size": "ukuran unduhan",
+                "version": "versi"
+            },
+            "previews": "Pratinjau halaman",
+            "previewAlt": "Halaman {n} dari {name}",
+            "page": "Halaman {n}",
+            "features": "Fitur",
+            "unavailable": "Tidak tersedia di mushaf ini",
+            "featureNames": {
+                "words": {
+                    "title": "Pemilihan kata",
+                    "text": "Ketuk kata untuk melihat makna dan bacaannya"
+                },
+                "farsh": {
+                    "title": "Tanda farsy",
+                    "text": "Menandai tempat perbedaan para qari beserta bacaan mereka"
+                },
+                "lines": {
+                    "title": "Sorotan ayat yang presisi",
+                    "text": "Menyoroti ayat dengan tepat, baris demi baris"
+                },
+                "info": {
+                    "title": "Halaman pengantar",
+                    "text": "Halaman pengantar dan penutup mushaf"
+                },
+                "hamsh": {
+                    "title": "Catatan pinggir",
+                    "text": "Catatan di pinggir halaman"
+                },
+                "tajweed": {
+                    "title": "Warna tajwid",
+                    "text": "Hukum tajwid berwarna di halaman"
+                },
+                "colors": {
+                    "title": "Warna perbedaan",
+                    "text": "Perbedaan riwayat ini ditandai dengan warna"
+                }
+            },
+            "credits": "Ucapan terima kasih",
+            "roles": {
+                "printed": "Dicetak oleh",
+                "published": "Diterbitkan oleh",
+                "prepared": "Disiapkan oleh"
+            },
+            "info": {
+                "riwaya": "Riwayat",
+                "publisher": "Penerbit",
+                "year": "Tahun cetak",
+                "updated": "Terakhir diperbarui"
+            },
+            "related": "Riwayat yang sama",
+            "series": "Seri yang sama",
+            "coverAlt": "Sampul {name}"
+        },
+        "library": {
+            "metaTitle": "Pustaka: kitab tafsir, qiraat, dan ilmu Al-Qur'an — Quran Holder",
+            "metaDescription": "{books} tafsir, qiraat, ilmu Al-Qur'an, dan terjemahan makna, di antaranya Tafsir Ibnu Katsir, Ath-Thabari, Al-Qurthubi, dan As-Sa'di, untuk dibaca di setiap ayat di aplikasi Quran Holder.",
+            "title": "Pustaka",
+            "lede": "{books} tafsir, qiraat, ilmu Al-Qur'an, dan terjemahan makna, untuk dibaca di setiap ayat di Quran Holder.",
+            "searchHint": "Cari judul kitab atau nama penulis",
+            "categories": {
+                "tafseer": {
+                    "title": "Tafsir",
+                    "tab": "Tafsir"
+                },
+                "short": {
+                    "title": "Tafsir ringkas",
+                    "tab": "Ringkasan"
+                },
+                "qeraat": {
+                    "title": "Qiraat",
+                    "tab": "Qira'at"
+                },
+                "quranSciences": {
+                    "title": "Ilmu Al-Qur'an",
+                    "tab": "Ilmu Al-Quran"
+                },
+                "translation": {
+                    "title": "Terjemahan makna",
+                    "tab": "Terjemahan"
+                }
+            }
+        },
+        "book": {
+            "facts": {
+                "download": "ukuran unduhan",
+                "coverage": "cakupan",
+                "full": "Semua ayat",
+                "language": "bahasa",
+                "arabic": "Arab",
+                "rev": "revisi"
+            },
+            "sample": "Contoh isi kitab",
+            "about": "Tentang kitab",
+            "source": "Sumber kitab: {source}",
+            "tags": "Topik",
+            "where": "Letaknya di aplikasi",
+            "whereText": "Di halaman ayat, tab “{tab}”.",
+            "related": "Lainnya dari {category}",
+            "died": "w.",
+            "hijri": "{n} H",
+            "coverAlt": "Sampul kitab {title}",
+            "kb": "{n} KB",
+            "mb": "{n} MB"
+        },
+        "recitations": {
+            "metaTitle": "Murattal: surah lengkap dari {tartilReciters} — Quran Holder",
+            "metaDescription": "Murattal surah lengkap dari {tartilReciters} dalam {tartilRecordings} dengan berbagai riwayat. Dengarkan di aplikasi Quran Holder atau unduh untuk didengarkan tanpa internet.",
+            "title": "Murattal",
+            "lede": "Murattal surah lengkap dari {tartilReciters} dalam {tartilRecordings}. Dengarkan di Quran Holder atau unduh untuk didengarkan tanpa internet.",
+            "tartil": "Surah lengkap",
+            "verse": "Ayat per ayat",
+            "verseLede": "{verseRecordings} ayat per ayat dari {verseReciters}. Ikuti di halaman Mushaf di Quran Holder dan ulangi untuk menghafal.",
+            "verseMetaTitle": "Murattal ayat per ayat: {verseRecordings} — Quran Holder",
+            "verseMetaDescription": "{verseRecordings} ayat per ayat dari {verseReciters}, di antaranya Al-Husary, Al-Minshawi, dan Abdul Basith. Ikuti di halaman Mushaf di aplikasi Quran Holder dan ulangi untuk menghafal.",
+            "searchHint": "Cari nama qari atau riwayat",
+            "kind": "Jenis bacaan",
+            "otherRiwayat": "Riwayat lainnya",
+            "more": "dan {n} lainnya",
+            "wholeSurahs": "Surah lengkap",
+            "verseByVerse": "Ayat per ayat",
+            "letter": "Huruf {letter}"
+        },
+        "athkar": {
+            "metaTitle": "Zikir: zikir harian dan doa berbagai keadaan — Quran Holder",
+            "metaDescription": "{athkarChapters} zikir harian dan doa berbagai keadaan, berisi {athkar} lengkap dengan takhrij dan jumlah pengulangannya: zikir pagi dan petang, zikir sebelum tidur, zikir salat, dan lainnya.",
+            "title": "Zikir",
+            "lede": "{athkarChapters} zikir harian dan doa berbagai keadaan, berisi {athkar} lengkap dengan takhrij dan jumlah pengulangannya. Di Quran Holder ada penghitung untuk setiap zikir.",
+            "daily": "Zikir harian",
+            "all": "Semua bab",
+            "searchHint": "Cari bab",
+            "times": {
+                "one": "1 kali",
+                "two": "2 kali",
+                "few": "{n} kali",
+                "many": "{n} kali",
+                "hundred": "{n} kali"
+            },
+            "next": "Bab berikutnya",
+            "prev": "Bab sebelumnya",
+            "inApp": "Di Quran Holder ada penghitung yang mengingat posisi Anda di setiap bab, serta pengingat zikir pada waktunya.",
+            "chapterDescription": "{title}: {count} lengkap dengan takhrij dan jumlah pengulangannya, dari kumpulan zikir di aplikasi Quran Holder."
+        },
+        "radio": {
+            "metaTitle": "Radio & TV: radio Al-Qur'an dan siaran langsung dari Dua Masjid Suci — Quran Holder",
+            "metaDescription": "{stations} Al-Qur'an dan ilmu-ilmunya, termasuk radio Al-Qur'an resmi dari Kairo, Riyadh, dan kota lain, serta {channels}, termasuk siaran langsung dari Dua Masjid Suci, di aplikasi Quran Holder.",
+            "title": "Radio & TV",
+            "lede": "{stations} Al-Qur'an dan ilmu-ilmunya, serta {channels}, termasuk siaran langsung dari Dua Masjid Suci. Dengarkan dan tonton di Quran Holder.",
+            "tv": "TV",
+            "live": "Langsung",
+            "kinds": {
+                "official": "Radio resmi",
+                "knowledge": "Ilmu dan tafsir",
+                "qiraat": "Qiraat",
+                "themed": "Ragam bacaan",
+                "athkar": "Zikir",
+                "translation": "Terjemahan makna"
+            },
+            "tvKinds": {
+                "haramain": "Dua Masjid Suci",
+                "official": "Resmi",
+                "reciter": "Qari",
+                "knowledge": "Keilmuan"
+            },
+            "countries": {
+                "EG": "Mesir",
+                "SA": "Arab Saudi",
+                "KW": "Kuwait",
+                "AE": "Uni Emirat Arab",
+                "JO": "Yordania",
+                "MA": "Maroko",
+                "DZ": "Aljazair",
+                "TN": "Tunisia",
+                "LY": "Libya",
+                "SD": "Sudan",
+                "PS": "Palestina",
+                "QA": "Qatar",
+                "OM": "Oman",
+                "BH": "Bahrain",
+                "YE": "Yaman",
+                "IQ": "Irak",
+                "SY": "Suriah",
+                "LB": "Lebanon",
+                "MR": "Mauritania",
+                "SO": "Somalia",
+                "TR": "Turki",
+                "NG": "Nigeria",
+                "PK": "Pakistan"
+            },
+            "inApp": "Dengarkan dan tonton di Quran Holder."
+        }
     },
     "privacy": {
         "metaTitle": "Kebijakan Privasi — Wursha",
-        "metaDescription": "Cara aplikasi Mushaf Quran Holder dan Khair Zad menangani data Anda: tanpa iklan, tanpa pelacakan, dan akun opsional untuk sinkronisasi.",
+        "metaDescription": "Cara aplikasi Mushaf dari Wursha Digital Apps menangani data Anda: tanpa iklan, tanpa pelacakan, dan akun opsional untuk sinkronisasi.",
         "title": "Kebijakan Privasi",
-        "updated": "Terakhir diperbarui: 26 Oktober 2026",
-        "intro": "Kebijakan ini berlaku untuk aplikasi Mushaf Quran Holder dan Khair Zad dari Wursha Digital Apps di iPhone, iPad, Android, Mac, dan Windows. Singkatnya: aplikasi berfungsi tanpa akun, tidak menampilkan iklan, tidak berisi alat analitik atau pelacakan, dan kami tidak menjual atau membagikan data Anda.",
+        "updated": "Terakhir diperbarui: 30 November 2026",
+        "intro": "Kebijakan ini berlaku untuk aplikasi Mushaf dari Wursha Digital Apps di iPhone, iPad, Android, Mac, dan Windows. Singkatnya: aplikasi berfungsi tanpa akun, tidak menampilkan iklan, tidak berisi alat analitik atau pelacakan, dan kami tidak menjual atau membagikan data Anda.",
         "sections": [
             {
                 "title": "Data di perangkat Anda",
                 "paragraphs": [
-                    "Pengaturan, khatam (posisi bacaan, penanda, dan catatan), kemajuan dzikir, favorit dan daftar putar Tartil, serta semua yang Anda unduh (murattal, buku, dan basis data) hanya disimpan di perangkat Anda. Kami tidak menerima apa pun darinya kecuali Anda memakai akun opsional. Ekspor pengaturan adalah berkas yang Anda buat dan simpan sendiri."
+                    "Pengaturan, khatam (posisi bacaan, penanda, dan catatan), kemajuan zikir, favorit dan daftar putar Tartil, serta semua yang Anda unduh (murattal, kitab, dan basis data) hanya disimpan di perangkat Anda. Kami tidak menerima apa pun darinya kecuali Anda memakai akun opsional. Berkas ekspor pengaturan adalah berkas yang Anda buat dan simpan sendiri."
                 ],
                 "items": []
             },
             {
                 "title": "Akun opsional",
                 "paragraphs": [
-                    "Anda dapat masuk dengan Google atau Apple untuk mencadangkan data dan menyinkronkannya di antara perangkat Anda. Masuk bersifat opsional; semua fitur tetap berfungsi tanpanya.",
-                    "Saat Anda masuk, kami menerima ID akun, alamat email yang dibagikan penyedia Anda (Apple dapat memberikan alamat relai pribadi sebagai gantinya), dan nama Anda jika penyedia membagikannya. Selama Anda masuk, setiap aplikasi Mushaf menyinkronkan datanya sendiri, terpisah dari aplikasi lain:"
+                    "Anda dapat masuk dengan akun Google atau Apple untuk mencadangkan data dan menyinkronkannya di antara perangkat Anda. Masuk bersifat opsional; semua fitur tetap berfungsi tanpanya.",
+                    "Saat Anda masuk, kami menerima ID akun, alamat email yang dibagikan penyedia akun Anda (Apple dapat memberikan alamat pribadi pengganti), dan nama Anda jika penyedia membagikannya. Selama Anda masuk, setiap aplikasi Mushaf menyinkronkan datanya sendiri, terpisah dari aplikasi lain:"
                 ],
                 "items": [
                     "Khatam: nama, warna, posisi bacaan, penanda, catatan, serta qiraah dan qari yang dipilih",
-                    "Dzikir: kemajuan, favorit, dan dzikir yang Anda tambahkan",
+                    "Zikir: kemajuan, favorit, dan zikir yang Anda tambahkan",
                     "Tartil: qari dan surah favorit, daftar putar, dan qari yang dipilih",
-                    "Perangkat Anda: jenis perangkat (misalnya iPhone atau Android), aplikasi yang dipakai, waktu sinkron terakhir, dan ID perangkat acak"
+                    "Perangkat Anda: jenis perangkat (misalnya iPhone atau Android), aplikasi, waktu sinkronisasi terakhir, dan ID perangkat acak"
                 ]
             },
             {
                 "title": "Siapa yang dapat melihat data akun",
                 "paragraphs": [
-                    "Data akun disimpan di server cloud kami dan dienkripsi saat dikirim. Hanya Anda yang dapat membacanya melalui aplikasi. Kami hanya melihatnya untuk memperbaiki masalah yang Anda laporkan, atau jika diwajibkan hukum.",
+                    "Data akun disimpan di server cloud kami dan dienkripsi saat dikirim. Melalui aplikasi, hanya Anda yang dapat membacanya. Kami hanya melihatnya untuk memperbaiki masalah yang Anda laporkan, atau jika diwajibkan hukum.",
                     "Kami menggunakannya hanya untuk menyinkronkan dan memulihkan data Anda. Kami tidak menjualnya, tidak membagikannya kepada pengiklan, dan tidak memakainya untuk membuat profil tentang Anda."
                 ],
                 "items": []
@@ -260,35 +582,35 @@
                 "title": "Penyimpanan dan penghapusan data",
                 "paragraphs": [
                     "Data akun disimpan sampai Anda menghapusnya. Khatam dan daftar putar yang Anda hapus dihilangkan dari server kami 90 hari setelah dihapus.",
-                    "Anda dapat menghapus akun beserta seluruh datanya kapan saja: di aplikasi (Akun, lalu Hapus akun), di https://wursha.com/delete-account, atau dengan mengirim email ke wursha.apps@gmail.com (kami membalas dalam 30 hari). Penghapusan berlaku seketika dan mencakup semua aplikasi Mushaf; salinan di perangkat Anda tetap ada. Jika Anda masuk dengan Apple, akses aplikasi ke Apple ID Anda juga dicabut. Salinan pemulihan darurat, yang hanya dipakai untuk memperbaiki gangguan, menyimpan data yang dihapus paling lama 7 hari, lalu data itu terhapus otomatis."
+                    "Anda dapat menghapus akun beserta seluruh datanya kapan saja: di aplikasi (Akun, lalu Hapus akun), di https://wursha.com/delete-account , atau dengan mengirim email ke wursha.apps@gmail.com (kami membalas dalam 30 hari). Penghapusan berlaku seketika dan mencakup semua aplikasi Mushaf; salinan di perangkat Anda tetap ada. Jika Anda masuk dengan akun Apple, akses aplikasi ke akun Apple Anda juga dicabut. Kami menyimpan salinan pemulihan darurat yang hanya dipakai untuk memperbaiki gangguan; data yang dihapus tersimpan di sana paling lama 7 hari, lalu terhapus otomatis."
                 ],
                 "items": []
             },
             {
                 "title": "Koneksi internet tanpa akun",
                 "paragraphs": [
-                    "Beberapa fitur memakai internet. Memutar atau mengunduh murattal, buku, dan basis data terhubung ke server yang menyimpannya, seperti mp3quran.net dan everyayah.com. Aplikasi desktop memeriksa pembaruan. Seperti situs web lain, server-server ini melihat alamat IP Anda; aplikasi tidak mengirimkan hal lain tentang Anda."
+                    "Beberapa fitur memakai internet: memutar atau mengunduh murattal, serta mengunduh kitab dan basis data, terhubung ke server yang menyimpannya, seperti mp3quran.net dan everyayah.com. Aplikasi komputer memeriksa pembaruan. Seperti situs web lain, server-server ini melihat alamat IP Anda; aplikasi tidak mengirimkan hal lain tentang Anda."
                 ],
                 "items": []
             },
             {
                 "title": "Izin",
                 "paragraphs": [
-                    "Aplikasi tidak meminta lokasi, kontak, kamera, atau mikrofon Anda. Saat Anda membagikan ayat sebagai gambar, Anda dapat menyimpannya ke galeri foto; aplikasi tidak pernah membaca foto Anda."
+                    "Aplikasi tidak meminta lokasi, kontak, kamera, atau mikrofon Anda. Saat membagikan ayat sebagai gambar, Anda dapat menyimpannya ke galeri foto; aplikasi tidak pernah membaca foto Anda."
                 ],
                 "items": []
             },
             {
                 "title": "Anak-anak",
                 "paragraphs": [
-                    "Aplikasi cocok untuk semua usia dan tidak mengumpulkan apa pun dari siapa saja yang tidak masuk. Akun opsional ditujukan bagi orang yang cukup umur untuk memiliki akun Google atau Apple di negaranya."
+                    "Aplikasi cocok untuk semua usia dan tidak mengumpulkan apa pun dari siapa saja yang tidak masuk. Akun opsional ditujukan bagi orang yang sudah cukup umur untuk memiliki akun Google atau Apple di negaranya."
                 ],
                 "items": []
             },
             {
                 "title": "Perubahan dan kontak",
                 "paragraphs": [
-                    "Jika kebijakan ini berubah, kami memperbarui halaman ini dan tanggal di bagian atas. Untuk pertanyaan atau permintaan, kirim email ke wursha.apps@gmail.com."
+                    "Jika kebijakan ini berubah, kami memperbarui halaman ini dan tanggal di bagian atasnya. Untuk pertanyaan atau permintaan, kirim email ke wursha.apps@gmail.com."
                 ],
                 "items": []
             }
@@ -296,10 +618,10 @@
     },
     "license": {
         "metaTitle": "Lisensi — Wursha",
-        "metaDescription": "Ketentuan penggunaan aplikasi Mushaf Quran Holder dan Khair Zad: gratis dipasang, digunakan, dan dibagikan, sedangkan kontennya milik pemiliknya.",
+        "metaDescription": "Ketentuan penggunaan aplikasi Mushaf dari Wursha Digital Apps: gratis dipasang, digunakan, dan dibagikan, sedangkan kontennya milik pemiliknya.",
         "title": "Lisensi",
         "updated": "Terakhir diperbarui: 30 November 2026",
-        "intro": "Lisensi ini berlaku untuk aplikasi Mushaf Quran Holder dan Khair Zad dari Wursha Digital Apps di iPhone, iPad, Android, Mac, Windows, dan Linux. Aplikasi ini milik Wursha Digital Apps dan bukan sumber terbuka, tetapi gratis: pasang, gunakan, dan bagikan kepada siapa saja.",
+        "intro": "Lisensi ini berlaku untuk aplikasi Mushaf dari Wursha Digital Apps di iPhone, iPad, Android, Mac, Windows, dan Linux. Aplikasi ini milik Wursha Digital Apps dan bukan sumber terbuka, tetapi gratis: pasang, gunakan, dan bagikan kepada siapa saja.",
         "sections": [
             {
                 "title": "Yang boleh Anda lakukan",
@@ -315,25 +637,25 @@
                 "items": [
                     "Menjual aplikasi, memungut bayaran atasnya, atau memasukkannya ke dalam produk berbayar.",
                     "Mengubah aplikasi, atau menerbitkan salinannya dengan nama lain atau dengan konten lain.",
-                    "Mengambil halaman Mushaf, murattal, buku, atau konten lain dari aplikasi untuk diterbitkan di tempat lain."
+                    "Mengambil halaman Mushaf, murattal, kitab, atau konten lain dari aplikasi untuk diterbitkan di tempat lain."
                 ]
             },
             {
                 "title": "Konten dalam aplikasi",
                 "paragraphs": [
-                    "Halaman Mushaf, murattal, buku, tafsir, dan terjemahan adalah milik penerbit, qari, dan penulisnya, yang mengizinkan kami menyajikannya di aplikasi. Aplikasi mencantumkan nama mereka, dan sebagian dari mereka menetapkan batasan sendiri, seperti Mushaf yang hanya tersedia di ponsel. Konten mereka hanya boleh digunakan melalui aplikasi."
+                    "Halaman Mushaf, murattal, kitab, tafsir, dan terjemahan adalah milik penerbit, qari, dan penulisnya, yang mengizinkan kami menyajikannya di aplikasi. Aplikasi mencantumkan nama mereka, dan sebagian dari mereka menetapkan syarat khusus, seperti Mushaf yang hanya tersedia di ponsel. Konten mereka hanya boleh digunakan melalui aplikasi."
                 ],
                 "items": []
             },
             {
                 "title": "Toko aplikasi",
                 "paragraphs": [
-                    "Jika Anda memasang aplikasi dari toko aplikasi seperti App Store, Google Play, atau Flathub, ketentuan penggunaan toko tersebut juga berlaku."
+                    "Jika Anda memasang aplikasi dari toko aplikasi seperti App Store, Google Play, atau Flathub, ketentuan penggunaan toko tersebut juga berlaku bagi Anda."
                 ],
                 "items": []
             },
             {
-                "title": "Tanpa jaminan",
+                "title": "Penafian",
                 "paragraphs": [
                     "Kami sangat berhati-hati terhadap teks Al-Qur'an dan semua yang ditampilkan aplikasi, dan kami memperbaiki setiap kesalahan yang dilaporkan kepada kami. Meski demikian, aplikasi disediakan apa adanya, tanpa jaminan apa pun, dan sejauh diizinkan hukum, Wursha Digital Apps tidak bertanggung jawab atas kerugian apa pun akibat penggunaannya. Jika Anda menemukan kesalahan, beri tahu kami melalui “Hubungi kami langsung” di aplikasi."
                 ],
@@ -342,7 +664,7 @@
             {
                 "title": "Perubahan dan kontak",
                 "paragraphs": [
-                    "Jika lisensi ini berubah, kami memperbarui halaman ini dan tanggal di bagian atas. Untuk pertanyaan, kirim email ke wursha.apps@gmail.com."
+                    "Jika lisensi ini berubah, kami memperbarui halaman ini dan tanggal di bagian atasnya. Untuk pertanyaan, kirim email ke wursha.apps@gmail.com."
                 ],
                 "items": []
             }
@@ -360,7 +682,7 @@
     "notFound": {
         "metaTitle": "Halaman tidak ditemukan — Wursha",
         "title": "Halaman tidak ditemukan",
-        "text": "Halaman ini tidak ada atau sudah dipindahkan. Aplikasi dan semua tentangnya ada di halaman utama.",
-        "home": "Ke halaman utama"
+        "text": "Halaman ini tidak ada atau sudah dipindahkan.",
+        "home": "Ke beranda"
     }
 }

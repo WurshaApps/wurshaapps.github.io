@@ -3,13 +3,12 @@
 Marketing site for the Wursha Mushaf apps (Quran Holder and Khair Zad editions). Angular 21, prerendered
 to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on every push to `main`.
 
-- The site is Arabic only for now: `SITE_LANGS` in `src/app/i18n/locales.ts` is `['ar']`, and pages live under
-  `/ar/`. `/`, `/privacy` and `/license` send visitors to `/ar/…` (inline script in `src/index.html`, which skips
-  user agents matching `bot|crawl|spider|slurp|lighthouse`) and are themselves the Arabic pages for crawlers,
-  canonical to `/ar/…`. `hreflang` and `x-default` links are written only once a second language is on.
-- The other 13 `content/<lang>.json` files keep the old shape until their languages come back. The old addresses
-  `/en/`, `/fr/`, … (home, privacy, license, blog and its posts) are redirect pages to `/ar/…` with `noindex`,
-  written by `scripts/seo-files.mjs`.
+- The site is in the apps' 14 interface languages (`SITE_LANGS` in `src/app/i18n/locales.ts`), each under
+  `/<lang>/`, with `hreflang` links between them and `x-default` on Arabic. `/`, `/privacy` and `/license` send
+  visitors to the same page in their language (inline script in `src/index.html`: the language picker's saved
+  choice, else the browser's languages, else Arabic; it skips user agents matching
+  `bot|crawl|spider|slurp|lighthouse`) and are themselves the Arabic pages for crawlers, canonical to `/ar/…`.
+- `content/ar.json` is the source of the copy; the other `content/<lang>.json` files are its translations.
 - Catalog pages, prerendered from the apps' catalogs (`specs/website-redesign.md` §10): Mushafs `/ar/mushafs/`
   and each Mushaf, the library `/ar/library/` and each book, recitations `/ar/recitations/` (Tartil) and
   `/ar/recitations/verse/`, athkar `/ar/athkar/` and each chapter, radio and TV `/ar/radio/`.
@@ -61,7 +60,7 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
 | `npm run update-links`  | Pulls the newest Mac/Windows/Linux (.deb) download links into `content/apps.json` (through `data.wursha.com/dl/`, which counts each download) |
 | `npm run download-counts` | Mac/Windows downloads per edition from GitHub (`-- --versions` per release) |
 | `npm run short-links`   | Rewrites the app short-link pages in `public/<slug>/`                    |
-| `npm run import-shots -- <SHOTS_WORK>` | Imports fresh app captures (wursha-store-screenshots skill, headless Chrome) into `public/shots/ar/` (needs ImageMagick) |
+| `npm run import-shots -- <SHOTS_WORK>` | Imports fresh app captures (wursha-store-screenshots skill, headless Chrome) into `public/shots/<lang>/` (needs ImageMagick) |
 
 To check the built site the way GitHub Pages serves it:
 

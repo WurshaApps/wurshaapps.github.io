@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks the site languages' content/<lang>.json against content/ar.json, the source of the copy: same keys, non-empty
 // strings, balanced *highlight* marks, and only known `{placeholders}`. The site languages are SITE_LANGS in
-// src/app/i18n/locales.ts (Arabic only for now); the other files wait for a translation of ar.json and are not checked.
+// src/app/i18n/locales.ts.
 // Runs before `ng build` (package.json "prebuild").
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -44,7 +44,9 @@ function compare(ref, val, path, errors) {
 }
 
 let failed = false;
-for (const lang of SITE_LANGS) {
+// `node scripts/check-content.mjs fr de` checks those files instead (a translation before it joins SITE_LANGS).
+const ARGS = process.argv.slice(2).filter((a) => /^[a-z]{2}$/.test(a));
+for (const lang of ARGS.length ? ARGS : SITE_LANGS) {
     const data = JSON.parse(readFileSync(join(dir, `${lang}.json`), 'utf8'));
     const errors = [];
     compare(master, data, [], errors);
@@ -83,4 +85,4 @@ if (errors.length) {
 }
 
 if (failed) process.exit(1);
-console.log(`content: ${SITE_LANGS.join(', ')} match ar.json, blog.json is complete`);
+console.log(`content: ${(ARGS.length ? ARGS : SITE_LANGS).join(', ')} match ar.json, blog.json is complete`);

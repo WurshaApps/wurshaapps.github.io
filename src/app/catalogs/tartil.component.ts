@@ -90,7 +90,7 @@ export class TartilComponent {
             id: r.id,
             name: r.name,
             riwayat: r.moshafs.map((m) => rewayas[m.rewaya] ?? '').filter(Boolean),
-            line: r.moshafs.length > 1 ? `${r.moshafs[0].name}، ${format(more, { n: r.moshafs.length - 1 })}` : (r.moshafs[0]?.name ?? ''),
+            line: r.moshafs.length > 1 ? `${r.moshafs[0].name}${this.i18n.comma()}${format(more, { n: r.moshafs.length - 1 })}` : (r.moshafs[0]?.name ?? ''),
             search: fold(`${r.name} ${r.moshafs.map((m) => `${m.name} ${rewayas[m.rewaya] ?? ''}`).join(' ')}`),
         }));
     });

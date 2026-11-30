@@ -5,6 +5,8 @@ import type { Lang } from '../i18n/locales';
 import { bookLd, catalogLd, mushafLd, type Crumb } from '../i18n/structured-data';
 import { countText, fill, type Dict } from '../i18n/translations';
 import * as data from './data';
+import { hijri } from './format';
+import * as localize from './localize';
 
 /**
  * The catalog pages' resolvers. Each loads its catalog (a chunk of its own), sets the page's head (title, description,
@@ -27,7 +29,8 @@ export interface MushafsPage {
 }
 export const mushafsPage: ResolveFn<MushafsPage> = async (route) => {
     const i18n = inject(I18nService);
-    const catalog = await data.loadMushafs();
+    const lang = langOf(route);
+    const catalog = localize.mushafs(await data.loadMushafs(), lang, await i18n.dict(lang));
     let crumbs: Crumbs = [];
     await i18n.use(langOf(route), 'mushafs', (dict) => {
         const t = dict.catalogs.mushafs;
@@ -55,7 +58,8 @@ export interface MushafPage {
 }
 export const mushafPage: ResolveFn<MushafPage> = async (route) => {
     const i18n = inject(I18nService);
-    const catalog = await data.loadMushafs();
+    const lang = langOf(route);
+    const catalog = localize.mushafs(await data.loadMushafs(), lang, await i18n.dict(lang));
     const key = route.paramMap.get('key');
     const mushaf = catalog.mushafs.find((m) => m.key === key)!;
     const series = catalog.series.find((s) => s.key === mushaf.series);
@@ -86,7 +90,8 @@ export interface LibraryPage {
 }
 export const libraryPage: ResolveFn<LibraryPage> = async (route) => {
     const i18n = inject(I18nService);
-    const catalog = await data.loadBooks();
+    const lang = langOf(route);
+    const catalog = localize.books(await data.loadBooks(), lang, await i18n.dict(lang));
     let crumbs: Crumbs = [];
     await i18n.use(langOf(route), 'library', (dict) => {
         const t = dict.catalogs.library;
@@ -113,7 +118,8 @@ export interface BookPage {
 }
 export const bookPage: ResolveFn<BookPage> = async (route) => {
     const i18n = inject(I18nService);
-    const catalog = await data.loadBooks();
+    const lang = langOf(route);
+    const catalog = localize.books(await data.loadBooks(), lang, await i18n.dict(lang));
     const column = route.paramMap.get('column');
     const book = catalog.books.find((b) => b.column === column)!;
     const category = catalog.categories.find((c) => c.key === book.category)!;
@@ -124,9 +130,10 @@ export const bookPage: ResolveFn<BookPage> = async (route) => {
             { name: dict.catalogs.library.title, path: 'library/' },
             { name: book.title, path: `library/${book.column}/` },
         ];
-        const by = book.death ? `${book.author} (${dict.catalogs.book.died} ${book.death})` : book.author;
+        const comma = ['ar', 'fa', 'ur', 'ps'].includes(lang) ? '، ' : ', ';
+        const by = book.death ? `${book.author} (${dict.catalogs.book.died} ${hijri(book.death, dict.catalogs.book, comma)})` : book.author;
         return {
-            title: `${book.title}، ${by} — ${dict.editions.list.madina.name}`,
+            title: `${book.title}${comma}${by} — ${dict.editions.list.madina.name}`,
             description: short(book.summary),
             image: book.coverFull,
             ld: catalogLd(langOf(route), crumbs, { name: book.title, description: short(book.summary), main: bookLd(book) }),
@@ -143,7 +150,7 @@ export interface TartilPage {
 }
 export const tartilPage: ResolveFn<TartilPage> = async (route) => {
     const i18n = inject(I18nService);
-    const catalog = await data.loadTartil();
+    const catalog = localize.tartil(await data.loadTartil(), langOf(route));
     let crumbs: Crumbs = [];
     await i18n.use(langOf(route), 'recitations', (dict) => {
         const t = dict.catalogs.recitations;
@@ -164,7 +171,8 @@ export interface VerseRecitersPage {
 }
 export const verseRecitersPage: ResolveFn<VerseRecitersPage> = async (route) => {
     const i18n = inject(I18nService);
-    const catalog = await data.loadVerseReciters();
+    const lang = langOf(route);
+    const catalog = localize.verseReciters(await data.loadVerseReciters(), lang, await i18n.dict(lang));
     let crumbs: Crumbs = [];
     await i18n.use(langOf(route), 'recitations/verse', (dict) => {
         const t = dict.catalogs.recitations;
@@ -185,7 +193,7 @@ export interface AthkarPage {
 }
 export const athkarPage: ResolveFn<AthkarPage> = async (route) => {
     const i18n = inject(I18nService);
-    const catalog = await data.loadAthkar();
+    const catalog = localize.athkar(await data.loadAthkar(), langOf(route));
     let crumbs: Crumbs = [];
     await i18n.use(langOf(route), 'athkar', (dict) => {
         const t = dict.catalogs.athkar;
@@ -212,7 +220,7 @@ export interface ChapterPage {
 }
 export const chapterPage: ResolveFn<ChapterPage> = async (route) => {
     const i18n = inject(I18nService);
-    const catalog = await data.loadAthkar();
+    const catalog = localize.athkar(await data.loadAthkar(), langOf(route));
     const index = catalog.categories.findIndex((c) => String(c.id) === route.paramMap.get('id'));
     const chapter = catalog.categories[index];
     let crumbs: Crumbs = [];
@@ -235,7 +243,7 @@ export interface RadioPage {
 }
 export const radioPage: ResolveFn<RadioPage> = async (route) => {
     const i18n = inject(I18nService);
-    const catalog = await data.loadRadio();
+    const catalog = localize.radio(await data.loadRadio(), langOf(route));
     let crumbs: Crumbs = [];
     await i18n.use(langOf(route), 'radio', (dict) => {
         const t = dict.catalogs.radio;

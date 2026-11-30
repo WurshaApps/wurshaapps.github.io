@@ -65,7 +65,7 @@ import { TiltDirective } from '../shared/motion';
                         </div>
                         <div class="spread-reflection" aria-hidden="true"><img src="shots/ar/spread-800.webp" alt="" width="800" height="572" /></div>
                     </div>
-                    <app-device class="phone" src="shots/ar/meaning.webp" shot="meaning" [alt]="t.phoneAlt" [reflect]="false" />
+                    <app-device class="phone" [src]="'shots/' + lang + '/meaning.webp'" shot="meaning" [alt]="t.phoneAlt" [reflect]="false" />
                 </div>
             </div>
         </section>
@@ -145,6 +145,6 @@ export class HeroComponent {
         const t = this.i18n.t();
         const platform = this.device.platform();
         const names = DEVICE_PLATFORMS.filter((p) => p !== platform).map((p) => t.download.platforms[p]);
-        return this.i18n.fill(t.hero.more, { platforms: names.join(' و') });
+        return this.i18n.fill(t.hero.more, { platforms: this.i18n.list(names) });
     });
 }

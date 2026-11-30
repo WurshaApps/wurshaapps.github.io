@@ -1,200 +1,299 @@
 {
     "$schema": "./schemas/content.schema.json",
     "meta": {
-        "title": "Wursha — tafsir va tilovatli Qurʼon Mushafi ilovalari",
-        "description": "Beshta Mushaf (Madina, Tajvid, Varsh, Qolun, Shamarli), 50+ tafsir va tarjima kitobi, 200+ qori. Bepul, reklamasiz: iPhone, iPad, Android, Mac va Windows uchun."
+        "title": "Hamil Al-Quran: Mushafingizda oʻqing, olimlar soʻzlari bilan tadabbur qiling — Wursha",
+        "description": "Wursha’dan Hamil Al-Quran ilovasi: asl sahifalari bilan {mushafs}; tafsir, qiroat, Qurʼon ilmlari va tarjima boʻyicha {books}; {tartilReciters} tilovatlari, azkor va Qurʼon radiolari. iPhone, iPad, Android, Mac, Windows va Linux uchun bepul va reklamasiz."
     },
     "brand": "Wursha",
     "nav": {
-        "editions": "Mushaflar",
-        "features": "Imkoniyatlar",
+        "label": "Boʻlimlar",
+        "home": "Bosh sahifa",
+        "mushafs": "Mushaflar",
         "library": "Kutubxona",
+        "recitations": "Tilovatlar",
+        "athkar": "Azkor",
+        "radio": "Radio va televideniye",
         "blog": "Blog",
-        "language": "Til"
+        "download": "Ilovani yuklab olish",
+        "language": "Til",
+        "menu": "Menyu",
+        "close": "Menyuni yopish",
+        "skip": "Asosiy qismga oʻtish"
     },
-    "hero": {
-        "title": "Siz bilgan *Mushaf*, yonida esa kerakli barcha narsa",
-        "subtitle": "Har bir xatm uchun tanlash mumkin bo'lgan 25+ Mushaf, 50+ tafsir va tarjima kitobi, 200+ qori, jonli Qur'on radiosi va televideniyesi, yodlash testi, belgilash va eslatmalar bilan kitob o'quvchi hamda Qur'onda o'zak bo'yicha qidiruv, bitta ilovada. Bepul, reklamasiz.",
-        "cta": "Bepul yuklab olish",
-        "ctaSecondary": "Mushafingizni tanlang",
-        "platforms": "iPhone, iPad, Android, Mac va Windows uchun.",
-        "imageAlt": "Ilovada Madina Mushafining yonma-yon ikki sahifasi",
-        "news": {
-            "label": "Yangi",
-            "text": "Versiya 39: yangi dizayn, kitob o'quvchi va Qur'onda o'zak bo'yicha qidiruv"
+    "counts": {
+        "mushafs": {
+            "one": "1 ta Mushaf",
+            "two": "2 ta Mushaf",
+            "few": "{n} ta Mushaf",
+            "many": "{n} ta Mushaf",
+            "hundred": "{n} ta Mushaf"
+        },
+        "riwayat": {
+            "one": "1 ta rivoyat",
+            "two": "2 ta rivoyat",
+            "few": "{n} ta rivoyat",
+            "many": "{n} ta rivoyat",
+            "hundred": "{n} ta rivoyat"
+        },
+        "books": {
+            "one": "1 ta kitob",
+            "two": "2 ta kitob",
+            "few": "{n} ta kitob",
+            "many": "{n} ta kitob",
+            "hundred": "{n} ta kitob"
+        },
+        "tartilReciters": {
+            "one": "1 qori",
+            "two": "2 qori",
+            "few": "{n} qori",
+            "many": "{n} qori",
+            "hundred": "{n} qori"
+        },
+        "tartilRecordings": {
+            "one": "1 ta yozuv",
+            "two": "2 ta yozuv",
+            "few": "{n} ta yozuv",
+            "many": "{n} ta yozuv",
+            "hundred": "{n} ta yozuv"
+        },
+        "verseReciters": {
+            "one": "1 qori",
+            "two": "2 qori",
+            "few": "{n} qori",
+            "many": "{n} qori",
+            "hundred": "{n} qori"
+        },
+        "verseRecordings": {
+            "one": "1 ta yozuv",
+            "two": "2 ta yozuv",
+            "few": "{n} ta yozuv",
+            "many": "{n} ta yozuv",
+            "hundred": "{n} ta yozuv"
+        },
+        "athkarChapters": {
+            "one": "1 ta bob",
+            "two": "2 ta bob",
+            "few": "{n} ta bob",
+            "many": "{n} ta bob",
+            "hundred": "{n} ta bob"
+        },
+        "athkar": {
+            "one": "1 ta zikr",
+            "two": "2 ta zikr",
+            "few": "{n} ta zikr",
+            "many": "{n} ta zikr",
+            "hundred": "{n} ta zikr"
+        },
+        "stations": {
+            "one": "1 ta radio",
+            "two": "2 ta radio",
+            "few": "{n} ta radio",
+            "many": "{n} ta radio",
+            "hundred": "{n} ta radio"
+        },
+        "channels": {
+            "one": "1 ta kanal",
+            "two": "2 ta kanal",
+            "few": "{n} ta kanal",
+            "many": "{n} ta kanal",
+            "hundred": "{n} ta kanal"
         }
     },
-    "editions": {
-        "title": "Mushafingizni tanlang",
-        "subtitle": "Quran Holder asosiy ilova: barcha Mushaflar, barcha rivoyatlar va butun kutubxona bir joyda. Maxsus nashrlar bitta Mushaf yoki rivoyat bilan cheklangan, kutubxona, tilovatlar va vositalar esa bir xil.",
-        "mainLabel": "Asosiy ilova",
-        "specialTitle": "Maxsus nashrlar",
-        "specialSubtitle": "Bitta Mushaf yoki rivoyat atrofida qurilgan kichikroq ilovalar. Har biri o'z Mushafi bilan ochiladi va faqat kartasida ko'rsatilgan Mushaflarni yuklab oladi. Ularning hammasi Quran Holderda ham bor.",
-        "layoutsTitle": "Ushbu ilovadagi Mushaflar",
-        "list": {
-            "madina": {
-                "name": "Quran Holder",
-                "line": "Tanish Madina sahifalari va quyidagi maxsus nashrlarning barcha Mushaflari: har bir xatm uchun tanlash mumkin bo'lgan Hafs, Varsh, Qolun va boshqa rivoyatlardagi 25 dan ortiq Mushaf"
+    "hero": {
+        "title": "Mushafingizda oʻqing, *olimlar soʻzlari bilan tadabbur qiling*",
+        "subtitle": "Asl sahifalari bilan {mushafs}; tafsir, qiroat, Qurʼon ilmlari va tarjima boʻyicha {books}; {tartilReciters} tilovatlari, hammasi bir joyda. Bepul va reklamasiz.",
+        "cta": "Ilovani yuklab olish",
+        "download": {
+            "any": {
+                "title": "Ilovani yuklab olish",
+                "sub": "Barcha qurilmalar uchun bepul"
             },
-            "tajweed": {
-                "name": "Tajvid Mushafi",
-                "line": "Har bir tajvid qoidasi rang bilan belgilangan, Hafs va Varsh rivoyatida, har bir rangning izohi bilan"
+            "ios": {
+                "title": "iPhone va iPad uchun yuklab olish",
+                "sub": "App Store’da bepul"
             },
-            "warsh": {
-                "name": "Varsh Mushafi",
-                "line": "Varsh rivoyatidagi uchta Mushaf, ulardan birida Varshning Hafsdan farqlari rang bilan belgilangan"
+            "android": {
+                "title": "Android uchun yuklab olish",
+                "sub": "Google Play’da bepul"
             },
-            "qalon": {
-                "name": "Qolun va Liviya Mushafi",
-                "line": "Rangli Qolun Mushafi va Liviya Mushafi, Qolun rivoyatidagi qorilar bilan"
+            "mac": {
+                "title": "Mac uchun yuklab olish",
+                "sub": "Bepul · .dmg fayl"
             },
-            "shamarli": {
-                "name": "Shamarli Mushafi",
-                "line": "Shamarli tartibidagi sakkizta Mushaf, jumladan hoshiyalarida qiroat izohlari bor asl Shamarli Mushafi"
+            "windows": {
+                "title": "Windows uchun yuklab olish",
+                "sub": "Bepul · Windows 10 va undan yuqori"
+            },
+            "linux": {
+                "title": "Linux uchun yuklab olish",
+                "sub": "Bepul · .deb paket"
+            }
+        },
+        "more": "{platforms} uchun ham mavjud",
+        "imageAlt": "Ilovada Madina Mushafining yonma-yon ikki sahifasi",
+        "phoneAlt": "Ilovada oyat tafsiri ekrani",
+        "news": {
+            "label": "Yangi",
+            "text": "39-versiya: kitob oʻqish va Qurʼonda oʻzak boʻyicha qidiruv"
+        }
+    },
+    "sections": {
+        "title": "Ilova boʻlimlari",
+        "subtitle": "Oʻzingizga kerakli boʻlimdan boshlang.",
+        "tiles": {
+            "read": {
+                "title": "Oʻqish",
+                "text": "{riwayat}da {mushafs}, bir nechta xatm"
+            },
+            "listen": {
+                "title": "Tinglash",
+                "text": "{tartilReciters} tilovatlari, toʻliq sura yoki oyatma-oyat"
+            },
+            "memorize": {
+                "title": "Yodlash",
+                "text": "Takrorlash va xatolarni koʻrsatadigan yodlash testi"
+            },
+            "reflect": {
+                "title": "Tadabbur",
+                "text": "Tafsir, qiroat va Qurʼon ilmlari boʻyicha {books}"
+            },
+            "athkar": {
+                "title": "Azkor",
+                "text": "Kunlik azkordan {athkarChapters}"
+            },
+            "radio": {
+                "title": "Radio va televideniye",
+                "text": "{stations} va Haramayndan jonli efir"
             }
         }
     },
-    "story": {
-        "title": "Har bir nashr ichida",
-        "subtitle": "Beshala Mushafda ham bir xil vositalar bor.",
-        "screensNote": "Skrinshotlarda ilovaning inglizcha interfeysi koʻrsatilgan; ilova oʻzbek tilida ham mavjud.",
-        "scenes": [
+    "features": {
+        "title": "Ilovada nimalar bor",
+        "subtitle": "Har bir boʻlimda sizga yordam beradigan vositalar.",
+        "tabs": [
             {
-                "id": "radio",
-                "title": "Qur'on radiosi, *jonli*",
-                "subtitle": "80+ stansiya: tilovat, tafsir va tarjimalar",
-                "items": [
-                    "Misr, Saudiya Arabistoni, BAA va boshqa mamlakatlarning rasmiy Qur'on radiolari",
-                    "Tafsir va Qur'on ilmlari, ma'nolar tarjimasi, qiroatlar va zikrlar stansiyalari",
-                    "Stansiya yoki mamlakat bo'yicha qidiring, sevimlilaringizni ro'yxat boshida saqlang"
-                ]
-            },
-            {
-                "id": "tv",
-                "title": "*Ikki muqaddas masjid* jonli",
-                "subtitle": "Qur'on TV kanallari, siz tanlagan sifatda",
-                "items": [
-                    "Makkadan Qur'on kanali va Madinadan Sunnat kanali",
-                    "Iqro va Huda kabi ilmiy kanallar",
-                    "Ulanishingizga mos efir sifatini tanlang, 1080p gacha"
-                ]
-            },
-            {
-                "id": "recite",
-                "title": "Yoddan o'qing, *ilova tuzatadi*",
-                "subtitle": "Sizni so'zma-so'z kuzatadigan yodlash testi (beta)",
-                "items": [
-                    "Yoddan o'qing: ilova har bir so'zni kuzatadi va har bir xatoni sahifada o'z joyida belgilaydi",
-                    "Internetsiz ishlaydi, ovozingiz qurilmangizdan chiqmaydi",
-                    "Takrorlash uchun oyatlar va har bir seans natijasi"
+                "id": "read",
+                "label": "Oʻqish",
+                "title": "Mushafning asl sahifalari",
+                "lede": "Oʻzingiz oʻqiydigan rivoyatda, koʻzingiz oʻrgangan xatda.",
+                "points": [
+                    "Hafs, Varsh, Qolun va boshqa rivoyatlarda {mushafs}; har bir xatm uchun birini tanlang",
+                    "Bir nechta xatm; har birining Mushafi, joyi va qorisi alohida saqlanadi",
+                    "Tungi rejim, turli sahifa ranglari va qurilmani burganda yonma-yon ikki sahifa",
+                    "Qurʼonda harakatli, harakatsiz va oʻzak boʻyicha qidiruv",
+                    "Oyatni rasm sifatida yoki tafsiri bilan matn sifatida ulashish"
                 ],
-                "note": "Quran Holder, Tajvid Mushafi va Shamarli Mushafi ilovalarida."
-            },
-            {
-                "id": "meaning",
-                "title": "Har bir oyatning *maʼnosi*",
-                "subtitle": "Tafsir, tarjima va soʻz maʼnolari",
-                "items": [
-                    "Tafsirini koʻrish uchun oyatga, maʼnosi va iʼrobini koʻrish uchun soʻzga bosing",
-                    "Al-Muxtasar, Al-Muyassar, Ibn Kasir, As-Saʼdiy, Al-Qurtubiy va boshqalar",
-                    "Inglizcha, fransuzcha, nemischa, turkcha, indoneziyacha, malaycha, urducha va boshqa tillardagi tarjimalar"
+                "shots": [
+                    "night",
+                    "tracks",
+                    "share"
                 ]
             },
             {
-                "id": "tartil",
-                "title": "*200+ qori* tilovatini tinglang",
-                "subtitle": "Toʻliq suralar va pleylistlar",
-                "items": [
-                    "Tartil tilovatlar kutubxonasida toʻliq sura tilovatlari",
-                    "Pleylistlar va sevimli suralar",
-                    "Oflayn tinglash uchun suralarni yuklab oling",
-                    "Oʻqish paytida siz bilan qoladigan mini pleyer"
+                "id": "listen",
+                "label": "Tinglash",
+                "title": "{tartilReciters} tilovatlari",
+                "lede": "Surani toʻliq yoki oyatma-oyat tinglang; oʻqilayotgan oyat sahifada belgilanadi.",
+                "points": [
+                    "{tartilReciters} ijrosida toʻliq suralar, pleylistlar va sevimli suralar",
+                    "{verseReciters} ijrosida oyatma-oyat tilovat; uni Mushaf sahifasida kuzatib borasiz",
+                    "Suralarni yuklab olib, internetsiz tinglash",
+                    "Qurʼon va Qurʼon ilmlariga bagʻishlangan {stations} hamda Haramayndan jonli efir"
+                ],
+                "shots": [
+                    "tartil",
+                    "radio",
+                    "tv"
                 ]
             },
             {
                 "id": "memorize",
-                "title": "Takrorlab *yodlang*",
-                "subtitle": "Takror, pauza va tezlikni sozlang",
-                "items": [
-                    "Oʻqilayotgan oyatni belgilab boradigan oyatma-oyat tilovat",
-                    "Oyat yoki parchani xohlaganingizcha takrorlang",
-                    "Takrorlar orasida pauza va tezlikni boshqarish"
+                "label": "Yodlash",
+                "title": "Avval takrorlash, keyin yoddan oʻqish",
+                "lede": "Takrorlar sonini, oyatlar orasidagi pauzani va tilovat tezligini sozlang; keyin yoddan oʻqing, ilova sizni soʻzma-soʻz kuzatib boradi.",
+                "points": [
+                    "Oyat yoki parchani siz tanlagan marta takrorlash",
+                    "Qoridan keyin qaytarishingiz uchun oyatlar orasida pauza",
+                    "Har bir xato sahifada oʻz joyida koʻrsatiladi; internetsiz ishlaydi, ovozingiz qurilmangizdan chiqmaydi",
+                    "Takrorlash uchun oyatlar va har bir mashgʻulot natijasi"
                 ],
-                "note": "Audio menyusi barcha interfeys tillarida arabcha."
-            },
-            {
-                "id": "night",
-                "title": "*Kechasi* koʻzingizga qulay",
-                "subtitle": "Tungi rejim va sahifa ranglari",
-                "items": [
-                    "Tungi rejim va bir nechta sahifa ranglari",
-                    "Siz tanlagan tezlikda avtomatik aylantirish",
-                    "Qurilmani burganingizda ikki sahifa yonma-yon"
+                "note": "Yodlash testi hali beta bosqichida.",
+                "shots": [
+                    "memorize",
+                    "recite"
                 ]
             },
             {
-                "id": "tracks",
-                "title": "Bir vaqtda bir nechta *xatm*",
-                "subtitle": "Har birining oʻz Mushafi, joyi va qorisi",
-                "items": [
-                    "Har bir xatmning oʻz Mushafi, sahifasi, xatchoʻplari, qaydlari va qorisi bor",
-                    "Harakatli yoki harakatsiz, yoki oʻzak boʻyicha qidirish",
-                    "Sura, juz va hizb koʻrsatkichlari"
-                ]
-            },
-            {
-                "id": "athkar",
-                "title": "Kundalik *zikrlaringiz*",
-                "subtitle": "Hisoblagich, tasbeh va oʻz roʻyxatingiz",
-                "items": [
-                    "Hisoblagich, tasbeh va audio",
-                    "Qurʼon va Sunnatdan duolar",
-                    "Oʻz zikrlaringizni qoʻshing"
+                "id": "reflect",
+                "label": "Tadabbur",
+                "title": "Har bir oyatda mufassirlar soʻzi",
+                "lede": "Tafsir, iʼrob, qiroatlar va tarjimalar, oʻqiyotgan oyatingiz yonida.",
+                "points": [
+                    "Tafsir, Qurʼon ilmlari, qiroat va maʼnolar tarjimasi boʻyicha {books}",
+                    "Soʻzga bosing, maʼnosi va iʼrobini koʻring",
+                    "Belgilash va eslatmalar bilan kitob oʻqish, har bir kitob uchun alohida daftar",
+                    "Kunlik azkor, har bir zikr uchun hisoblagich bilan"
                 ],
-                "note": "Zikr matnlari arab tilida."
-            },
-            {
-                "id": "share",
-                "title": "Oyatni *rasm sifatida* ulashing",
-                "subtitle": "Chiroyli va joylashga tayyor",
-                "items": [
-                    "Rasm sifatida yoki tafsiri bilan matn sifatida ulashing",
-                    "Faqat siz tanlaganingizda Rasmlarga saqlanadi"
+                "shots": [
+                    "meaning",
+                    "athkar"
                 ]
             }
         ]
+    },
+    "download": {
+        "title": "Hamil Al-Quran ilovasini yuklab oling",
+        "subtitle": "Barcha qurilmalaringizda bepul va reklamasiz.",
+        "platforms": {
+            "ios": "iPhone va iPad",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "notes": {
+            "mac": "Apple va Intel protsessorli Mac kompyuterlari uchun",
+            "windows": "Windows 10 va undan yuqori",
+            "linux": "Ubuntu va unga asoslangan tizimlar uchun"
+        },
+        "editions": "Muayyan bir Mushafni istaganlar uchun Android va iPhone’da alohida ilovalar ham bor: {apps}. Ularning barcha Mushaflari Hamil Al-Quran ilovasida ham bor."
+    },
+    "editions": {
+        "list": {
+            "madina": {
+                "name": "Hamil Al-Quran",
+                "line": "Tanish Madina sahifalari va quyidagi maxsus nashrlarning barcha Mushaflari: har bir xatm uchun tanlash mumkin boʻlgan Hafs, Varsh, Qolun va boshqa rivoyatlardagi 25 dan ortiq Mushaf"
+            },
+            "tajweed": {
+                "name": "Tajvid Mushafi",
+                "line": "Hafs va Varsh rivoyatida, tajvid qoidalari rangli; har bir rangni tushuntiruvchi qoʻllanma bilan"
+            },
+            "warsh": {
+                "name": "Varsh Mushafi",
+                "line": "Varsh rivoyatidagi uchta Mushaf, ulardan birida Hafsdan farqli joylar rang bilan belgilangan"
+            },
+            "qalon": {
+                "name": "Qolun va Liviya Mushafi",
+                "line": "Rangli Qolun Mushafi va Liviya Mushafi, Qolun rivoyatidagi tilovatlar bilan"
+            },
+            "shamarli": {
+                "name": "Shamarli Mushafi",
+                "line": "Shamarli tartibidagi sakkizta Mushaf, jumladan hoshiyasida qiroat izohlari bor Shamarli"
+            }
+        }
     },
     "library": {
         "title": "Kutubxona",
-        "subtitle": "Tafsir, Qurʼon ilmlari, qiroatlar va tarjimaga oid 50+ kitob. Baʼzilari bir marta yuklab olinadi va qurilmangizda qoladi.",
-        "more": "va boshqalar",
-        "groups": [
-            {
-                "title": "Tafsir",
-                "items": ["Ibn Kasir", "At-Tabariy", "Al-Qurtubiy", "As-Saʼdiy", "Al-Bagʻaviy", "Al-Muyassar", "Al-Muxtasar", "At-Tahrir vat-Tanvir"]
-            },
-            {
-                "title": "Qurʼon ilmlari",
-                "items": ["Asbob an-Nuzul (Al-Vohidiy)", "Iʼrobul-Qurʼon (Ad-Daʼos)", "Al-Jadval (iʼrob va sarf)", "Ad-Durr al-Masun", "An-Nashr (Ibn al-Jazariy)", "Al-Vaqf val-Ibtido"]
-            },
-            {
-                "title": "Qiroatlar",
-                "items": ["Nofedan Qolun", "Nofedan Varsh", "Ibn Kasir", "Abu Amr", "Ibn Omir", "Osimdan Shuʼba", "Hamza", "Kisoiy"]
-            },
-            {
-                "title": "Tarjimalar",
-                "items": ["Saheeh International", "Hilali va Xon", "Pickthall", "Fransuzcha", "Nemischa", "Turkcha", "Indoneziyacha", "Urducha"]
-            }
-        ]
+        "text": "Tafsir, qiroat, Qurʼon ilmlari va maʼnolar tarjimasi boʻyicha {books}. Baʼzilari bir marta yuklab olinadi va qurilmangizda qoladi.",
+        "all": "Barcha kitoblar"
     },
     "languages": {
-        "title": "Oʻz tilingizda",
-        "subtitle": "Ilova interfeysi 14 tilda."
+        "title": "14 tilda",
+        "subtitle": "Ilova interfeysi 14 tilda mavjud."
     },
     "account": {
-        "title": "Ixtiyoriy hisob bilan sinxronlang",
-        "subtitle": "Xatmlaringiz, zikrlaringiz va Tartil pleylistlaringizni zaxiralash hamda boshqa qurilmalaringizda to'xtagan joyingizdan davom etish uchun Wursha'ga Google yoki Apple orqali kiring. Kirish ixtiyoriy; barcha imkoniyatlar usiz ham ishlaydi.",
-        "delete": "Hisobingizni o'chiring"
+        "title": "Ixtiyoriy hisob bilan maʼlumotlaringizni sinxronlang",
+        "subtitle": "Xatmlaringiz, zikrlaringiz va Tartil pleylistlaringiz nusxasini saqlash hamda boshqa qurilmalaringizda toʻxtagan joyingizdan davom etish uchun Google yoki Apple hisobi orqali Wursha’ga kiring. Kirish ixtiyoriy; barcha imkoniyatlar usiz ham ishlaydi."
     },
     "downloads": {
         "version": "Versiya",
@@ -212,83 +311,306 @@
             "linux": ".deb yuklab olish",
             "flathub": "Flathub"
         },
-        "winNote": "Windows 10 va undan keyingi versiyalar.",
-        "desktopNote": "Mac, Windows yoki Linuxdami? {app} ni yuklab oling: bu ilovaning barcha Mushaflari va imkoniyatlari unda bor."
+        "winNote": "Windows 10 va undan yuqori."
     },
     "footer": {
-        "about": "Wursha Digital Apps Quran Holder va Khair Zad Mushaf ilovalarini nashr etadi.",
+        "about": "Mushaf ilovalarini Wursha Digital Apps yaratadi.",
         "rights": "© Wursha Digital Apps",
         "privacy": "Maxfiylik siyosati",
-        "license": "Litsenziya"
+        "license": "Litsenziya",
+        "columns": {
+            "download": "Yuklab olish",
+            "sections": "Boʻlimlar",
+            "about": "Wursha haqida"
+        }
+    },
+    "catalogs": {
+        "breadcrumb": "Sahifa yoʻli",
+        "search": "Qidirish",
+        "all": "Barchasi",
+        "noResults": "«{q}» boʻyicha natija yoʻq.",
+        "getApp": "Hamil Al-Quran ilovasida oʻqing",
+        "getAppNote": {
+            "any": "Qurilmangizni tanlashingiz uchun bosh sahifadagi yuklab olish boʻlimiga oʻtadi.",
+            "ios": "Bepul yuklab olishingiz uchun Hamil Al-Quran ilovasining App Store sahifasini ochadi.",
+            "android": "Bepul yuklab olishingiz uchun Hamil Al-Quran ilovasining Google Play sahifasini ochadi.",
+            "mac": "Hamil Al-Quran ilovasining Mac uchun oʻrnatish faylini (.dmg) bepul yuklab oladi.",
+            "windows": "Hamil Al-Quran ilovasining Windows uchun oʻrnatish faylini (.exe) bepul yuklab oladi.",
+            "linux": "Hamil Al-Quran ilovasining Ubuntu uchun paketini (.deb) bepul yuklab oladi.",
+            "flathub": "Bepul yuklab olishingiz uchun Hamil Al-Quran ilovasining Flathub sahifasini ochadi."
+        },
+        "mushafs": {
+            "metaTitle": "Mushaflar: asl sahifalari bilan {mushafs} — Hamil Al-Quran",
+            "metaDescription": "{riwayat}da {mushafs}: Madina Mushafi, Qirol Fahd majmuasi Mushaflari, Shamarli, Tajvid, Khair Zad va Nahhos Mushaflari, asl sahifalari bilan Hamil Al-Quran ilovasida.",
+            "title": "Mushaflar",
+            "lede": "{riwayat}da, asl sahifalari bilan {mushafs}. Xohlaganingizni Hamil Al-Quran ilovasiga yuklab oling.",
+            "other": "Boshqa Mushaflar"
+        },
+        "mushaf": {
+            "riwaya": "{riwaya} rivoyati",
+            "facts": {
+                "pages": "sahifa",
+                "lines": "sahifadagi satr",
+                "size": "Yuklab olish hajmi",
+                "version": "Versiya"
+            },
+            "previews": "Sahifalarni koʻrish",
+            "previewAlt": "{name}, {n}-sahifa",
+            "page": "{n}-sahifa",
+            "features": "Imkoniyatlar",
+            "unavailable": "Bu Mushafda yoʻq",
+            "featureNames": {
+                "words": {
+                    "title": "Soʻzlarni tanlash",
+                    "text": "Maʼnosi va tilovati uchun soʻzga bosing"
+                },
+                "farsh": {
+                    "title": "Farsh belgilari",
+                    "text": "Qorilar ixtilof qilgan joylarni ularning qiroatlari bilan belgilaydi"
+                },
+                "lines": {
+                    "title": "Oyatni aniq belgilash",
+                    "text": "Oyatni satrma-satr aniq belgilaydi"
+                },
+                "info": {
+                    "title": "Kirish sahifalari",
+                    "text": "Mushafning kirish va yakuniy sahifalari"
+                },
+                "hamsh": {
+                    "title": "Hoshiya izohlari",
+                    "text": "Sahifa hoshiyasidagi izohlar"
+                },
+                "tajweed": {
+                    "title": "Tajvid ranglari",
+                    "text": "Tajvid qoidalari sahifada rangli"
+                },
+                "colors": {
+                    "title": "Farq ranglari",
+                    "text": "Rivoyat farqlari rangli"
+                }
+            },
+            "credits": "Minnatdorchilik",
+            "roles": {
+                "printed": "Chop etgan",
+                "published": "Nashr etgan",
+                "prepared": "Tayyorlagan"
+            },
+            "info": {
+                "riwaya": "Rivoyat",
+                "publisher": "Nashriyot",
+                "year": "Chop etilgan yili",
+                "updated": "Oxirgi yangilanish"
+            },
+            "related": "Shu rivoyatda",
+            "series": "Shu turkumdan",
+            "coverAlt": "{name} muqovasi"
+        },
+        "library": {
+            "metaTitle": "Kutubxona: tafsir, qiroat va Qurʼon ilmlari kitoblari — Hamil Al-Quran",
+            "metaDescription": "Tafsir, qiroat, Qurʼon ilmlari va maʼnolar tarjimasi boʻyicha {books}, jumladan Ibn Kasir, Tabariy, Qurtubiy va Saʼdiy tafsirlari. Hamil Al-Quran ilovasida har bir oyat yonida oʻqing.",
+            "title": "Kutubxona",
+            "lede": "Tafsir, qiroat, Qurʼon ilmlari va maʼnolar tarjimasi boʻyicha {books}; Hamil Al-Quran ilovasida har bir oyat yonida oʻqing.",
+            "searchHint": "Kitob yoki muallif nomi boʻyicha qidiring",
+            "categories": {
+                "tafseer": {
+                    "title": "Tafsirlar",
+                    "tab": "Tafsirlar"
+                },
+                "short": {
+                    "title": "Qisqa tafsirlar",
+                    "tab": "Qisqacha"
+                },
+                "qeraat": {
+                    "title": "Qiroatlar",
+                    "tab": "Qiroatlar"
+                },
+                "quranSciences": {
+                    "title": "Qurʼon ilmlari",
+                    "tab": "Qurʼon ilmlari"
+                },
+                "translation": {
+                    "title": "Maʼnolar tarjimalari",
+                    "tab": "Tarjimalar"
+                }
+            }
+        },
+        "book": {
+            "facts": {
+                "download": "Yuklab olish hajmi",
+                "coverage": "Qamrovi",
+                "full": "Barcha oyatlar",
+                "language": "Til",
+                "arabic": "Arab tili",
+                "rev": "Tahrir"
+            },
+            "sample": "Kitobdan namuna",
+            "about": "Kitob haqida",
+            "source": "Kitob manbasi: {source}",
+            "tags": "Mavzu",
+            "where": "Ilovada qayerda",
+            "whereText": "Oyat sahifasida, «{tab}» boʻlimida.",
+            "related": "{category} boʻlimidan boshqa kitoblar",
+            "died": "v.",
+            "hijri": "{n} h.",
+            "coverAlt": "«{title}» kitobi muqovasi",
+            "kb": "{n} KB",
+            "mb": "{n} MB"
+        },
+        "recitations": {
+            "metaTitle": "Tilovatlar: {tartilReciters} ijrosida toʻliq suralar — Hamil Al-Quran",
+            "metaDescription": "Turli rivoyatlarda {tartilReciters} ijrosidagi toʻliq suralar, {tartilRecordings}. Hamil Al-Quran ilovasida tinglang yoki yuklab olib, internetsiz tinglang.",
+            "title": "Tilovatlar",
+            "lede": "{tartilReciters} ijrosidagi toʻliq suralar, {tartilRecordings}. Hamil Al-Quran ilovasida tinglang yoki yuklab olib, internetsiz tinglang.",
+            "tartil": "Toʻliq suralar",
+            "verse": "Oyatma-oyat",
+            "verseLede": "{verseReciters} ijrosida oyatma-oyat tilovatlar, {verseRecordings}. Hamil Al-Quran ilovasida Mushaf sahifasida kuzatib boring va yodlash uchun takrorlang.",
+            "verseMetaTitle": "Oyatma-oyat tilovatlar: {verseRecordings} — Hamil Al-Quran",
+            "verseMetaDescription": "{verseReciters} ijrosida oyatma-oyat tilovatlar, {verseRecordings}, jumladan Husariy, Minshoviy va Abdulbosit. Hamil Al-Quran ilovasida Mushaf sahifasida kuzatib boring va yodlash uchun takrorlang.",
+            "searchHint": "Qori yoki rivoyat nomi boʻyicha qidiring",
+            "kind": "Tilovat turi",
+            "otherRiwayat": "Boshqa rivoyatlar",
+            "more": "va yana {n} ta",
+            "wholeSurahs": "Toʻliq suralar",
+            "verseByVerse": "Oyatma-oyat",
+            "letter": "«{letter}» harfi"
+        },
+        "athkar": {
+            "metaTitle": "Azkor: kunlik azkor va turli holatlardagi duolar — Hamil Al-Quran",
+            "metaDescription": "Kunlik azkor va turli holatlardagi duolardan {athkarChapters}; manbasi va takror soni bilan {athkar}: tong va kech, uyqu, namoz azkori va boshqalar.",
+            "title": "Azkor",
+            "lede": "Kunlik azkor va turli holatlardagi duolardan {athkarChapters}; manbasi va takror soni bilan {athkar}. Hamil Al-Quran ilovasida har bir zikr uchun hisoblagich bor.",
+            "daily": "Kunlik azkor",
+            "all": "Barcha boblar",
+            "searchHint": "Boblardan qidiring",
+            "times": {
+                "one": "bir marta",
+                "two": "ikki marta",
+                "few": "{n} marta",
+                "many": "{n} marta",
+                "hundred": "{n} marta"
+            },
+            "next": "Keyingi bob",
+            "prev": "Oldingi bob",
+            "inApp": "Hamil Al-Quran ilovasida har bir bobda joyingizni eslab qoladigan hisoblagich va azkorni oʻz vaqtida eslatadigan bildirishnomalar bor.",
+            "chapterDescription": "{title}: manbasi va takror soni bilan {count}. Hamil Al-Quran ilovasidagi azkordan."
+        },
+        "radio": {
+            "metaTitle": "Radio va televideniye: Qurʼon radiolari va Haramayndan jonli efir — Hamil Al-Quran",
+            "metaDescription": "Qurʼoni karim va Qurʼon ilmlariga bagʻishlangan {stations}, jumladan Qohira va Ar-Riyodning rasmiy Qurʼon radiolari, shuningdek Haramayndan jonli efirni oʻz ichiga olgan {channels}, Hamil Al-Quran ilovasida.",
+            "title": "Radio va televideniye",
+            "lede": "Qurʼoni karim va Qurʼon ilmlariga bagʻishlangan {stations}, shuningdek Haramayndan jonli efirni oʻz ichiga olgan {channels}. Hamil Al-Quran ilovasida tinglang va tomosha qiling.",
+            "tv": "Televideniye",
+            "live": "Jonli",
+            "kinds": {
+                "official": "Rasmiy radiolar",
+                "knowledge": "Ilm va tafsir",
+                "qiraat": "Qiroatlar",
+                "themed": "Turli tilovatlar",
+                "athkar": "Azkor",
+                "translation": "Maʼnolar tarjimalari"
+            },
+            "tvKinds": {
+                "haramain": "Ikki muqaddas masjid",
+                "official": "Rasmiy",
+                "reciter": "Qorilar",
+                "knowledge": "Ilm"
+            },
+            "countries": {
+                "EG": "Misr",
+                "SA": "Saudiya Arabistoni",
+                "KW": "Quvayt",
+                "AE": "Birlashgan Arab Amirliklari",
+                "JO": "Iordaniya",
+                "MA": "Marokash",
+                "DZ": "Jazoir",
+                "TN": "Tunis",
+                "LY": "Liviya",
+                "SD": "Sudan",
+                "PS": "Falastin",
+                "QA": "Qatar",
+                "OM": "Ummon",
+                "BH": "Bahrayn",
+                "YE": "Yaman",
+                "IQ": "Iroq",
+                "SY": "Suriya",
+                "LB": "Livan",
+                "MR": "Mavritaniya",
+                "SO": "Somali",
+                "TR": "Turkiya",
+                "NG": "Nigeriya",
+                "PK": "Pokiston"
+            },
+            "inApp": "Hamil Al-Quran ilovasida tinglang va tomosha qiling."
+        }
     },
     "privacy": {
         "metaTitle": "Maxfiylik siyosati — Wursha",
-        "metaDescription": "Quran Holder va Khair Zad Mushaf ilovalari ma'lumotlaringiz bilan qanday ishlaydi: reklama yo'q, kuzatuv yo'q va sinxronlash uchun ixtiyoriy hisob.",
+        "metaDescription": "Wursha Digital Apps Mushaf ilovalari maʼlumotlaringiz bilan qanday ishlaydi: reklama yoʻq, kuzatuv yoʻq va sinxronlash uchun ixtiyoriy hisob.",
         "title": "Maxfiylik siyosati",
-        "updated": "Oxirgi yangilanish: 2026-yil 26-oktabr",
-        "intro": "Ushbu siyosat Wursha Digital Apps'ning iPhone, iPad, Android, Mac va Windows uchun Quran Holder va Khair Zad Mushaf ilovalariga tegishli. Qisqasi: ilovalar hisobsiz ishlaydi, reklama ko'rsatmaydi, tahlil yoki kuzatuv vositalari yo'q, biz ma'lumotlaringizni sotmaymiz va hech kim bilan ulashmaymiz.",
+        "updated": "Oxirgi yangilanish: 2026-yil 30-noyabr",
+        "intro": "Ushbu siyosat Wursha Digital Apps tomonidan iPhone, iPad, Android, Mac va Windows uchun yaratilgan Mushaf ilovalariga tegishli. Qisqasi: ilovalar hisobsiz ishlaydi, reklama koʻrsatmaydi, tahlil yoki kuzatuv vositalari yoʻq, biz maʼlumotlaringizni sotmaymiz va hech kim bilan ulashmaymiz.",
         "sections": [
             {
-                "title": "Qurilmangizdagi ma'lumotlar",
+                "title": "Qurilmangizdagi maʼlumotlar",
                 "paragraphs": [
-                    "Sozlamalaringiz, xatmlaringiz (o'qish joyi, xatcho'plar va izohlar), zikr bo'yicha yutuqlaringiz, Tartil sevimlilari va pleylistlari hamda yuklab olgan barcha narsalar (tilovatlar, kitoblar va ma'lumotlar bazalari) faqat qurilmangizda saqlanadi. Ixtiyoriy hisobdan foydalanmasangiz, ularning hech biri bizga kelmaydi. Sozlamalar eksporti — o'zingiz yaratib saqlaydigan fayl."
+                    "Sozlamalaringiz, xatmlaringiz (oʻqish joyi, xatchoʻplar va eslatmalar), azkordagi yutuqlaringiz, sevimlilaringiz va Tartil pleylistlari hamda yuklab olgan barcha narsalar (tilovatlar, kitoblar va maʼlumotlar bazalari) faqat qurilmangizda saqlanadi. Ixtiyoriy hisobdan foydalanmasangiz, ularning hech biri bizga kelmaydi. Sozlamalar eksporti fayli esa oʻzingiz yaratib saqlaydigan fayl."
                 ],
                 "items": []
             },
             {
                 "title": "Ixtiyoriy hisob",
                 "paragraphs": [
-                    "Ma'lumotlaringizni zaxiralash va qurilmalaringiz o'rtasida sinxronlash uchun Google yoki Apple orqali kirishingiz mumkin. Kirish ixtiyoriy; barcha imkoniyatlar usiz ham ishlaydi.",
-                    "Kirganingizda bizga hisob identifikatori, provayderingiz ulashgan elektron pochta manzili (Apple uning o'rniga shaxsiy relay manzil berishi mumkin) va provayder ulashsa, ismingiz keladi. Hisobga kirgan paytingizda har bir Mushaf ilovasi o'z ma'lumotlarini boshqa ilovalardan alohida sinxronlaydi:"
+                    "Maʼlumotlaringiz nusxasini saqlash va qurilmalaringiz oʻrtasida sinxronlash uchun Google yoki Apple orqali kirishingiz mumkin. Kirish ixtiyoriy; barcha imkoniyatlar usiz ham ishlaydi.",
+                    "Kirganingizda bizga hisob identifikatori, hisob provayderingiz ulashgan elektron pochta manzili (Apple uning oʻrniga maxfiy oʻrinbosar manzil berishi mumkin) va provayder ulashsa, ismingiz keladi. Hisobga kirgan paytingizda har bir Mushaf ilovasi oʻz maʼlumotlarini boshqa ilovalardan alohida sinxronlaydi:"
                 ],
                 "items": [
-                    "Xatmlar: nom, rang, o'qish joyi, xatcho'plar, izohlar, tanlangan qiroat va qori",
-                    "Zikrlar: yutuqlar, sevimlilar va siz qo'shgan zikrlar",
+                    "Xatmlar: nom, rang, oʻqish joyi, xatchoʻplar, eslatmalar, tanlangan qiroat va qori",
+                    "Azkor: yutuqlar, sevimlilar va siz qoʻshgan zikrlar",
                     "Tartil: sevimli qorilar va suralar, pleylistlar va tanlangan qori",
-                    "Qurilmalaringiz: qurilma turi (masalan, iPhone yoki Android), qaysi ilova, oxirgi sinxronlash vaqti va tasodifiy qurilma identifikatori"
+                    "Qurilmalaringiz: qurilma turi (masalan, iPhone yoki Android), ilova, oxirgi sinxronlash vaqti va tasodifiy qurilma identifikatori"
                 ]
             },
             {
-                "title": "Hisob ma'lumotlarini kim ko'ra oladi",
+                "title": "Hisob maʼlumotlarini kim koʻra oladi",
                 "paragraphs": [
-                    "Hisob ma'lumotlari bulut serverlarimizda saqlanadi va uzatish vaqtida shifrlanadi. Ilovalar orqali ularni faqat siz o'qiy olasiz. Biz ularga faqat siz xabar bergan muammoni tuzatish uchun yoki qonun talab qilganda qaraymiz.",
-                    "Biz ulardan faqat ma'lumotlaringizni sinxronlash va tiklash uchun foydalanamiz. Ularni sotmaymiz, reklama beruvchilarga bermaymiz va siz haqingizda profil tuzish uchun ishlatmaymiz."
+                    "Hisob maʼlumotlari bulut serverlarimizda saqlanadi va uzatish vaqtida shifrlanadi. Ilovalar orqali ularni sizdan boshqa hech kim oʻqiy olmaydi. Biz ularga faqat siz xabar bergan muammoni tuzatish uchun yoki qonun talab qilganda qaraymiz.",
+                    "Biz ulardan faqat maʼlumotlaringizni sinxronlash va tiklash uchun foydalanamiz. Ularni sotmaymiz, reklama beruvchilarga bermaymiz va siz haqingizda profil tuzish uchun ishlatmaymiz."
                 ],
                 "items": []
             },
             {
-                "title": "Ma'lumotlarni saqlash va o'chirish",
+                "title": "Maʼlumotlarni saqlash va oʻchirish",
                 "paragraphs": [
-                    "Hisob ma'lumotlari siz o'chirmaguningizcha saqlanadi. Siz o'chirgan xatmlar va pleylistlar o'chirilganidan 90 kun o'tib serverlarimizdan olib tashlanadi.",
-                    "Hisobingiz va uning barcha ma'lumotlarini istalgan vaqtda o'chirishingiz mumkin: ilovada (Hisob, so'ng Hisobni o'chirish), https://wursha.com/delete-account sahifasida yoki wursha.apps@gmail.com manziliga xat yozib (30 kun ichida javob beramiz). O'chirish darhol amalga oshadi va barcha Mushaf ilovalarini qamraydi; qurilmangizdagi nusxa qoladi. Agar Apple orqali kirgan bo'lsangiz, ilovaning Apple ID'ingizga kirishi ham bekor qilinadi. Faqat nosozlikni tuzatish uchun ishlatiladigan favqulodda tiklash nusxasida o'chirilgan ma'lumotlar ko'pi bilan 7 kun saqlanadi, so'ng avtomatik o'chiriladi."
+                    "Hisob maʼlumotlari siz oʻchirmaguningizcha saqlanadi. Siz oʻchirgan xatmlar va pleylistlar oʻchirilganidan 90 kun oʻtib serverlarimizdan olib tashlanadi.",
+                    "Hisobingiz va uning barcha maʼlumotlarini istalgan vaqtda oʻchirishingiz mumkin: ilovada (Hisob, soʻng Hisobni oʻchirish), https://wursha.com/delete-account sahifasida yoki wursha.apps@gmail.com manziliga xat yozib (30 kun ichida javob beramiz). Oʻchirish darhol amalga oshadi va barcha Mushaf ilovalarini qamraydi; qurilmangizdagi nusxa qoladi. Agar Apple orqali kirgan boʻlsangiz, ilovaning Apple hisobingizga kirish huquqi ham bekor qilinadi. Biz faqat nosozlikni tuzatish uchun ishlatiladigan favqulodda tiklash nusxasini saqlaymiz; oʻchirilgan maʼlumotlar unda koʻpi bilan 7 kun turadi, soʻng avtomatik oʻchiriladi."
                 ],
                 "items": []
             },
             {
                 "title": "Hisobsiz internet ulanishlari",
                 "paragraphs": [
-                    "Ba'zi imkoniyatlar internetdan foydalanadi. Tilovatlarni tinglash yoki yuklab olish, kitob va ma'lumotlar bazalarini yuklab olish ularni joylashtirgan serverlarga ulanadi, masalan mp3quran.net va everyayah.com. Kompyuter ilovalari yangilanishlarni tekshiradi. Har qanday veb-sayt kabi bu serverlar IP manzilingizni ko'radi; ilovalar ularga siz haqingizda boshqa hech narsa yubormaydi."
+                    "Baʼzi imkoniyatlar internetdan foydalanadi: tilovatlarni tinglash yoki yuklab olish, kitob va maʼlumotlar bazalarini yuklab olish ularni joylashtirgan serverlarga ulanadi, masalan mp3quran.net va everyayah.com. Kompyuter ilovalari yangilanishlarni tekshiradi. Har qanday veb-sayt kabi bu serverlar IP manzilingizni koʻradi; ilovalar ularga siz haqingizda boshqa hech narsa yubormaydi."
                 ],
                 "items": []
             },
             {
                 "title": "Ruxsatlar",
                 "paragraphs": [
-                    "Ilovalar joylashuvingiz, kontaktlaringiz, kamera yoki mikrofonni so'ramaydi. Oyatni rasm sifatida ulashganingizda rasmni foto kutubxonangizga saqlashingiz mumkin; ilovalar hech qachon rasmlaringizni o'qimaydi."
+                    "Ilovalar joylashuvingiz, kontaktlaringiz, kamera yoki mikrofonni soʻramaydi. Oyatni rasm sifatida ulashganingizda uni rasmlar kutubxonangizga saqlashingiz mumkin; ilovalar hech qachon rasmlaringizni oʻqimaydi."
                 ],
                 "items": []
             },
             {
                 "title": "Bolalar",
                 "paragraphs": [
-                    "Ilovalar barcha yoshdagilar uchun mos va hisobga kirmagan hech kimdan hech narsa to'plamaydi. Ixtiyoriy hisob o'z mamlakati qoidalariga ko'ra Google yoki Apple hisobiga ega bo'la oladigan yoshdagi kishilar uchun mo'ljallangan."
+                    "Ilovalar barcha yoshdagilar uchun mos va hisobga kirmagan hech kimdan hech narsa toʻplamaydi. Ixtiyoriy hisob oʻz mamlakatida Google yoki Apple hisobiga ega boʻla oladigan yoshdagi kishilar uchun moʻljallangan."
                 ],
                 "items": []
             },
             {
-                "title": "O'zgarishlar va aloqa",
+                "title": "Oʻzgarishlar va aloqa",
                 "paragraphs": [
-                    "Agar bu siyosat o'zgarsa, ushbu sahifani va yuqoridagi sanani yangilaymiz. Savol yoki so'rovlar uchun wursha.apps@gmail.com manziliga yozing."
+                    "Agar bu siyosat oʻzgarsa, ushbu sahifani va yuqoridagi sanani yangilaymiz. Savol yoki soʻrovlar uchun wursha.apps@gmail.com manziliga yozing."
                 ],
                 "items": []
             }
@@ -296,17 +618,17 @@
     },
     "license": {
         "metaTitle": "Litsenziya — Wursha",
-        "metaDescription": "Quran Holder va Khair Zad Mushaf ilovalaridan foydalanish shartlari: o'rnatish, foydalanish va ulashish bepul, ularning kontenti esa egalariga tegishli.",
+        "metaDescription": "Wursha Digital Apps Mushaf ilovalaridan foydalanish shartlari: oʻrnatish, foydalanish va ulashish bepul, ularning kontenti esa egalariga tegishli.",
         "title": "Litsenziya",
         "updated": "Oxirgi yangilanish: 2026-yil 30-noyabr",
-        "intro": "Ushbu litsenziya Wursha Digital Apps'ning iPhone, iPad, Android, Mac, Windows va Linux uchun Quran Holder va Khair Zad Mushaf ilovalariga tegishli. Ilovalar Wursha Digital Apps'ga tegishli va ochiq kodli emas, lekin bepul: ularni o'rnating, ulardan foydalaning va xohlagan kishingiz bilan ulashing.",
+        "intro": "Ushbu litsenziya Wursha Digital Apps tomonidan iPhone, iPad, Android, Mac, Windows va Linux uchun yaratilgan Mushaf ilovalariga tegishli. Ilovalar Wursha Digital Apps mulki boʻlib, ochiq kodli emas, lekin bepul: ularni oʻrnating, ulardan foydalaning va xohlagan kishingiz bilan ulashing.",
         "sections": [
             {
                 "title": "Nimalarga ruxsat beriladi",
                 "paragraphs": [],
                 "items": [
-                    "Ilovalarni bepul, xohlagancha qurilmaga o'rnatish va ulardan foydalanish: o'zingiz, oilangiz, masjid, maktab yoki Qur'on yodlash halqasi uchun.",
-                    "Ilovalar va ularning o'rnatish fayllarini boshqalar bilan ulashish, faqat ularni o'zgartirmasdan va bepul ulashsangiz."
+                    "Ilovalarni bepul, xohlagancha qurilmaga oʻrnatish va ulardan foydalanish: oʻzingiz, oilangiz, masjid, maktab yoki Qurʼon yodlash halqasi uchun.",
+                    "Ilovalar va ularning oʻrnatish fayllarini boshqalar bilan ulashish, faqat ularni oʻzgartirmasdan va bepul ulashsangiz."
                 ]
             },
             {
@@ -314,35 +636,35 @@
                 "paragraphs": [],
                 "items": [
                     "Ilovalarni sotish, ular uchun haq olish yoki ularni pullik mahsulotga kiritish.",
-                    "Ilovalarni o'zgartirish yoki ularning nusxasini boshqa nom ostida yoki boshqa kontent bilan nashr etish.",
+                    "Ilovalarni oʻzgartirish yoki ularning nusxasini boshqa nom ostida yoki boshqa kontent bilan nashr etish.",
                     "Mushaf sahifalari, tilovatlar, kitoblar yoki boshqa kontentni boshqa joyda nashr etish uchun ilovalardan chiqarib olish."
                 ]
             },
             {
                 "title": "Ilovalardagi kontent",
                 "paragraphs": [
-                    "Mushaf sahifalari, tilovatlar, kitoblar, tafsirlar va tarjimalar ularni ilovalarda taqdim etishimizga ruxsat bergan nashriyotlari, qorilari va mualliflariga tegishli. Ilovalar ularning nomlarini ko'rsatadi, ayrimlari esa o'z cheklovlarini qo'yadi, masalan, faqat telefonlarda taqdim etiladigan Mushaf. Ularning kontentidan faqat ilovalar orqali foydalanish mumkin."
+                    "Mushaf sahifalari, tilovatlar, kitoblar, tafsirlar va tarjimalar ularni ilovalarda taqdim etishimizga ruxsat bergan nashriyotlari, qorilari va mualliflariga tegishli. Ilovalar ularning nomlarini koʻrsatadi, ayrimlarining esa oʻz shartlari bor, masalan, faqat telefonlarda taqdim etiladigan Mushaf. Ularning kontentidan faqat ilovalar orqali foydalanish mumkin."
                 ],
                 "items": []
             },
             {
-                "title": "Ilova do'konlari",
+                "title": "Ilova doʻkonlari",
                 "paragraphs": [
-                    "Agar ilovani App Store, Google Play yoki Flathub kabi ilova do'konidan o'rnatsangiz, o'sha do'konning foydalanish shartlari ham amal qiladi."
+                    "Agar ilovani App Store, Google Play yoki Flathub kabi ilova doʻkonidan oʻrnatsangiz, oʻsha doʻkonning foydalanish shartlari ham sizga tatbiq etiladi."
                 ],
                 "items": []
             },
             {
-                "title": "Kafolat berilmaydi",
+                "title": "Javobgarlikdan voz kechish",
                 "paragraphs": [
-                    "Biz Qur'on matni va ilovalar ko'rsatadigan hamma narsaga katta e'tibor beramiz va bizga xabar qilingan har bir xatoni tuzatamiz. Shunday bo'lsa-da, ilovalar hech qanday kafolatsiz, qanday bo'lsa shundayligicha taqdim etiladi va qonun ruxsat bergan darajada Wursha Digital Apps ulardan foydalanish natijasida yetgan hech qanday zarar uchun javobgar emas. Agar xato topsangiz, iltimos, ilovadagi «Biz bilan bevosita bog‘lanish» orqali bizga xabar bering."
+                    "Biz Qurʼon matni va ilovalar koʻrsatadigan hamma narsaga katta eʼtibor beramiz va bizga xabar qilingan har bir xatoni tuzatamiz. Shunday boʻlsa-da, ilovalar hech qanday kafolatsiz, qanday boʻlsa shundayligicha taqdim etiladi va qonun ruxsat bergan darajada Wursha Digital Apps ulardan foydalanish natijasida yetgan hech qanday zarar uchun javobgar emas. Agar xato topsangiz, iltimos, ilovadagi «Biz bilan bevosita bogʻlanish» orqali bizga xabar bering."
                 ],
                 "items": []
             },
             {
-                "title": "O'zgarishlar va aloqa",
+                "title": "Oʻzgarishlar va aloqa",
                 "paragraphs": [
-                    "Agar bu litsenziya o'zgarsa, ushbu sahifani va yuqoridagi sanani yangilaymiz. Savollar uchun wursha.apps@gmail.com manziliga yozing."
+                    "Agar bu litsenziya oʻzgarsa, ushbu sahifani va yuqoridagi sanani yangilaymiz. Savollar uchun wursha.apps@gmail.com manziliga yozing."
                 ],
                 "items": []
             }
@@ -350,9 +672,9 @@
     },
     "blog": {
         "metaTitle": "Blog — Wursha",
-        "metaDescription": "Quran Holder va Khair Zad Mushaf ilovalarining har bir versiyasi haqida e'lonlar: nima yangi, nima yaxshilandi va nima tuzatildi.",
+        "metaDescription": "Hamil Al-Quran va Khair Zad Mushaf ilovalarining har bir versiyasi haqida eʼlonlar: nima yangi, nima yaxshilandi va nima tuzatildi.",
         "title": "Blog",
-        "subtitle": "Ilovaning har bir yangi versiyasi haqida e'lon: nima yangi, nima yaxshilandi va nima tuzatildi.",
+        "subtitle": "Ilovaning har bir yangi versiyasi haqida eʼlon: nima yangi, nima yaxshilandi va nima tuzatildi.",
         "readMore": "Batafsil",
         "all": "Barcha yozuvlar",
         "langNote": "Bu yozuv ingliz tilida."
@@ -360,7 +682,7 @@
     "notFound": {
         "metaTitle": "Sahifa topilmadi — Wursha",
         "title": "Sahifa topilmadi",
-        "text": "Bu sahifa mavjud emas yoki ko‘chirilgan. Ilovalar va ular haqidagi hamma narsa bosh sahifada.",
-        "home": "Bosh sahifaga o‘tish"
+        "text": "Bu sahifa mavjud emas yoki koʻchirilgan.",
+        "home": "Bosh sahifaga oʻtish"
     }
 }

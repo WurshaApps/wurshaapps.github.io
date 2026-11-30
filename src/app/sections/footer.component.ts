@@ -1,3 +1,4 @@
+import { LangPickerComponent } from '../shared/lang-picker.component';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../i18n/i18n.service';
@@ -7,7 +8,7 @@ import { NAV } from './header.component';
 @Component({
     selector: 'app-footer',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink],
+    imports: [RouterLink, LangPickerComponent],
     template: `
         @let t = i18n.t();
         @let lang = i18n.lang();
@@ -41,6 +42,9 @@ import { NAV } from './header.component';
                         <a [routerLink]="['/', lang, 'license']">{{ t.footer.license }}</a>
                     </nav>
                 </div>
+                <nav class="langs" [attr.aria-label]="t.nav.language">
+                    <app-lang-picker />
+                </nav>
                 <p class="rights">
                     <span>{{ t.footer.rights }}</span>
                     <span>{{ t.download.subtitle }}</span>
@@ -52,6 +56,7 @@ import { NAV } from './header.component';
         footer { margin-top: 72px; }
         .inner { display: flex; flex-direction: column; gap: 40px; padding-block: 56px calc(32px + env(safe-area-inset-bottom, 0px)); }
         .cols { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+        .langs { margin-inline: -12px; padding-top: 24px; border-top: 1px solid rgb(246 241 228 / 0.12); }
         .brand { display: flex; flex-direction: column; gap: 12px; }
         .name { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 700; }
         .name img { width: 44px; height: 44px; border-radius: 11px; }

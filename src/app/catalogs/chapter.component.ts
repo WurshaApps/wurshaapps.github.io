@@ -33,9 +33,9 @@ import type { ChapterPage } from './resolvers';
                             <span class="muted">{{ $index + 1 }}</span>
                             <span class="tag">{{ times(item.count) }}</span>
                         </div>
-                        <p class="text">{{ item.text }}</p>
+                        <p class="text" lang="ar" dir="rtl">{{ item.text }}</p>
                         @if (item.note) {
-                            <p class="muted note">{{ item.note }}</p>
+                            <p class="muted note" lang="ar" dir="rtl">{{ item.note }}</p>
                         }
                     </article>
                 }

@@ -168,7 +168,7 @@ export class FeaturesComponent {
         return shot === front ? -1 : shots.filter((s) => s !== front).indexOf(shot);
     }
     image(shot: SceneId) {
-        return sceneImage(shot, 'rtl');
+        return sceneImage(shot, this.i18n.lang());
     }
 
     /** Arrow keys move along the tabs (the right arrow goes back on an RTL page), Home and End to the ends. */

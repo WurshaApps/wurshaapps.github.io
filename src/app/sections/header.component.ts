@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { I18nService } from '../i18n/i18n.service';
 import { DEVICE_PLATFORMS, DeviceService, downloadUrl } from '../shared/download';
 import { IconComponent, type IconName } from '../shared/icon.component';
+import { LangPickerComponent } from '../shared/lang-picker.component';
 
 /** The site's sections, in the header, the mobile menu and the footer. */
 export const NAV: { key: 'mushafs' | 'library' | 'recitations' | 'athkar' | 'radio' | 'blog'; icon: IconName }[] = [
@@ -21,7 +22,7 @@ export const NAV: { key: 'mushafs' | 'library' | 'recitations' | 'athkar' | 'rad
 @Component({
     selector: 'app-header',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, RouterLinkActive, IconComponent],
+    imports: [RouterLink, RouterLinkActive, IconComponent, LangPickerComponent],
     template: `
         @let t = i18n.t();
         @let lang = i18n.lang();
@@ -37,6 +38,7 @@ export const NAV: { key: 'mushafs' | 'library' | 'recitations' | 'athkar' | 'rad
                         <a [routerLink]="['/', lang, item.key]" routerLinkActive="on" ariaCurrentWhenActive="page">{{ t.nav[item.key] }}</a>
                     }
                 </nav>
+                <app-lang-picker class="langs" variant="menu" />
                 <a class="btn btn--cream get" [routerLink]="['/', lang]" fragment="download">{{ t.nav.download }}</a>
                 <button type="button" class="menu-button" [attr.aria-label]="t.nav.menu" aria-haspopup="dialog" (click)="open()">
                     <app-icon name="menu" [size]="26" [stroke]="2" />
@@ -63,6 +65,10 @@ export const NAV: { key: 'mushafs' | 'library' | 'recitations' | 'athkar' | 'rad
                     </a>
                 }
             </nav>
+            <div class="sheet-langs">
+                <h3>{{ t.nav.language }}</h3>
+                <app-lang-picker (click)="close()" />
+            </div>
             <div class="sheet-foot">
                 @if (deviceLink(); as d) {
                     <a class="btn btn--brand" [href]="d.url" rel="noopener">{{ d.title }}</a>
@@ -91,7 +97,7 @@ export const NAV: { key: 'mushafs' | 'library' | 'recitations' | 'athkar' | 'rad
             .links a { padding: 0 10px; font-size: 19px; }
         }
         @media (max-width: 960px) {
-            .links, .get { display: none; }
+            .links, .get, .langs { display: none; }
             .menu-button { display: grid; }
             .logo { font-size: 24px; }
         }
@@ -106,6 +112,8 @@ export const NAV: { key: 'mushafs' | 'library' | 'recitations' | 'athkar' | 'rad
         .sheet nav a:hover, .sheet nav a.on { background: var(--bg); }
         .ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--brand-soft); color: var(--on-brand-soft); }
         .ic img { border-radius: 6px; }
+        .sheet-langs { display: flex; flex-direction: column; gap: 10px; padding: 4px 20px 18px; }
+        .sheet-langs h3 { color: var(--muted); font-size: 17px; font-weight: 600; }
         .sheet-foot { display: flex; flex-direction: column; gap: 6px; padding: 20px 20px 28px; background: var(--bg); }
         .sheet-foot .btn { min-height: 56px; font-size: 21px; }
         .more { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 18px; text-align: center; }
@@ -129,7 +137,7 @@ export class HeaderComponent {
         const t = this.i18n.t();
         const platform = this.device.platform();
         const names = DEVICE_PLATFORMS.filter((p) => p !== platform).map((p) => t.download.platforms[p]);
-        return this.i18n.fill(t.hero.more, { platforms: names.join(' و') });
+        return this.i18n.fill(t.hero.more, { platforms: this.i18n.list(names) });
     });
 
     open() {

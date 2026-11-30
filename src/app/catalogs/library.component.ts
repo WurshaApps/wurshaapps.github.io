@@ -5,6 +5,7 @@ import { LayoutComponent } from '../shared/layout.component';
 import { PageHeadComponent } from '../shared/page-head.component';
 import { SearchFieldComponent } from '../shared/search-field.component';
 import { fold, type Book } from './data';
+import { hijri } from './format';
 import type { LibraryPage } from './resolvers';
 
 /**
@@ -42,8 +43,8 @@ import type { LibraryPage } from './resolvers';
                             @for (b of g.books; track b.column) {
                                 <a class="tile" [routerLink]="['/', lang, 'library', b.column]">
                                     <img class="cover" [src]="b.coverFull" alt="" width="300" height="400" loading="lazy" />
-                                    <b>{{ b.title }}</b>
-                                    <span>{{ b.author }}{{ b.death ? ' · ' + t.book.died + ' ' + b.death : '' }}</span>
+                                    <b><bdi lang="ar">{{ b.title }}</bdi></b>
+                                    <span><bdi lang="ar">{{ b.author }}</bdi>@if (b.death) { · {{ t.book.died }} <bdi>{{ death(b.death) }}</bdi>}</span>
                                 </a>
                             }
                         </div>
@@ -57,6 +58,10 @@ import type { LibraryPage } from './resolvers';
 })
 export class LibraryPageComponent {
     readonly i18n = inject(I18nService);
+
+    death(years: string) {
+        return hijri(years, this.i18n.t().catalogs.book, this.i18n.comma());
+    }
     readonly page = input.required<LibraryPage>();
     readonly query = signal('');
     readonly category = signal<string | null>(null);

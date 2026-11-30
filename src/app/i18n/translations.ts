@@ -70,6 +70,8 @@ export interface Dict {
         radio: string;
         blog: string;
         download: string;
+        /** The language picker's label. */
+        language: string;
         menu: string;
         close: string;
         skip: string;
@@ -127,7 +129,8 @@ export interface Dict {
         getApp: string;
         /** The fine print under «اقرأه في حامل القرآن»: where the link goes on this device. */
         getAppNote: Record<'any' | 'ios' | 'android' | 'mac' | 'windows' | 'linux' | 'flathub', string>;
-        mushafs: ListPage;
+        /** `other`: the series of the Mushafs that belong to none. */
+        mushafs: ListPage & { other: string };
         mushaf: {
             riwaya: string;
             facts: { pages: string; lines: string; size: string; version: string };
@@ -138,12 +141,15 @@ export interface Dict {
             unavailable: string;
             featureNames: Record<'words' | 'farsh' | 'lines' | 'info' | 'hamsh' | 'tajweed' | 'colors', { title: string; text: string }>;
             credits: string;
+            /** A credit's role, before the publisher's name. */
+            roles: Record<'printed' | 'published' | 'prepared', string>;
             info: { riwaya: string; publisher: string; year: string; updated: string };
             related: string;
             series: string;
             coverAlt: string;
         };
-        library: ListPage & { searchHint: string };
+        /** `categories`: each book category's name and the Aya page tab that shows it, in the app's words. */
+        library: ListPage & { searchHint: string; categories: Record<'tafseer' | 'short' | 'qeraat' | 'quranSciences' | 'translation', { title: string; tab: string }> };
         book: {
             facts: { download: string; coverage: string; full: string; language: string; arabic: string; rev: string };
             sample: string;
@@ -154,6 +160,8 @@ export interface Dict {
             whereText: string;
             related: string;
             died: string;
+            /** A Hijri year, «{n} هـ». */
+            hijri: string;
             coverAlt: string;
             kb: string;
             mb: string;
@@ -228,12 +236,22 @@ export function fill(text: string, dict: Dict, stats: Record<string, number>, va
     });
 }
 
-/**
- * Per-language dynamic import factories, one chunk per locale. Only the site languages (`SITE_LANGS`) are built;
- * the others wait for a translation of `ar.json`.
- */
+/** Per-language dynamic import factories, one chunk per locale (the site languages, `SITE_LANGS`). */
 const LOADERS: Partial<Record<Lang, () => Promise<{ default: unknown }>>> = {
     ar: () => import('@content/ar.json'),
+    en: () => import('@content/en.json'),
+    az: () => import('@content/az.json'),
+    bn: () => import('@content/bn.json'),
+    de: () => import('@content/de.json'),
+    fa: () => import('@content/fa.json'),
+    fr: () => import('@content/fr.json'),
+    hi: () => import('@content/hi.json'),
+    id: () => import('@content/id.json'),
+    ms: () => import('@content/ms.json'),
+    ps: () => import('@content/ps.json'),
+    tr: () => import('@content/tr.json'),
+    ur: () => import('@content/ur.json'),
+    uz: () => import('@content/uz.json'),
 };
 
 export async function loadDict(lang: Lang): Promise<Dict> {
