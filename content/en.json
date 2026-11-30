@@ -331,15 +331,7 @@
         "all": "All",
         "noResults": "No results for “{q}”.",
         "getApp": "Read it in Quran Holder",
-        "getAppNote": {
-            "any": "Takes you to the download section on the home page, where you choose your device.",
-            "ios": "Opens Quran Holder on the App Store, where you can download it for free.",
-            "android": "Opens Quran Holder on Google Play, where you can download it for free.",
-            "mac": "Downloads the free Quran Holder installer for Mac (.dmg).",
-            "windows": "Downloads the free Quran Holder installer for Windows (.exe).",
-            "linux": "Downloads the free Quran Holder package for Ubuntu (.deb).",
-            "flathub": "Opens Quran Holder on Flathub, where you can download it for free."
-        },
+        "getAppNote": "Takes you to the download section on the home page, where you choose your device.",
         "mushafs": {
             "metaTitle": "Mushafs: {mushafs} with their original pages — Quran Holder",
             "metaDescription": "{mushafs} in {riwayat}: the Madina Mushaf, the King Fahd Complex Mushafs, Shamarly, Tajweed, Khair Zad and An-Nahhas, with their original pages, in the Quran Holder app.",

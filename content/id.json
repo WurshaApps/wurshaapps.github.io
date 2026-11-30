@@ -331,15 +331,7 @@
         "all": "Semua",
         "noResults": "Tidak ada hasil untuk “{q}”.",
         "getApp": "Baca di Quran Holder",
-        "getAppNote": {
-            "any": "Membawa Anda ke bagian unduhan di beranda untuk memilih perangkat Anda.",
-            "ios": "Membuka halaman Quran Holder di App Store untuk diunduh gratis.",
-            "android": "Membuka halaman Quran Holder di Google Play untuk diunduh gratis.",
-            "mac": "Mengunduh berkas instalasi Quran Holder untuk Mac (.dmg) secara gratis.",
-            "windows": "Mengunduh berkas instalasi Quran Holder untuk Windows (.exe) secara gratis.",
-            "linux": "Mengunduh paket Quran Holder untuk Ubuntu (.deb) secara gratis.",
-            "flathub": "Membuka halaman Quran Holder di Flathub untuk diunduh gratis."
-        },
+        "getAppNote": "Membawa Anda ke bagian unduhan di beranda untuk memilih perangkat Anda.",
         "mushafs": {
             "metaTitle": "Mushaf: {mushafs} dengan halaman aslinya — Quran Holder",
             "metaDescription": "{mushafs} dalam {riwayat}: Mushaf Madinah, mushaf Kompleks Raja Fahd, Syamarli, Tajwid, Khair Zad, dan An-Nahhas, dengan halaman aslinya, di aplikasi Quran Holder.",

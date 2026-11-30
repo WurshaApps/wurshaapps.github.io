@@ -331,15 +331,7 @@
         "all": "Hamısı",
         "noResults": "«{q}» üzrə nəticə yoxdur.",
         "getApp": "Quran Hafizində oxuyun",
-        "getAppNote": {
-            "any": "Cihazınızı seçmək üçün əsas səhifədəki yükləmə bölməsinə keçir.",
-            "ios": "Pulsuz yükləmək üçün Quran Hafizinin App Store səhifəsini açır.",
-            "android": "Pulsuz yükləmək üçün Quran Hafizinin Google Play səhifəsini açır.",
-            "mac": "Quran Hafizinin Mac üçün quraşdırma faylını (.dmg) pulsuz yükləyir.",
-            "windows": "Quran Hafizinin Windows üçün quraşdırma faylını (.exe) pulsuz yükləyir.",
-            "linux": "Quran Hafizinin Ubuntu üçün paketini (.deb) pulsuz yükləyir.",
-            "flathub": "Pulsuz yükləmək üçün Quran Hafizinin Flathub səhifəsini açır."
-        },
+        "getAppNote": "Cihazınızı seçmək üçün əsas səhifədəki yükləmə bölməsinə keçir.",
         "mushafs": {
             "metaTitle": "Mushaflar: orijinal səhifələri ilə {mushafs} — Quran Hafizi",
             "metaDescription": "{riwayat}də {mushafs}: Mədinə Mushafı, Kral Fəhd Kompleksinin Mushafları, Şəmərli, Təcvidli, Khair Zad və Nəhhas Mushafları, orijinal səhifələri ilə Quran Hafizi tətbiqində.",

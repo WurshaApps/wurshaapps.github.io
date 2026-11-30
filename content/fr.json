@@ -331,15 +331,7 @@
         "all": "Tout",
         "noResults": "Aucun résultat pour « {q} ».",
         "getApp": "À lire dans Quran Holder",
-        "getAppNote": {
-            "any": "Vous amène à la section de téléchargement de la page d'accueil pour choisir votre appareil.",
-            "ios": "Ouvre la page de Quran Holder sur l'App Store pour la télécharger gratuitement.",
-            "android": "Ouvre la page de Quran Holder sur Google Play pour la télécharger gratuitement.",
-            "mac": "Télécharge gratuitement le fichier d'installation de Quran Holder pour Mac (.dmg).",
-            "windows": "Télécharge gratuitement le fichier d'installation de Quran Holder pour Windows (.exe).",
-            "linux": "Télécharge gratuitement le paquet Quran Holder pour Ubuntu (.deb).",
-            "flathub": "Ouvre la page de Quran Holder sur Flathub pour la télécharger gratuitement."
-        },
+        "getAppNote": "Vous amène à la section de téléchargement de la page d'accueil pour choisir votre appareil.",
         "mushafs": {
             "metaTitle": "Les Mushafs : {mushafs} avec leurs pages originales — Quran Holder",
             "metaDescription": "{mushafs} en {riwayat} : le Mushaf de Médine, les Mushafs du Complexe du Roi Fahd, Shamarly, Tajwid, Khair Zad et Al-Nahas, avec leurs pages originales, dans l'application Quran Holder.",

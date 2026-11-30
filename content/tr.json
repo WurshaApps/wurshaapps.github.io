@@ -331,15 +331,7 @@
         "all": "Tümü",
         "noResults": "“{q}” için sonuç yok.",
         "getApp": "Kur'an Hafızı'nda okuyun",
-        "getAppNote": {
-            "any": "Cihazınızı seçmeniz için ana sayfadaki indirme bölümüne gider.",
-            "ios": "Ücretsiz indirmeniz için Kur'an Hafızı'nın App Store sayfasını açar.",
-            "android": "Ücretsiz indirmeniz için Kur'an Hafızı'nın Google Play sayfasını açar.",
-            "mac": "Kur'an Hafızı'nın Mac kurulum dosyasını (.dmg) ücretsiz indirir.",
-            "windows": "Kur'an Hafızı'nın Windows kurulum dosyasını (.exe) ücretsiz indirir.",
-            "linux": "Kur'an Hafızı'nın Ubuntu paketini (.deb) ücretsiz indirir.",
-            "flathub": "Ücretsiz indirmeniz için Kur'an Hafızı'nın Flathub sayfasını açar."
-        },
+        "getAppNote": "Cihazınızı seçmeniz için ana sayfadaki indirme bölümüne gider.",
         "mushafs": {
             "metaTitle": "Mushaflar: asıl sayfalarıyla {mushafs} — Kur'an Hafızı",
             "metaDescription": "{riwayat}te {mushafs}: Medine Mushafı, Kral Fahd Kompleksi Mushafları, Şemerli, Tecvidli, Khair Zad ve Nahhas Mushafları, asıl sayfalarıyla Kur'an Hafızı uygulamasında.",
