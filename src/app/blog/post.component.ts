@@ -57,7 +57,7 @@ import { findPost, formatDate, postText } from './posts';
                     </section>
                 }
             </article>
-            <app-get-app class="cta" [label]="t.hero.cta" [note]="false" />
+            <app-get-app class="cta" [label]="t.hero.cta" />
         </div>
         </app-layout>
     `,

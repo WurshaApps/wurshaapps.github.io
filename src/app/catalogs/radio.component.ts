@@ -19,7 +19,7 @@ const KINDS = ['official', 'knowledge', 'qiraat', 'themed', 'athkar', 'translati
         @let t = i18n.t().catalogs.radio;
         <app-layout>
             <app-page-head [crumbs]="page().crumbs" [title]="t.title" [lede]="i18n.fill(t.lede)">
-                <div class="cta"><app-get-app [note]="false" /></div>
+                <div class="cta"><app-get-app [label]="i18n.t().hero.cta" /></div>
             </app-page-head>
             <div class="chip-bar">
                 <nav class="wrap" [attr.aria-label]="t.title">

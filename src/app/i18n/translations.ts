@@ -125,7 +125,8 @@ export interface Dict {
         all: string;
         noResults: string;
         getApp: string;
-        getAppNote: string;
+        /** The fine print under «اقرأه في حامل القرآن»: where the link goes on this device. */
+        getAppNote: Record<'any' | 'ios' | 'android' | 'mac' | 'windows' | 'linux' | 'flathub', string>;
         mushafs: ListPage;
         mushaf: {
             riwaya: string;

@@ -86,6 +86,10 @@ function books(src) {
 const SERIES = ['madina', 'kfgqpc', 'shamarly', 'tajweed', 'libya', 'khairzad', 'nahas', 'other'];
 const FEATURES = ['words', 'farsh', 'lines', 'info', 'hamsh', 'legend'];
 const ROLES = { printed: 'طباعة', published: 'نشر', prepared: 'المصحف من إعداد' };
+// The site doesn't name «خير زاد» (specs/website-redesign.md W22): its series is named after the Mushafs' author, and the
+// name is dropped from the Mushafs' names and descriptions.
+const SERIES_TITLES = { khairzad: 'مصاحف الشيخ علي بن عبدالمنعم صالح' };
+const noKhairZad = (text) => text?.replace(/\s*\(خير زاد\)/g, '').replace(/مصحف خير زاد /g, 'مصحف ').replace(/\s*(من )?«?خير زاد»?/g, '');
 
 function mushafs(src) {
     const main = src.editions?.Madina;
@@ -95,9 +99,9 @@ function mushafs(src) {
         const l = src.layouts[key];
         return strip({
             key,
-            name: ar(l.name),
-            shortName: ar(l.shortName),
-            description: ar(l.description),
+            name: noKhairZad(ar(l.name)),
+            shortName: noKhairZad(ar(l.shortName)),
+            description: noKhairZad(ar(l.description)),
             riwaya: ar(l.riwaya?.name),
             riwayaKey: l.riwaya?.key,
             series: l.series,
@@ -119,7 +123,7 @@ function mushafs(src) {
         });
     });
     const used = new Set(list.map((m) => m.series));
-    const series = SERIES.filter((s) => used.has(s) && src.series?.[s]).map((s) => ({ key: s, title: ar(src.series[s].name) }));
+    const series = SERIES.filter((s) => used.has(s) && src.series?.[s]).map((s) => ({ key: s, title: SERIES_TITLES[s] ?? ar(src.series[s].name) }));
     for (const m of list) if (!series.some((s) => s.key === m.series)) m.series = 'other';
     if (list.some((m) => m.series === 'other') && !series.some((s) => s.key === 'other')) series.push({ key: 'other', title: 'مصاحف أخرى' });
     return { updatedAt: src.updatedAt, series, mushafs: list };

@@ -24,7 +24,7 @@ import type { ChapterPage } from './resolvers';
                     <p class="muted">{{ i18n.count('athkar', c.items.length) }}</p>
                     <div class="card app">
                         <p>{{ t.inApp }}</p>
-                        <app-get-app [note]="false" />
+                        <app-get-app />
                     </div>
                 </div>
                 @for (item of c.items; track $index) {

@@ -69,6 +69,8 @@ Notes:
 - `catalogs.*.metaTitle` / `metaDescription`: each list page's head; they may use count tokens.
 - `catalogs.radio.countries`, `.kinds`, `.tvKinds`: names of the catalog's country codes and kinds. A new code in the
   radio catalog needs its name here, or the page shows the code.
+- `catalogs.getAppNote`: the fine print under «اقرأه في حامل القرآن», one line per target: `any` (the download
+  section, before the device is known), `ios`, `android`, `mac`, `windows`, `linux` (the .deb), `flathub`.
 - `catalogs.athkar.chapterDescription` uses `{title}` and `{count}`; `catalogs.athkar.times` is the «تكرار» count.
 
 ## `apps.json`
