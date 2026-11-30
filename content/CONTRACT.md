@@ -18,7 +18,7 @@ checked by `npm run check-content` against `schemas/content.schema.json` and the
 | `editions` | `hero`, `download`, `structured-data`, resolvers | Edition names (the main app's name is the `<h1>` and the suffix of catalog page titles) and one line each |
 | `library` | `band` | The library card on the home page |
 | `languages` | `band` | The interface languages card; names from `locales.ts` |
-| `account` | `band` | Optional account: why to sign in, privacy and deletion links |
+| `account` | `band` | Optional account: why to sign in, and the privacy link |
 | `downloads` | `download`, `blog` | Store link labels, the blog's version label |
 | `footer` | `footer` | About line, rights, column titles, privacy and license links |
 | `catalogs` | `src/app/catalogs/*` | The catalog pages (`specs/website-redesign.md` §10) |
@@ -43,7 +43,7 @@ download:  { title, subtitle, platforms: { ios, android, mac, windows, linux }, 
 editions:  { list: { [madina|tajweed|warsh|qalon|shamarli]: { name, line } } }
 library:   { title, text, all }
 languages: { title, subtitle }
-account:   { title, subtitle, delete }   // the privacy link reuses footer.privacy
+account:   { title, subtitle }   // the privacy link reuses footer.privacy
 downloads: { version, columns: { mac, windows, linux, ubuntu }, links: { ios, android, mac, windows, linux, flathub }, winNote }
 footer:    { about, rights, privacy, license, columns: { download, sections, about } }
 catalogs:  { breadcrumb, search, all, noResults, getApp, getAppNote,

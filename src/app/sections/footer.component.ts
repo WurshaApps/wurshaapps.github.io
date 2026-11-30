@@ -39,7 +39,6 @@ import { NAV } from './header.component';
                         <a [routerLink]="['/', lang, 'blog']">{{ t.nav.blog }}</a>
                         <a [routerLink]="['/', lang, 'privacy']">{{ t.footer.privacy }}</a>
                         <a [routerLink]="['/', lang, 'license']">{{ t.footer.license }}</a>
-                        <a href="/delete-account/">{{ t.account.delete }}</a>
                     </nav>
                 </div>
                 <p class="rights">

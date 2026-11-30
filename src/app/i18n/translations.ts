@@ -107,7 +107,7 @@ export interface Dict {
     library: { title: string; text: string; all: string };
     languages: { title: string; subtitle: string };
     /** The optional account: what sign-in is for (Google's OAuth brand verification reads it). The privacy link reuses `footer.privacy`. */
-    account: { title: string; subtitle: string; delete: string };
+    account: { title: string; subtitle: string };
     /** Download labels: store badge alt text, the Mac/Windows/Linux buttons, the blog's "Version" label. */
     downloads: {
         version: string;
