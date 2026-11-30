@@ -27,7 +27,7 @@ export const STATS = stats as Record<CountKey, number>;
 /**
  * The site's pages; each exists once per site language at `/<lang>/<page>/`: `home`, `privacy`, `license`, `blog`,
  * `blog/<slug>`, and the catalog pages (`mushafs`, `mushafs/<key>`, `library`, `library/<column>`, `recitations`,
- * `recitations/verse`, `athkar`, `athkar/<id>`, `radio`). `notFound` is the one page with no address of its own:
+ * `athkar`, `athkar/<id>`, `radio`). `notFound` is the one page with no address of its own:
  * `404.html`, shown for any unknown address.
  */
 export type Page = string;

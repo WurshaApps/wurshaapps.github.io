@@ -287,8 +287,7 @@ translation work.
 | `/ar/mushafs/<key>/` | `catalogs/mushaf.component` | Cover, previews, facts (pages, lines, size, version), features, credits, other Mushafs of its riwaya and series |
 | `/ar/library/` | `catalogs/library.component` | Every book with its cover, a category filter and a search that ignores diacritics and hamza forms |
 | `/ar/library/<column>/` | `catalogs/book.component` | The book's metadata as the app shows it: author and death year, category, language, coverage, size, summary, sample, source, tags, related books |
-| `/ar/recitations/` | `catalogs/tartil.component` | Tartil reciters (whole surahs), with a riwaya filter and search |
-| `/ar/recitations/verse/` | `catalogs/verse-reciters.component` | Verse-by-verse reciters, with a riwaya filter and search |
+| `/ar/recitations/` | `catalogs/recitations.component` | Every reciter once: whole surahs (Tartil), verse by verse, or both; kind and riwaya filters and search. `/ar/recitations/verse/` redirects here (`scripts/seo-files.mjs` MOVED) |
 | `/ar/athkar/` | `catalogs/athkar.component` | The daily athkar first, then every chapter, with search |
 | `/ar/athkar/<id>/` | `catalogs/chapter.component` | A chapter's athkar with their repeat counts and sources, previous and next chapter |
 | `/ar/radio/` | `catalogs/radio.component` | TV channels, then radio stations by kind, with country |
@@ -296,6 +295,7 @@ translation work.
 ### 10.2 Data
 
 - `scripts/fetch-catalogs.mjs` (prebuild) reads data.wursha.com — `catalog.json` (the Madina edition's allowed layouts), `books.json`, `tartil.json` and `tartil-ar.json`, `verse-reciters.json`, `athkar.json`, `radio.json` and `tv.json` — and every `tartil-<lang>.json` the core lists, and writes the fields the pages show to `content/catalogs/<name>.json`, plus `stats.json` with the counts.
+- The recitations page joins the two reciter catalogs. `fetch-catalogs.mjs` gives each verse-by-verse reciter a `tartil` id when one Tartil reciter has the same Arabic name after folding (diacritics, alif forms, «ة»/«ى», a leading «الشيخ», «عبد ال» joined), or else the same first and last word with every word contained. `localize.recitations` puts the matched reciter's verse recordings on that Tartil reciter's card and maps each verse riwaya to the Tartil riwaya with the same folded Arabic name, so a riwaya chip appears once.
 - Names keep the catalog's translations as `{ ar, en, … }` (site languages only): Mushaf names, descriptions, riwayat, publishers, years, credits and series; verse reciters, their titles and riwayat; Tartil reciters, moshafs and riwayat; athkar chapter names; radio and TV names and owners; book tags and sources (stored once by key). `src/app/catalogs/localize.ts` picks the page's language with the app's fallbacks: lang → en → ar, athkar chapters lang → ar. Lists are sorted in the page's language.
 - Book titles, authors, summaries and samples, and athkar texts and notes, stay Arabic on every page, as in the app, marked `lang="ar"`. Book categories, credit roles and «سور كاملة» are interface words, in `content/<lang>.json`.
 - Covers: the big cover (a Mushaf's `cover`, a book's `art.full`) everywhere, lists included; the small one is the app's thumbnail and the site doesn't keep it.

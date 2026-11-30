@@ -10,8 +10,8 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
   `bot|crawl|spider|slurp|lighthouse`) and are themselves the Arabic pages for crawlers, canonical to `/ar/…`.
 - `content/ar.json` is the source of the copy; the other `content/<lang>.json` files are its translations.
 - Catalog pages, prerendered from the apps' catalogs (`specs/website-redesign.md` §10): Mushafs `/ar/mushafs/`
-  and each Mushaf, the library `/ar/library/` and each book, recitations `/ar/recitations/` (Tartil) and
-  `/ar/recitations/verse/`, athkar `/ar/athkar/` and each chapter, radio and TV `/ar/radio/`.
+  and each Mushaf, the library `/ar/library/` and each book, recitations `/ar/recitations/` (Tartil
+  and verse-by-verse reciters in one list; `/ar/recitations/verse/` redirects there), athkar `/ar/athkar/` and each chapter, radio and TV `/ar/radio/`.
   `scripts/fetch-catalogs.mjs` (prebuild) refreshes `content/catalogs/`; the workflow also runs every night at
   02:30 UTC so the pages follow catalog changes without a commit.
 - The privacy policy is `/<lang>/privacy/` (`src/app/legal/`), text in the `privacy` block of each

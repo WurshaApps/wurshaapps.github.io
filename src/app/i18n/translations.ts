@@ -169,9 +169,6 @@ export interface Dict {
         recitations: ListPage & {
             tartil: string;
             verse: string;
-            verseLede: string;
-            verseMetaTitle: string;
-            verseMetaDescription: string;
             searchHint: string;
             kind: string;
             otherRiwayat: string;
@@ -179,8 +176,6 @@ export interface Dict {
             wholeSurahs: string;
             verseByVerse: string;
             /** The link to the other recitations page, after each page's lede. */
-            toVerse: string;
-            toTartil: string;
             letter: string;
         };
         athkar: ListPage & {

@@ -7,7 +7,9 @@
 // - writes redirect pages for the old addresses of the languages the site is not built in (LOCALES not in SITE_LANGS,
 //   src/app/i18n/locales.ts): `/<lang>/`, its privacy, license and blog pages and every post go to the Arabic page.
 //   GitHub Pages has no server redirects, so each is a small page with a meta refresh, a canonical link to the Arabic
-//   page and `noindex`.
+//   page and `noindex`;
+// - writes the same redirect pages for the moved pages of every site language (MOVED): `/<lang>/recitations/verse/`
+//   goes to `/<lang>/recitations/`, which lists both kinds of recitation.
 import { mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -82,6 +84,15 @@ for (const lang of all.filter((l) => !site.includes(l))) {
         const dir = join(out, lang, path);
         await mkdir(dir, { recursive: true });
         await writeFile(join(dir, 'index.html'), redirect(`${SITE_URL}/ar/${path}`));
+        redirects++;
+    }
+}
+const MOVED = { 'recitations/verse/': 'recitations/' };
+for (const lang of site) {
+    for (const [from, to] of Object.entries(MOVED)) {
+        const dir = join(out, lang, from);
+        await mkdir(dir, { recursive: true });
+        await writeFile(join(dir, 'index.html'), redirect(`${SITE_URL}/${lang}/${to}`));
         redirects++;
     }
 }

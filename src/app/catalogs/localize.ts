@@ -1,6 +1,7 @@
 import type { Lang } from '../i18n/locales';
 import type { Dict } from '../i18n/translations';
 import type * as data from './data';
+import { fold } from './data';
 
 /**
  * The catalogs in one language, as the app shows them (app repo `localized()` in src/app/code/mushaf-layout.util.ts,
@@ -47,7 +48,7 @@ export function books(raw: data.RawBooksCatalog, lang: Lang, dict: Dict): data.B
 export function tartil(raw: data.RawTartilCatalog, lang: Lang): data.TartilCatalog {
     return {
         release: raw.release,
-        rewayas: Object.fromEntries(Object.entries(raw.rewayas).map(([id, n]) => [id, text(n, lang)])),
+        rewayas: Object.fromEntries(Object.entries(raw.rewayas).map(([id, n]) => [id, text(n, lang).replace(/\s+/g, ' ').trim()])),
         reciters: byName(
             raw.reciters.map((r) => ({ id: r.id, name: text(r.name, lang), moshafs: r.moshafs.map((m) => ({ ...m, name: text(m.name, lang) })) })),
             lang,
@@ -55,15 +56,31 @@ export function tartil(raw: data.RawTartilCatalog, lang: Lang): data.TartilCatal
     };
 }
 
-export function verseReciters(raw: data.RawVerseRecitersCatalog, lang: Lang, dict: Dict): data.VerseRecitersCatalog {
-    const whole = dict.catalogs.recitations.wholeSurahs;
-    return {
-        release: raw.release,
-        reciters: raw.reciters.map((r) => ({
-            name: text(r.name, lang),
-            recordings: r.recordings.map((x) => ({ title: x.title ? text(x.title, lang) : x.whole ? whole : undefined, rewaya: text(x.rewaya, lang) })),
-        })),
-    };
+/**
+ * Both reciter catalogs as one list: a verse-by-verse reciter matched to a Tartil reciter (`tartil`) joins their entry
+ * under the Tartil name, the others get their own. A verse recording's riwaya takes the Tartil catalog's name for the
+ * same riwaya, so the riwaya chips don't list it twice.
+ */
+export function recitations(rawTartil: data.RawTartilCatalog, rawVerse: data.RawVerseRecitersCatalog, lang: Lang, dict: Dict): data.RecitationsCatalog {
+    const t = tartil(rawTartil, lang);
+    const v = dict.catalogs.recitations;
+    const riwayaByArabic = new Map(Object.entries(rawTartil.rewayas).map(([id, n]) => [fold(n.ar), t.rewayas[id]]));
+    const byTartil = new Map<number, data.Reciter>();
+    const list: data.Reciter[] = t.reciters.map((r) => {
+        const entry = { key: `t${r.id}`, name: r.name, whole: r.moshafs.map((m) => ({ name: m.name, rewaya: t.rewayas[m.rewaya] ?? '' })), verse: [] };
+        byTartil.set(r.id, entry);
+        return entry;
+    });
+    rawVerse.reciters.forEach((r, i) => {
+        const verse = r.recordings.map((x) => ({
+            title: x.title ? text(x.title, lang) : x.whole ? v.wholeSurahs : undefined,
+            rewaya: riwayaByArabic.get(fold(x.rewaya.ar)) ?? text(x.rewaya, lang).replace(/\s+/g, ' ').trim(),
+        }));
+        const joined = r.tartil === undefined ? undefined : byTartil.get(r.tartil);
+        if (joined) joined.verse.push(...verse);
+        else list.push({ key: `v${i}`, name: text(r.name, lang), whole: [], verse });
+    });
+    return { reciters: byName(list, lang) };
 }
 
 export function athkar(raw: data.RawAthkarCatalog, lang: Lang): data.AthkarCatalog {

@@ -80,9 +80,15 @@ export interface TartilCatalog {
     reciters: { id: number; name: string; moshafs: { name: string; rewaya: number; surahs: number }[] }[];
 }
 
-export interface VerseRecitersCatalog {
-    release: string;
-    reciters: { name: string; recordings: { title?: string; rewaya: string }[] }[];
+/** /recitations/: every reciter of either catalog once, with their whole-surah (Tartil) and verse-by-verse recordings. */
+export interface Reciter {
+    key: string;
+    name: string;
+    whole: { name: string; rewaya: string }[];
+    verse: { title?: string; rewaya: string }[];
+}
+export interface RecitationsCatalog {
+    reciters: Reciter[];
 }
 
 export interface AthkarChapter {
@@ -128,8 +134,11 @@ export interface RawTartilCatalog {
 }
 export interface RawVerseRecitersCatalog {
     release: string;
-    /** `whole`: a recording of whole surahs with no title of its own. */
-    reciters: { name: Text; recordings: { title?: Text; whole?: true; rewaya: Text }[] }[];
+    /**
+     * `tartil`: the same reciter's id in the Tartil catalog, when they have recordings there too (fetch-catalogs.mjs).
+     * `whole`: a recording of whole surahs with no title of its own.
+     */
+    reciters: { name: Text; tartil?: number; recordings: { title?: Text; whole?: true; rewaya: Text }[] }[];
 }
 export interface RawAthkarCatalog {
     release: string;
