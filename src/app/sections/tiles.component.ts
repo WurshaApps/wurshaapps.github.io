@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { RevealDirective } from '../shared/motion';
 import { I18nService } from '../i18n/i18n.service';
 import type { SectionId } from '../i18n/translations';
 import { IconComponent, type IconName } from '../shared/icon.component';
@@ -17,17 +18,17 @@ const TILES: { id: SectionId; icon: IconName; link: string[]; fragment?: string 
 @Component({
     selector: 'app-tiles',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, IconComponent],
+    imports: [RouterLink, IconComponent, RevealDirective],
     template: `
         @let t = i18n.t().sections;
         <section id="sections" class="wrap block" aria-labelledby="sections-title">
-            <div class="section-head">
+            <div class="section-head" appReveal>
                 <h2 id="sections-title">{{ t.title }}</h2>
                 <p>{{ t.subtitle }}</p>
             </div>
             <div class="grid">
-                @for (tile of tiles; track tile.id) {
-                    <a class="card tile-card" [routerLink]="['/', i18n.lang(), ...tile.link]" [fragment]="tile.fragment">
+                @for (tile of tiles; track tile.id; let i = $index) {
+                    <a class="card tile-card" [appReveal]="i % 3" [routerLink]="['/', i18n.lang(), ...tile.link]" [fragment]="tile.fragment">
                         <span class="ic"><app-icon [name]="tile.icon" [size]="28" /></span>
                         <span class="body">
                             <b>{{ t.tiles[tile.id].title }}</b>

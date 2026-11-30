@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { RevealDirective } from '../shared/motion';
 import { I18nService } from '../i18n/i18n.service';
 
 
@@ -10,16 +11,16 @@ import { I18nService } from '../i18n/i18n.service';
 @Component({
     selector: 'app-band',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink],
+    imports: [RouterLink, RevealDirective],
     template: `
         @let t = i18n.t();
         <section id="library" class="wrap block" [attr.aria-label]="t.library.title">
-            <div class="card box wide">
+            <div class="card box wide" appReveal>
                 <h2>{{ t.library.title }}</h2>
                 <p class="muted">{{ i18n.fill(t.library.text) }}</p>
                 <a class="btn btn--brand" [routerLink]="['/', i18n.lang(), 'library']">{{ t.library.all }}</a>
             </div>
-            <div class="card box">
+            <div class="card box" appReveal="1">
                 <h2>{{ t.languages.title }}</h2>
                 <p class="muted">{{ t.languages.subtitle }}</p>
                 <ul class="langs">
@@ -28,7 +29,7 @@ import { I18nService } from '../i18n/i18n.service';
                     }
                 </ul>
             </div>
-            <div id="account" class="card box">
+            <div id="account" class="card box" appReveal="2">
                 <h2>{{ t.account.title }}</h2>
                 <p class="muted">{{ t.account.subtitle }}</p>
                 <a class="link" [routerLink]="['/', i18n.lang(), 'privacy']">{{ t.footer.privacy }}</a>

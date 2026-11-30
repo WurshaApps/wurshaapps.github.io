@@ -4,17 +4,20 @@ import { POSTS } from '../blog/posts';
 import { I18nService } from '../i18n/i18n.service';
 import { DEVICE_PLATFORMS, DeviceService, PLATFORM_ICONS, downloadUrl } from '../shared/download';
 import { HlComponent } from '../shared/hl.component';
+import { DeviceComponent } from '../shared/device.component';
 import { IconComponent } from '../shared/icon.component';
+import { TiltDirective } from '../shared/motion';
 
 /**
  * The main app's name is the page's headline, `hero.title` the line under it. One primary button: the visitor's
  * store once the device is known (`DeviceService`), the download section before; the other platforms are one line
- * under it. The Mushaf spread rises from the bottom edge, with the tafsir screen on a phone over its corner.
+ * under it. The Mushaf spread floats as an open book in 3D, with the tafsir screen on a phone turned towards it;
+ * both follow the pointer (`appTilt`) and enter with a short animation.
  */
 @Component({
     selector: 'app-hero',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [HlComponent, RouterLink, IconComponent],
+    imports: [HlComponent, RouterLink, IconComponent, DeviceComponent, TiltDirective],
     template: `
         @let t = i18n.t().hero;
         @let lang = i18n.lang();
@@ -45,20 +48,24 @@ import { IconComponent } from '../shared/icon.component';
                         <a class="more" [routerLink]="[]" fragment="download">{{ more() }}</a>
                     </div>
                 </div>
-                <div class="art">
-                    <div class="page">
-                        <img
-                            src="shots/ar/spread.webp"
-                            srcset="shots/ar/spread-800.webp 800w, shots/ar/spread.webp 1400w"
-                            sizes="(max-width: 900px) 92vw, 680px"
-                            [alt]="t.imageAlt"
-                            width="1400"
-                            height="1114"
-                            fetchpriority="high" />
+                <div class="art" appTilt>
+                    <span class="glow" aria-hidden="true"></span>
+                    <div class="book">
+                        <div class="spread">
+                            <img
+                                src="shots/ar/spread.webp"
+                                srcset="shots/ar/spread-800.webp 800w, shots/ar/spread.webp 1400w"
+                                sizes="(max-width: 900px) 92vw, 680px"
+                                [alt]="t.imageAlt"
+                                width="1400"
+                                height="1000"
+                                fetchpriority="high" />
+                            <span class="fold" aria-hidden="true"></span>
+                            <span class="shine" aria-hidden="true"></span>
+                        </div>
+                        <div class="spread-reflection" aria-hidden="true"><img src="shots/ar/spread-800.webp" alt="" width="800" height="572" /></div>
                     </div>
-                    <div class="phone">
-                        <img src="shots/ar/meaning.webp" [alt]="t.phoneAlt" width="560" height="1139" loading="lazy" />
-                    </div>
+                    <app-device class="phone" src="shots/ar/meaning.webp" shot="meaning" [alt]="t.phoneAlt" [reflect]="false" />
                 </div>
             </div>
         </section>
@@ -86,16 +93,37 @@ import { IconComponent } from '../shared/icon.component';
         .more { display: flex; align-items: center; min-height: 44px; color: var(--cream); font-size: 19px; text-underline-offset: 6px; }
         .more:hover { color: #fff; }
 
-        .art { position: relative; min-width: 0; padding-top: 16px; }
-        .page { padding: 14px 14px 0; border-radius: 18px 18px 0 0; background: #fbf8ef; box-shadow: 0 -20px 60px rgb(0 0 0 / 0.35); }
-        .page img { width: 100%; border-radius: 6px 6px 0 0; }
-        .phone { position: absolute; inset-inline-end: -36px; bottom: 32px; width: clamp(120px, 14vw, 168px); padding: 6px; border-radius: 28px; background: #0a1f20; box-shadow: 0 24px 48px rgb(0 0 0 / 0.45); }
-        .phone img { width: 100%; border-radius: 22px; }
+        /* Entrance: the text lines rise one after another, the book settles onto its tilt, the phone slides in. */
+        .text > * { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        .text > :nth-child(2) { animation-delay: 0.08s; }
+        .text > :nth-child(3) { animation-delay: 0.16s; }
+        .text > :nth-child(4) { animation-delay: 0.22s; }
+        .text > :nth-child(5) { animation-delay: 0.28s; }
+        .text > :nth-child(6) { animation-delay: 0.36s; }
+        .primary { position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+        .primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgb(0 0 0 / 0.32); }
+        .primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.7) 50%, transparent 65%) no-repeat; background-size: 200% 100%; animation: sheen 3.2s ease-in-out 1.4s infinite; pointer-events: none; }
+
+        .art { --tilt-x: 0; --tilt-y: 0; position: relative; min-width: 0; padding-block: 24px 72px; perspective: 1600px; }
+        .glow { position: absolute; inset: 0 -10% 10%; background: radial-gradient(closest-side, rgb(223 161 49 / 0.32), rgb(31 122 124 / 0.18) 55%, transparent); filter: blur(20px); pointer-events: none; }
+        .book { position: relative; transform-style: preserve-3d; transform: rotateX(calc(16deg - var(--tilt-y) * 6deg)) rotateY(calc(-12deg + var(--tilt-x) * 8deg)) rotateZ(1.5deg); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); animation: book-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both; }
+        .spread { position: relative; padding: 10px; border-radius: 10px; background: linear-gradient(180deg, #fffdf6, #efe7d2); box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 30px 60px -12px rgb(0 0 0 / 0.55), 0 60px 90px -30px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.1); }
+        .spread img { width: 100%; border-radius: 4px; }
+        /* The gutter where the two pages meet, and light across the paper. */
+        .fold { position: absolute; top: 10px; bottom: 10px; left: 50%; width: 9%; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgb(60 40 10 / 0.16) 45%, rgb(60 40 10 / 0.26) 50%, rgb(60 40 10 / 0.16) 55%, transparent); pointer-events: none; }
+        .shine { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.28) 47%, transparent 58%); background-size: 260% 100%; background-position: calc(70% - var(--tilt-x) * 30%) 0; mix-blend-mode: soft-light; transition: background-position 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); pointer-events: none; }
+        .spread-reflection { position: absolute; top: 100%; left: 10px; right: 10px; height: 38%; margin-top: 6px; overflow: hidden; opacity: 0.18; transform: scaleY(-1); transform-origin: top; -webkit-mask-image: linear-gradient(to top, #000, transparent 80%); mask-image: linear-gradient(to top, #000, transparent 80%); filter: blur(1.5px); }
+        .spread-reflection img { width: 100%; transform: translateY(calc(-100% + 100cqh)); }
+        .spread-reflection { container-type: size; }
+        .phone { position: absolute; inset-inline-end: -8px; bottom: 28px; width: clamp(130px, 15vw, 190px); --ry: 22deg; --rx: 4deg; --rz: -3deg; animation: phone-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both, float 6s ease-in-out 1.6s infinite; }
+        @keyframes book-in { from { opacity: 0; transform: rotateX(40deg) rotateY(-20deg) translateY(60px) scale(0.92); } }
+        @keyframes phone-in { from { opacity: 0; translate: -40px 60px; } }
 
         @media (max-width: 900px) {
             .grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
             .text { padding-bottom: 24px; }
-            .phone { inset-inline-end: 8px; bottom: 16px; }
+            .art { padding-block: 8px 48px; }
+            .phone { inset-inline-end: 4px; bottom: 4px; width: 30vw; }
         }
     `,
 })

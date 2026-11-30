@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, signa
 import { I18nService } from '../i18n/i18n.service';
 import type { SceneId, SectionId } from '../i18n/translations';
 import { sceneImage } from '../shared/catalog';
+import { DeviceComponent } from '../shared/device.component';
+import { RevealDirective, TiltDirective } from '../shared/motion';
 
 /** Short names of the screenshots, shown as the panel's picture switcher. */
 const SHOT_ALTS: Record<SceneId, string> = {
@@ -18,12 +20,13 @@ const SHOT_ALTS: Record<SceneId, string> = {
 };
 
 /**
- * «أبواب التطبيق»: four tabs (ARIA tabs pattern, arrow keys move between them), each with its points and a phone
- * showing one of its screenshots. Every panel is in the prerendered page; only the selected one is visible.
+ * «أبواب التطبيق»: four tabs (ARIA tabs pattern, arrow keys move between them), each with its points and its
+ * screenshots as phones fanned in 3D, the chosen one in front (the chips or a click on a phone bring another forward). Every panel is in the prerendered page; only the selected one is visible.
  */
 @Component({
     selector: 'app-features',
     changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [DeviceComponent, TiltDirective, RevealDirective],
     template: `
         @let t = i18n.t().features;
         <section id="features" class="wrap block" aria-labelledby="features-title">
@@ -50,7 +53,7 @@ const SHOT_ALTS: Record<SceneId, string> = {
                 </div>
             </div>
             @for (tab of t.tabs; track tab.id) {
-                <div class="card panel" role="tabpanel" [id]="'panel-' + tab.id" [attr.aria-labelledby]="'tab-' + tab.id" [hidden]="tab.id !== selected()">
+                <div class="card panel" appReveal role="tabpanel" [id]="'panel-' + tab.id" [attr.aria-labelledby]="'tab-' + tab.id" [hidden]="tab.id !== selected()">
                     <div class="copy">
                         <span class="tag tag--gold">{{ tab.label }}</span>
                         <h3>{{ i18n.fill(tab.title) }}</h3>
@@ -73,11 +76,22 @@ const SHOT_ALTS: Record<SceneId, string> = {
                             </div>
                         }
                     </div>
-                    <div class="stage">
-                        @let shot = shotOf(tab.id, tab.shots);
-                        <div class="phone">
-                            <img [src]="image(shot)" [alt]="alts[shot]" width="560" height="1229" loading="lazy" />
-                        </div>
+                    <div class="stage" appTilt>
+                        @let front = shotOf(tab.id, tab.shots);
+                        @for (shot of tab.shots; track shot) {
+                            @let d = depth(tab.shots, shot, front);
+                            <app-device
+                                class="shot"
+                                [class.front]="d === 0"
+                                [style.--d]="d"
+                                [style.--side]="side(tab.shots, shot, front)"
+                                [src]="image(shot)"
+                                [shot]="shot"
+                                [alt]="d === 0 ? alts[shot] : ''"
+                                [attr.aria-hidden]="d === 0 ? null : 'true'"
+                                [reflect]="d === 0"
+                                (click)="pick(tab.id, shot)" />
+                        }
                     </div>
                 </div>
             }
@@ -100,14 +114,24 @@ const SHOT_ALTS: Record<SceneId, string> = {
         .note { padding-inline-start: 12px; border-inline-start: 3px solid var(--gold); color: var(--ink-muted); font-size: 18px; }
         .shots { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
         .shots .chip { font-size: 17px; }
-        .stage { display: flex; align-items: flex-end; justify-content: center; min-height: 520px; padding: 40px 40px 0; background-color: var(--brand-soft); background-image: var(--lattice-light); }
-        .phone { width: 270px; max-width: 100%; padding: 8px 8px 0; border-radius: 40px 40px 0 0; background: #0a1f20; box-shadow: 0 -10px 40px rgb(13 72 74 / 0.25); }
-        .phone img { width: 100%; height: 480px; object-fit: cover; object-position: top; border-radius: 32px 32px 0 0; }
+        /* The tab's screens fanned in 3D: the chosen one in front, the others turned away behind it. */
+        .stage { position: relative; display: grid; place-items: center; min-height: 640px; padding: 40px 24px 96px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, rgb(255 255 255 / 0.7), transparent 60%), var(--lattice-light), var(--brand-soft); perspective: 1400px; }
+        .stage::after { content: ''; position: absolute; inset: auto 0 0; height: 26%; background: linear-gradient(to top, rgb(13 72 74 / 0.08), transparent); pointer-events: none; }
+        .shot { grid-area: 1 / 1; width: 250px; cursor: pointer; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s, filter 0.6s; transform: translateX(calc(var(--side) * 46%)) scale(calc(1 - var(--d) * 0.14)); --ry: calc(var(--side) * -24deg); z-index: calc(10 - var(--d)); opacity: calc(1 - var(--d) * 0.25); filter: saturate(calc(1 - var(--d) * 0.3)) brightness(calc(1 - var(--d) * 0.06)); }
+        .shot.front { cursor: default; animation: float 7s ease-in-out infinite; }
+        .shot:not(.front):hover { opacity: 0.95; }
+        .panel:not([hidden]) .copy > * { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        .panel:not([hidden]) .copy > :nth-child(2) { animation-delay: 0.05s; }
+        .panel:not([hidden]) .copy > :nth-child(3) { animation-delay: 0.1s; }
+        .panel:not([hidden]) .copy > :nth-child(4) { animation-delay: 0.15s; }
+        .panel:not([hidden]) .copy > :nth-child(5) { animation-delay: 0.2s; }
+        .panel:not([hidden]) .shot { animation: deal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--d) * 0.08s); }
+        .panel:not([hidden]) .shot.front { animation: deal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both, float 7s ease-in-out 0.9s infinite; }
+        @keyframes deal { from { opacity: 0; translate: 0 50px; rotate: x 20deg; } }
         @media (max-width: 860px) {
             .panel { grid-template-columns: minmax(0, 1fr); }
-            .stage { min-height: 0; padding: 28px 28px 0; }
-            .phone { width: 220px; }
-            .phone img { height: 380px; }
+            .stage { min-height: 0; padding: 32px 16px 72px; }
+            .shot { width: 200px; transform: translateX(calc(var(--side) * 38%)) scale(calc(1 - var(--d) * 0.14)); }
             .tabs { width: 100%; }
             [role='tab'] { flex: 1; padding: 0 12px; }
         }
@@ -129,6 +153,19 @@ export class FeaturesComponent {
     }
     shotOf(id: SectionId, shots: SceneId[]): SceneId {
         return this.shots()[id] ?? shots[0];
+    }
+    /** How far a screen sits behind the front one (0 = front): the others alternate sides, nearest first. */
+    depth(shots: SceneId[], shot: SceneId, front: SceneId) {
+        const i = this.behind(shots, shot, front);
+        return i < 0 ? 0 : Math.floor(i / 2) + 1;
+    }
+    /** Which side it fans out to: 0 in front, then the end side (-1, left on an RTL page) and the start side (1) in turn. */
+    side(shots: SceneId[], shot: SceneId, front: SceneId) {
+        const i = this.behind(shots, shot, front);
+        return i < 0 ? 0 : i % 2 === 0 ? -1 : 1;
+    }
+    private behind(shots: SceneId[], shot: SceneId, front: SceneId) {
+        return shot === front ? -1 : shots.filter((s) => s !== front).indexOf(shot);
     }
     image(shot: SceneId) {
         return sceneImage(shot, 'rtl');

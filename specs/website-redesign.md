@@ -91,6 +91,7 @@ What we already have and should reuse:
 | W20 | Catalog pages (2026-11-30) | Every catalog the app reads gets a list page and, where an item has enough to say, a page per item, prerendered at build time from the catalogs for search engines (§10) |
 | W21 | Genuine Arabic copy (2026-11-30) | Copy is written in Arabic, not translated: no English idioms or slogans carried over (W5's hero line is dropped). Counts come from the catalogs through `{tokens}` with Arabic counting forms |
 | W22 | Footer and legal pages name no edition series (2026-11-30) | The footer says «تطبيقات المصاحف من إنتاج الورشة الرقمية للتطبيقات» and the privacy policy and license «تطبيقات المصاحف من الورشة الرقمية للتطبيقات», without «خير زاد»; the blog and the catalog keep the name |
+| W23 | Screens in 3D, and motion (2026-11-30) | Screenshots are clean captures of the current app; the site draws the iPhone in CSS with depth, glare, shadow and a floor reflection (`app-device`). The hero shows the spread as an open book in 3D with the tafsir phone turned towards it; each feature tab fans its screens in 3D, the chosen one in front. Both follow the pointer (`appTilt`). Sections rise into view (`appReveal`), covers turn on their spine on hover, the hero enters in steps. Everything stops with `prefers-reduced-motion` |
 
 ### 3.1 Principles
 

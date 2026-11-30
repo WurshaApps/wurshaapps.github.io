@@ -61,7 +61,7 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
 | `npm run update-links`  | Pulls the newest Mac/Windows/Linux (.deb) download links into `content/apps.json` (through `data.wursha.com/dl/`, which counts each download) |
 | `npm run download-counts` | Mac/Windows downloads per edition from GitHub (`-- --versions` per release) |
 | `npm run short-links`   | Rewrites the app short-link pages in `public/<slug>/`                    |
-| `npm run import-shots`  | Rebuilds `public/shots/` from the store screenshots (needs ImageMagick) |
+| `npm run import-shots -- <SHOTS_WORK>` | Imports fresh app captures (wursha-store-screenshots skill, headless Chrome) into `public/shots/ar/` (needs ImageMagick) |
 
 To check the built site the way GitHub Pages serves it:
 

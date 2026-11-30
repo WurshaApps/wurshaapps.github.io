@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RevealDirective } from '../shared/motion';
 import { I18nService } from '../i18n/i18n.service';
 import type { EditionId } from '../i18n/translations';
 import { APPS, storeUrl } from '../shared/catalog';
@@ -21,21 +22,21 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
 @Component({
     selector: 'app-download',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [IconComponent],
+    imports: [IconComponent, RevealDirective],
     template: `
         @let t = i18n.t();
         <section id="download" class="wrap block" aria-labelledby="download-title">
             <div class="head">
                 <img src="editions/madina-icon.webp" alt="" width="80" height="80" loading="lazy" />
-                <div class="section-head">
+                <div class="section-head" appReveal>
                     <h2 id="download-title">{{ t.download.title }}</h2>
                     <p>{{ t.download.subtitle }}</p>
                 </div>
             </div>
             <div class="grid">
-                @for (p of platforms; track p) {
+                @for (p of platforms; track p; let i = $index) {
                     @if (url(p); as href) {
-                        <a class="card target" [href]="href" rel="noopener">
+                        <a class="card target" [appReveal]="i" [href]="href" rel="noopener">
                             <span class="ic"><app-icon [name]="icons[p]" [size]="30" /></span>
                             <b>{{ t.download.platforms[p] }}</b>
                             <span class="muted">{{ lines[p](t) }}</span>

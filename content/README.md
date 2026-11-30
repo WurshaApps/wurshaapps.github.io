@@ -40,8 +40,12 @@ catalogs without a commit.
 
 ## Images
 
-`public/shots/{en,ar}/` is made by `npm run import-shots` from the store screenshots (see the script header).
-The site uses the Arabic set: the hero's spread and phone, and the features section's screens.
+`public/shots/ar/` holds clean app screens, captured from the current app in headless Chrome with the app repo's
+`wursha-store-screenshots` skill (madina, Arabic UI), and imported by `npm run import-shots -- <SHOTS_WORK>` (see the
+script header for the capture commands). The site draws the iPhone around them in CSS
+(`src/app/shared/device.component.ts`): frame, status bar in the screen's own colour (`shot-colors.ts`, written by the
+script), glare, shadow and reflection. Look at every capture before importing: a clipped label, an open tip or a
+loading state is fixed in the capture plan, never by editing the image.
 
 `public/editions/<id>-icon.webp` is a WebP copy of the app repo's `editions/<edition>/assets/icon.png`; copy it
 again when an app's icon changes. Book covers and Mushaf covers and previews load from data.wursha.com.

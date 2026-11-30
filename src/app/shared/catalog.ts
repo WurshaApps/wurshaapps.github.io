@@ -54,10 +54,9 @@ export function badge(platform: 'ios' | 'android', lang: string): string {
 }
 
 /**
- * Screenshots come in two sets (scripts/import-shots.mjs): English UI for LTR pages, Arabic UI for RTL
- * pages. Captions are page text, so every language gets its own words over the same few images.
- * The memorize scene exists in Arabic only (its audio menu is Arabic in every UI language), and so do the
- * radio, tv and recite scenes (from the v38 promo screens, wursha-assets/promo/38.0.0/screens).
+ * Screenshots (scripts/import-shots.mjs): clean captures of the current app, drawn in a CSS iPhone by `app-device`.
+ * The site is Arabic only, so every page uses the Arabic set (`ar`); `en` holds older English captures for when LTR
+ * languages come back, and the radio, tv, recite and memorize scenes exist in Arabic only.
  */
 export function shotSet(dir: Direction): 'en' | 'ar' {
     return dir === 'rtl' ? 'ar' : 'en';
