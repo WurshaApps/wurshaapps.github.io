@@ -97,14 +97,8 @@ export const routes: Routes = [
     {
         path: ':lang/recitations',
         canMatch: [isLangSegment],
-        loadComponent: () => import('./catalogs/tartil.component').then((m) => m.TartilComponent),
-        resolve: { page: pages.tartilPage },
-    },
-    {
-        path: ':lang/recitations/verse',
-        canMatch: [isLangSegment],
-        loadComponent: () => import('./catalogs/verse-reciters.component').then((m) => m.VerseRecitersComponent),
-        resolve: { page: pages.verseRecitersPage },
+        loadComponent: () => import('./catalogs/recitations.component').then((m) => m.RecitationsComponent),
+        resolve: { page: pages.recitationsPage },
     },
     {
         path: ':lang/athkar',

@@ -239,6 +239,33 @@ for (const job of JOBS) {
     data[job.out] = JSON.parse(readFileSync(target, 'utf8'));
 }
 
+// The verse-by-verse reciters who also have Tartil recordings, under one entry on /recitations/: each verse reciter
+// gets the Tartil reciter's id (`tartil`) when the Arabic names match, exactly or with the shorter name's words all in
+// the longer one, same first and last word («محمود الحصري» = «محمود خليل الحصري»). «الشيخ» and «عبد ال…» spacing
+// don't count. Done on every build, the committed copies included.
+const foldName = (t) =>
+    t
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/عبد\s+ال/g, 'عبدال')
+        .replace(/^(ال)?شيخ\s+/, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+{
+    const tartilNames = data.tartil.reciters.map((r) => ({ id: r.id, words: foldName(r.name.ar).split(' ') }));
+    for (const r of data.reciters.reciters) {
+        const a = foldName(r.name.ar).split(' ');
+        let found = tartilNames.filter((x) => x.words.join(' ') === a.join(' '));
+        if (!found.length && a.length >= 2)
+            found = tartilNames.filter((x) => x.words[0] === a[0] && x.words.at(-1) === a.at(-1) && a.every((w) => x.words.includes(w)));
+        if (found.length === 1) r.tartil = found[0].id;
+        else delete r.tartil;
+    }
+    await writeFile(join(OUT, 'reciters.json'), JSON.stringify(data.reciters) + '\n');
+}
+
 // Counts the home page shows («أقسام التطبيق»), so its numbers always match the catalog pages.
 const stats = {
     mushafs: data.mushafs.mushafs.length,

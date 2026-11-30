@@ -10,7 +10,7 @@ build time and prerenders every page under `/<lang>/` for the 14 site languages 
 | `apps.json` | The six editions in display order: accent colour, release prefix, store/download URLs, version | New release; URL change |
 | `ar.json` | All copy of the site; the master | Any copy change |
 | `<lang>.json` (13 other files) | Its translations, in the same shape (en, az, bn, de, fa, fr, hi, id, ms, ps, tr, ur, uz) | With every change to `ar.json` |
-| `catalogs/*.json` | The site's copies of the apps' catalogs: `mushafs`, `books`, `tartil`, `reciters` (verse by verse), `athkar`, `radio`, and `stats` (the counts the copy uses); written by `npm run fetch-catalogs` | Never by hand; the build refreshes them |
+| `catalogs/*.json` | The site's copies of the apps' catalogs: `mushafs`, `books`, `tartil`, `reciters` (verse by verse, each with the `tartil` id of the same reciter when there is one), `athkar`, `radio`, and `stats` (the counts the copy uses); written by `npm run fetch-catalogs` | Never by hand; the build refreshes them |
 | `blog.json` | Blog posts (release announcements), newest first, in en and ar | Every app release |
 | `schemas/apps.schema.json` | JSON Schema for `apps.json` | Adding an app field |
 | `schemas/blog.schema.json` | JSON Schema for `blog.json` | Changing the post shape |

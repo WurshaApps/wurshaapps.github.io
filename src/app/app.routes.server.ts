@@ -25,7 +25,6 @@ export const serverRoutes: ServerRoute[] = [
     { path: ':lang/library', renderMode: RenderMode.Prerender, getPrerenderParams: eachLang },
     { path: ':lang/library/:column', renderMode: RenderMode.Prerender, getPrerenderParams: each(books.books, (b) => ({ column: b.column })) },
     { path: ':lang/recitations', renderMode: RenderMode.Prerender, getPrerenderParams: eachLang },
-    { path: ':lang/recitations/verse', renderMode: RenderMode.Prerender, getPrerenderParams: eachLang },
     { path: ':lang/athkar', renderMode: RenderMode.Prerender, getPrerenderParams: eachLang },
     { path: ':lang/athkar/:id', renderMode: RenderMode.Prerender, getPrerenderParams: each(athkar.categories, (c) => ({ id: String(c.id) })) },
     { path: ':lang/radio', renderMode: RenderMode.Prerender, getPrerenderParams: eachLang },

@@ -144,44 +144,24 @@ export const bookPage: ResolveFn<BookPage> = async (route) => {
     return { crumbs, book, category, related: [...sameAuthor, ...sameCategory].slice(0, 7) };
 };
 
-export interface TartilPage {
+export interface RecitationsPage {
     crumbs: Crumbs;
-    catalog: data.TartilCatalog;
+    catalog: data.RecitationsCatalog;
 }
-export const tartilPage: ResolveFn<TartilPage> = async (route) => {
+export const recitationsPage: ResolveFn<RecitationsPage> = async (route) => {
     const i18n = inject(I18nService);
-    const catalog = localize.tartil(await data.loadTartil(), langOf(route));
+    const lang = langOf(route);
+    const [tartil, verse] = await Promise.all([data.loadTartil(), data.loadVerseReciters()]);
+    const catalog = localize.recitations(tartil, verse, lang);
     let crumbs: Crumbs = [];
-    await i18n.use(langOf(route), 'recitations', (dict) => {
+    await i18n.use(lang, 'recitations', (dict) => {
         const t = dict.catalogs.recitations;
         crumbs = [home(dict), { name: t.title, path: 'recitations/' }];
         const description = f(dict, t.metaDescription);
         return {
             title: f(dict, t.metaTitle),
             description,
-            ld: catalogLd(langOf(route), crumbs, { name: t.title, description, items: catalog.reciters.map((r) => ({ name: r.name })) }),
-        };
-    });
-    return { crumbs, catalog };
-};
-
-export interface VerseRecitersPage {
-    crumbs: Crumbs;
-    catalog: data.VerseRecitersCatalog;
-}
-export const verseRecitersPage: ResolveFn<VerseRecitersPage> = async (route) => {
-    const i18n = inject(I18nService);
-    const lang = langOf(route);
-    const catalog = localize.verseReciters(await data.loadVerseReciters(), lang, await i18n.dict(lang));
-    let crumbs: Crumbs = [];
-    await i18n.use(langOf(route), 'recitations/verse', (dict) => {
-        const t = dict.catalogs.recitations;
-        crumbs = [home(dict), { name: t.title, path: 'recitations/' }, { name: t.verse, path: 'recitations/verse/' }];
-        const description = f(dict, t.verseMetaDescription);
-        return {
-            title: f(dict, t.verseMetaTitle),
-            description,
-            ld: catalogLd(langOf(route), crumbs, { name: `${t.title}: ${t.verse}`, description, items: catalog.reciters.map((r) => ({ name: r.name })) }),
+            ld: catalogLd(lang, crumbs, { name: t.title, description, items: catalog.reciters.map((r) => ({ name: r.name })) }),
         };
     });
     return { crumbs, catalog };
