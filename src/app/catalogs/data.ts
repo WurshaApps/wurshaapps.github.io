@@ -17,7 +17,7 @@ export interface Book {
     tags?: string[];
     coverage?: number;
     sample?: { ref: string; text: string };
-    cover: string;
+    /** The big cover, used in the lists and on the item's page. */
     coverFull: string;
     size?: number;
     rev?: number;
@@ -51,7 +51,7 @@ export interface Mushaf {
     lines: number;
     features?: MushafFeature[];
     legend?: 'tajweed' | 'colors';
-    cover: string;
+    /** The big cover, used in the lists and on the item's page. */
     coverFull: string;
     previews?: string[];
     size?: number;

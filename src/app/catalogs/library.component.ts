@@ -41,7 +41,7 @@ import type { LibraryPage } from './resolvers';
                         <div class="tiles">
                             @for (b of g.books; track b.column) {
                                 <a class="tile" [routerLink]="['/', lang, 'library', b.column]">
-                                    <img class="cover" [src]="b.cover" alt="" width="300" height="400" loading="lazy" />
+                                    <img class="cover" [src]="b.coverFull" alt="" width="300" height="400" loading="lazy" />
                                     <b>{{ b.title }}</b>
                                     <span>{{ b.author }}{{ b.death ? ' · ' + t.book.died + ' ' + b.death : '' }}</span>
                                 </a>

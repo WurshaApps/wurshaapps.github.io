@@ -295,6 +295,7 @@ translation work.
 ### 10.2 Data
 
 - `scripts/fetch-catalogs.mjs` (prebuild) reads data.wursha.com — `catalog.json` (the Madina edition's allowed layouts), `books.json`, `tartil.json` and `tartil-ar.json`, `verse-reciters.json`, `athkar.json`, `radio.json` and `tv.json` — and writes the Arabic fields the pages show to `content/catalogs/<name>.json`, plus `stats.json` with the counts.
+- Covers: the big cover (a Mushaf's `cover`, a book's `art.full`) everywhere, lists included; the small one is the app's thumbnail and the site doesn't keep it.
 - Withdrawn or disabled items are left out. A catalog that fails to fetch or fails its sanity check keeps its committed copy, so the build never loses pages.
 - `src/app/catalogs/data.ts` imports each file on demand, so a catalog's data loads only on its own pages.
 - The deploy workflow runs every night at 02:30 UTC as well as on push, so the pages follow the catalogs without a commit.

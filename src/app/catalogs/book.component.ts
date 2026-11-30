@@ -82,7 +82,7 @@ import type { BookPage } from './resolvers';
                     <div class="tiles">
                         @for (o of page().related; track o.column) {
                             <a class="tile" [routerLink]="['/', lang, 'library', o.column]">
-                                <img class="cover" [src]="o.cover" alt="" width="300" height="400" loading="lazy" />
+                                <img class="cover" [src]="o.coverFull" alt="" width="300" height="400" loading="lazy" />
                                 <b>{{ o.title }}</b>
                                 <span>{{ o.author }}</span>
                             </a>

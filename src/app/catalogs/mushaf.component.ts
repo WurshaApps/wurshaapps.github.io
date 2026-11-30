@@ -103,7 +103,7 @@ import type { MushafPage } from './resolvers';
                     <div class="tiles">
                         @for (o of r.items; track o.key) {
                             <a class="tile" [routerLink]="['/', lang, 'mushafs', o.key]">
-                                <img class="cover" [src]="o.cover" alt="" width="300" height="400" loading="lazy" />
+                                <img class="cover" [src]="o.coverFull" alt="" width="300" height="400" loading="lazy" />
                                 <b>{{ o.shortName }}</b>
                                 <span>{{ o.riwaya }}</span>
                             </a>

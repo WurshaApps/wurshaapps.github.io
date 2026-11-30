@@ -29,7 +29,7 @@ import type { MushafsPage } from './resolvers';
                         <div class="tiles">
                             @for (m of g.items; track m.key) {
                                 <a class="tile" [routerLink]="['/', lang, 'mushafs', m.key]">
-                                    <img class="cover" [src]="m.cover" alt="" width="300" height="400" loading="lazy" />
+                                    <img class="cover" [src]="m.coverFull" alt="" width="300" height="400" loading="lazy" />
                                     <b>{{ m.shortName }}</b>
                                     <span>{{ m.riwaya }}</span>
                                 </a>

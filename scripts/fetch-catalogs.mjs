@@ -72,7 +72,7 @@ function books(src) {
                 tags: (b.tags ?? []).map((t) => ar(src.tags?.[t]?.name)).filter(Boolean),
                 coverage: b.coverage,
                 sample: b.sample?.text ? { ref: verseRef(b.sample.aya), text: b.sample.text } : undefined,
-                cover: b.art.small,
+                // The big cover everywhere, lists included (the small one is the app's thumbnail).
                 coverFull: b.art.full ?? b.art.small,
                 size: pack?.zipSize ?? pack?.size,
                 rev: pack?.rev,
@@ -110,7 +110,6 @@ function mushafs(src) {
             lines: l.lines,
             features: FEATURES.filter((f) => l.capabilities?.[f]),
             legend: l.legendKind === 'tajweed' ? 'tajweed' : l.legendKind ? 'colors' : undefined,
-            cover: l.coverSmall ?? l.cover,
             coverFull: l.cover,
             previews: l.previews ?? [],
             size: l.pack?.sizeBytes,
