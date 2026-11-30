@@ -3,17 +3,24 @@
 Marketing site for the Wursha Mushaf apps (Quran Holder and Khair Zad editions). Angular 21, prerendered
 to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on every push to `main`.
 
-- One page per language: `/ar/`, `/en/`, … (14 languages, `src/app/i18n/locales.ts`), each with its own
-  `<html lang dir>`, title, description and `hreflang` links. `/` sends visitors to their saved or browser
-  language (inline script in `src/index.html`) and is itself the Arabic page for crawlers: the script skips
-  user agents matching `bot|crawl|spider|slurp|lighthouse`, and `/` canonicalises to `/ar/`. Arabic is the
-  default language, so every page's `x-default` link is its Arabic page.
-- The privacy policy is `/<lang>/privacy/` (`src/app/privacy/`), text in the `privacy` block of each
-  `content/<lang>.json`. `/privacy` — the address the app stores link to — sends visitors to their language
+- The site is Arabic only for now: `SITE_LANGS` in `src/app/i18n/locales.ts` is `['ar']`, and pages live under
+  `/ar/`. `/`, `/privacy` and `/license` send visitors to `/ar/…` (inline script in `src/index.html`, which skips
+  user agents matching `bot|crawl|spider|slurp|lighthouse`) and are themselves the Arabic pages for crawlers,
+  canonical to `/ar/…`. `hreflang` and `x-default` links are written only once a second language is on.
+- The other 13 `content/<lang>.json` files keep the old shape until their languages come back. The old addresses
+  `/en/`, `/fr/`, … (home, privacy, license, blog and its posts) are redirect pages to `/ar/…` with `noindex`,
+  written by `scripts/seo-files.mjs`.
+- Catalog pages, prerendered from the apps' catalogs (`specs/website-redesign.md` §10): Mushafs `/ar/mushafs/`
+  and each Mushaf, the library `/ar/library/` and each book, recitations `/ar/recitations/` (Tartil) and
+  `/ar/recitations/verse/`, athkar `/ar/athkar/` and each chapter, radio and TV `/ar/radio/`.
+  `scripts/fetch-catalogs.mjs` (prebuild) refreshes `content/catalogs/`; the workflow also runs every night at
+  02:30 UTC so the pages follow catalog changes without a commit.
+- The privacy policy is `/<lang>/privacy/` (`src/app/legal/`), text in the `privacy` block of each
+  `content/<lang>.json`. `/privacy` — the address the app stores link to — sends visitors to `/ar/privacy/`
   the same way `/` does, and is the Arabic page for crawlers. Keep it in step with what the apps do
   (the app repo's `specs/accounts.md` §4/§8) and change `privacy.updated` with every edit.
 - The license is `/<lang>/license/`, text in the `license` block, same layout as the privacy policy
-  (`src/app/legal/`). `/license` sends visitors to their language like `/privacy` and is the license URL in the
+  (`src/app/legal/`). `/license` sends visitors to `/ar/license/` like `/privacy` and is the license URL in the
   Linux app's AppStream metainfo (`LicenseRef-proprietary=https://wursha.com/license/`, app repo
   `specs/linux-desktop.md`): never move it. Change `license.updated` with every edit.
 - The blog is `/<lang>/blog/` (`src/app/blog/`): one announcement per app release, linked from the header and
@@ -28,7 +35,7 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
   Android to Google Play, iPhone/iPad/Mac to the App Store (both tagged `share-<slug>`) and anything else to `/`.
   Shipped apps carry these addresses: never rename or remove one.
 - Visitor numbers, with no cookies or IDs:
-  App Store and Play badges (hero and each edition row) carry a `wursha.com-<lang>` campaign tag (`storeUrl()` in
+  App Store and Play links carry a `wursha.com-<lang>` campaign tag (`storeUrl()` in
   `src/app/shared/catalog.ts`), read in App Store Connect (App Analytics → Campaigns) and Play Console
   (acquisition by UTM). Desktop downloads: the Mac/Windows links go through `data.wursha.com/dl/`, whose logs count each download per day and country (wursha-data `npm run stats:downloads`); GitHub's all-time counts are `npm run download-counts`. Page visits go
   to a cookieless Cloudflare Web Analytics counter, switched on by the `token` in `src/index.html`'s last script.
@@ -37,10 +44,10 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
   `404.html`. Submit `https://wursha.com/sitemap.xml` in Search Console once; it updates itself with each build.
 - Each page head carries schema.org JSON-LD (`src/app/i18n/structured-data.ts`, written by `I18nService`): the home
   pages an `Organization`, the `WebSite` and one `MobileApplication` per edition with its store links; a blog post a
-  `BlogPosting`. Only facts the page shows: never add ratings or review counts the page doesn't display.
+  `BlogPosting`; a catalog page a `BreadcrumbList` and an `ItemList` of its items, a Mushaf page a `Book`, a book
+  page a `Book` with its author. Only facts the page shows: never add ratings or review counts the page doesn't display.
 - `404.html` is the prerendered `/404` route (`src/app/not-found/`), text in the `notFound` block. GitHub Pages serves
-  it, with status 404, for any unknown address; it shows in the address's language (`/en/…` is English, Arabic
-  otherwise), carries `noindex` and no canonical link.
+  it, with status 404, for any unknown address; it is Arabic, carries `noindex` and no canonical link.
 - All copy lives in `content/` — see `content/README.md`. Design and copy rules: `specs/website-redesign.md`.
 
 ## Commands
@@ -48,13 +55,13 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
 | Command                 | Does                                                                     |
 | ----------------------- | ------------------------------------------------------------------------ |
 | `npm start`             | Dev server at http://localhost:4200 (server-renders the requested page)  |
-| `npm run build`         | Checks content, builds and prerenders every page into `dist/wdc/browser`, then writes `sitemap.xml`, `robots.txt` and `404.html` |
-| `npm run check-content` | Compares every `content/<lang>.json` with `en.json`                      |
+| `npm run build`         | Fetches the catalogs, checks content, builds and prerenders every page into `dist/wdc/browser`, then writes `sitemap.xml`, `robots.txt` and `404.html` |
+| `npm run check-content` | Checks every site language's `content/<lang>.json` against `ar.json`, and `blog.json` |
+| `npm run fetch-catalogs` | Refreshes `content/catalogs/` from data.wursha.com (`-- --offline` rewrites only `stats.json`) |
 | `npm run update-links`  | Pulls the newest Mac/Windows/Linux (.deb) download links into `content/apps.json` (through `data.wursha.com/dl/`, which counts each download) |
-| `npm run update-layouts` | Pulls each edition's Mushafs from the apps' layout catalog into `content/layouts.json` |
 | `npm run download-counts` | Mac/Windows downloads per edition from GitHub (`-- --versions` per release) |
 | `npm run short-links`   | Rewrites the app short-link pages in `public/<slug>/`                    |
-| `npm run import-shots`  | Rebuilds `public/shots/` from the store screenshots (needs ImageMagick) |
+| `npm run import-shots -- <SHOTS_WORK>` | Imports fresh app captures (wursha-store-screenshots skill, headless Chrome) into `public/shots/ar/` (needs ImageMagick) |
 
 To check the built site the way GitHub Pages serves it:
 

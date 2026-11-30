@@ -1,7 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { I18nService } from '../i18n/i18n.service';
-import { FooterComponent } from '../sections/footer.component';
-import { HeaderComponent } from '../sections/header.component';
+import { LayoutComponent } from '../shared/layout.component';
 
 interface TextPart {
     text: string;
@@ -17,11 +16,11 @@ const LINKABLE = /(https?:\/\/[^\s،,)]+[^\s،,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)
  */
 @Component({
     selector: 'app-legal-page',
-    imports: [HeaderComponent, FooterComponent],
+    imports: [LayoutComponent],
     template: `
         @let p = i18n.t()[page()];
-        <app-header />
-        <main class="wrap legal">
+        <app-layout>
+        <div class="wrap legal">
             <h1>{{ p.title }}</h1>
             <p class="updated">{{ p.updated }}</p>
             <p class="intro">{{ p.intro }}</p>
@@ -56,19 +55,20 @@ const LINKABLE = /(https?:\/\/[^\s،,)]+[^\s،,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)
                     }
                 </section>
             }
-        </main>
-        <app-footer />
+        </div>
+        </app-layout>
     `,
     styles: `
         .legal { max-width: 780px; padding-block: 56px 72px; }
         h1 { margin-bottom: 8px; }
-        .updated { margin-bottom: 28px; color: var(--ink-soft); font-size: 14.5px; }
-        .intro { margin-bottom: 8px; font-size: 18px; }
+        .updated { margin-bottom: 28px; color: var(--ink-muted); font-size: 17px; }
+        h1 { font-size: clamp(38px, 5vw, 50px); }
+        .intro { margin-bottom: 8px; font-size: 21px; }
         section { margin-top: 36px; }
-        h2 { margin-bottom: 12px; font-size: 22px; }
+        h2 { margin-bottom: 12px; font-size: 28px; }
         p { margin: 0 0 12px; }
         ul { display: grid; gap: 8px; margin: 0 0 12px; padding-inline-start: 22px; }
-        a { color: var(--teal); overflow-wrap: anywhere; }
+        a { overflow-wrap: anywhere; }
     `,
 })
 export class LegalPageComponent {

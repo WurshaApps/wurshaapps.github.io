@@ -1,5 +1,4 @@
 import catalog from '@content/apps.json';
-import layouts from '@content/layouts.json';
 import type { Direction } from '../i18n/locales';
 import type { EditionId, Platform, SceneId } from '../i18n/translations';
 
@@ -14,19 +13,6 @@ export interface App {
 
 /** Editions in display order, from `content/apps.json`. */
 export const APPS = catalog.apps as App[];
-
-/**
- * The Mushafs each edition offers, bundled one first (`content/layouts.json`, written by
- * `npm run update-layouts` from the apps' layout catalog). The catalog names layouts in Arabic and English
- * only: RTL pages show the Arabic names, the others the English ones.
- */
-export function layoutNames(dir: Direction): Record<EditionId, string[]> {
-    const lang = dir === 'rtl' ? 'ar' : 'en';
-    const names = layouts.layouts as Record<string, { ar: string; en: string }>;
-    return Object.fromEntries(
-        Object.entries(layouts.editions).map(([id, keys]) => [id, keys.map((k) => names[k][lang])]),
-    ) as Record<EditionId, string[]>;
-}
 
 /**
  * App Store Connect provider token (the `pt` value in a link from App Analytics' campaign link generator),
@@ -68,10 +54,9 @@ export function badge(platform: 'ios' | 'android', lang: string): string {
 }
 
 /**
- * Screenshots come in two sets (scripts/import-shots.mjs): English UI for LTR pages, Arabic UI for RTL
- * pages. Captions are page text, so every language gets its own words over the same few images.
- * The memorize scene exists in Arabic only (its audio menu is Arabic in every UI language), and so do the
- * radio, tv and recite scenes (from the v38 promo screens, wursha-assets/promo/38.0.0/screens).
+ * Screenshots (scripts/import-shots.mjs): clean captures of the current app, drawn in a CSS iPhone by `app-device`.
+ * The site is Arabic only, so every page uses the Arabic set (`ar`); `en` holds older English captures for when LTR
+ * languages come back, and the radio, tv, recite and memorize scenes exist in Arabic only.
  */
 export function shotSet(dir: Direction): 'en' | 'ar' {
     return dir === 'rtl' ? 'ar' : 'en';

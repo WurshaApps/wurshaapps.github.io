@@ -1,19 +1,23 @@
-import { isPlatformBrowser } from '@angular/common';
-import { DOCUMENT, Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
+import stats from '@content/catalogs/stats.json';
+import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { LOCALES, RTL_LANGS, detectLangFromUserAgent, getLocale, isLang, type Direction, type Lang } from './locales';
+import { LOCALES, RTL_LANGS, SITE_LOCALES, type Direction, type Lang } from './locales';
 import { homeLd, type JsonLd } from './structured-data';
-import { loadDict, type Dict } from './translations';
+import { countText, fill, loadDict, type CountKey, type Dict } from './translations';
 
-const STORAGE_KEY = 'wursha-lang';
 const FALLBACK: Lang = 'ar';
 export const SITE_URL = 'https://wursha.com';
 
+/** The catalog counts (`content/catalogs/stats.json`, written by `scripts/fetch-catalogs.mjs`). */
+export const STATS = stats as Record<CountKey, number>;
+
 /**
- * The site's pages; each exists once per language at `/<lang>/<page>/`. A blog post is `blog/<slug>`.
- * `notFound` is the one page with no address of its own: `404.html`, shown for any unknown address.
+ * The site's pages; each exists once per site language at `/<lang>/<page>/`: `home`, `privacy`, `license`, `blog`,
+ * `blog/<slug>`, and the catalog pages (`mushafs`, `mushafs/<key>`, `library`, `library/<column>`, `recitations`,
+ * `recitations/verse`, `athkar`, `athkar/<id>`, `radio`). `notFound` is the one page with no address of its own:
+ * `404.html`, shown for any unknown address.
  */
-export type Page = 'home' | 'privacy' | 'license' | 'blog' | `blog/${string}` | 'notFound';
+export type Page = string;
 const pagePath = (page: Page) => (page === 'home' ? '' : `${page}/`);
 
 /** `<title>` and meta description of a page. */
@@ -22,13 +26,14 @@ export interface HeadText {
     description: string;
     /** schema.org data for the page (`structured-data.ts`); the home page builds its own. */
     ld?: JsonLd;
+    /** Open Graph image, an absolute URL (a book or Mushaf cover); the site's `og.jpg` otherwise. */
+    image?: string;
 }
 
 /** Each language is its own prerendered page at `/<lang>/`; the route decides the language. */
 @Injectable({ providedIn: 'root' })
 export class I18nService {
     private readonly document = inject(DOCUMENT);
-    private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
     private readonly title = inject(Title);
     private readonly meta = inject(Meta);
     private readonly cache = new Map<Lang, Dict>();
@@ -38,23 +43,28 @@ export class I18nService {
 
     readonly lang = this._lang.asReadonly();
     readonly page = this._page.asReadonly();
-    /** Router link to this page in `lang`. */
-    readonly pageLink = (lang: Lang): string[] => {
-        const page = this._page();
-        return page === 'home' || page === 'notFound' ? ['/', lang] : ['/', lang, ...page.split('/')];
-    };
     readonly dir = computed<Direction>(() => (RTL_LANGS.has(this._lang()) ? 'rtl' : 'ltr'));
-    readonly locales = LOCALES;
-    readonly currentLocale = computed(() => getLocale(this._lang()));
+    /** Every language the apps' interface speaks (the home page's languages card), not only the site's. */
+    readonly appLocales = LOCALES;
     readonly t = computed<Dict>(() => {
         const dict = this._dict();
         if (!dict) throw new Error('I18n dictionary accessed before the route resolved it.');
         return dict;
     });
 
+    /** «148 كتاباً»: `n` (a catalog count by default) with its noun in the right form (`counts` in the dictionary). */
+    count(key: CountKey, n: number = STATS[key]): string {
+        return countText(n, this.t().counts[key]);
+    }
+
+    /** Replaces `{books}`, `{mushafs}`… with the catalog counts and `{name}` with `values.name`. */
+    fill(text: string, values: Record<string, string | number> = {}): string {
+        return fill(text, this.t(), STATS, values);
+    }
+
     /**
      * Loads `lang`, then swaps text, direction and the document head together. Called by the route resolvers;
-     * `head` gives the title and description of a page whose text is not in the dictionary (a blog post).
+     * `head` gives the title and description of a page whose text is not in the dictionary (a blog post, a book).
      */
     async use(lang: Lang, page: Page = 'home', head?: (dict: Dict) => HeadText): Promise<Dict> {
         let dict = this.cache.get(lang);
@@ -69,39 +79,14 @@ export class I18nService {
         return dict;
     }
 
-    /** Remembers an explicit choice from the language picker; `/` sends returning visitors there. */
-    remember(lang: Lang) {
-        if (!this.isBrowser) return;
-        try {
-            localStorage.setItem(STORAGE_KEY, lang);
-        } catch {
-            /* private browsing */
-        }
-    }
-
-    /**
-     * Language for a visit to `/`, highest priority first: the saved manual choice, the browser's
-     * languages (see `detectLangFromUserAgent`), then Arabic. Always Arabic while prerendering.
-     */
-    detect(): Lang {
-        if (!this.isBrowser) return FALLBACK;
-        try {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (isLang(saved)) return saved;
-        } catch {
-            /* private browsing */
-        }
-        return detectLangFromUserAgent() ?? FALLBACK;
-    }
-
     private headText(dict: Dict, lang: Lang, page: Page): HeadText {
         if (page === 'privacy' || page === 'license') return { title: dict[page].metaTitle, description: dict[page].metaDescription };
         if (page === 'blog') return { title: dict.blog.metaTitle, description: dict.blog.metaDescription };
         if (page === 'notFound') return { title: dict.notFound.metaTitle, description: dict.notFound.text };
-        return { ...dict.meta, ld: homeLd(dict, lang) };
+        return { title: dict.meta.title, description: fill(dict.meta.description, dict, STATS), ld: homeLd(dict, lang) };
     }
 
-    private applyHead(lang: Lang, page: Page, { title, description, ld }: HeadText) {
+    private applyHead(lang: Lang, page: Page, { title, description, ld, image }: HeadText) {
         const html = this.document.documentElement;
         html.lang = lang;
         html.dir = RTL_LANGS.has(lang) ? 'rtl' : 'ltr';
@@ -111,6 +96,14 @@ export class I18nService {
         this.meta.updateTag({ property: 'og:title', content: title });
         this.meta.updateTag({ property: 'og:description', content: description });
         this.meta.updateTag({ property: 'og:locale', content: lang });
+        this.meta.updateTag({ property: 'og:image', content: image ?? `${SITE_URL}/og.jpg` });
+        if (image) {
+            this.meta.removeTag('property="og:image:width"');
+            this.meta.removeTag('property="og:image:height"');
+        } else {
+            this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+            this.meta.updateTag({ property: 'og:image:height', content: '630' });
+        }
 
         const head = this.document.head;
         head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], script[type="application/ld+json"]').forEach((el) => el.remove());
@@ -128,15 +121,18 @@ export class I18nService {
             head.appendChild(el);
         };
         link({ rel: 'canonical', href: `${SITE_URL}/${lang}/${path}` });
-        for (const l of LOCALES) link({ rel: 'alternate', hreflang: l.code, href: `${SITE_URL}/${l.code}/${path}` });
+        // Language links only between the languages the site is built in (SITE_LANGS), and only once there are two.
         // Arabic is the default language: `/`, `/privacy` and `/license` canonicalise to their Arabic page, so an
         // x-default pointing at them would point at a non-canonical address, which search engines ignore.
-        link({ rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/ar/${path}` });
+        if (SITE_LOCALES.length > 1) {
+            for (const l of SITE_LOCALES) link({ rel: 'alternate', hreflang: l.code, href: `${SITE_URL}/${l.code}/${path}` });
+            link({ rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/ar/${path}` });
+        }
 
         if (ld) {
             const script = this.document.createElement('script');
             script.type = 'application/ld+json';
-            // `<` escaped so post text can never close the script element.
+            // `<` escaped so catalog or post text can never close the script element.
             script.textContent = JSON.stringify(ld).replace(/</g, '\\u003c');
             head.appendChild(script);
         }

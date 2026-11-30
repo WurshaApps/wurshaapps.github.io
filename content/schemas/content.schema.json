@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://wursha.com/schemas/content.schema.json",
     "title": "Locale content",
-    "description": "All copy for one language of wursha.com. Every content/<lang>.json has this shape; en.json is the master (npm run check-content).",
+    "description": "All copy for one language of wursha.com. ar.json is the source; every site language (SITE_LANGS in src/app/i18n/locales.ts) has this shape (npm run check-content).",
     "type": "object",
     "additionalProperties": false,
     "required": [
@@ -10,14 +10,18 @@
         "meta",
         "brand",
         "nav",
+        "counts",
         "hero",
+        "sections",
+        "features",
+        "download",
         "editions",
-        "story",
         "library",
         "languages",
         "account",
         "downloads",
         "footer",
+        "catalogs",
         "privacy",
         "license",
         "blog",
@@ -29,6 +33,7 @@
             "minLength": 0
         },
         "meta": {
+            "description": "The home page head: <title> and meta description ({books}, {mushafs}… become catalog counts).",
             "type": "object",
             "additionalProperties": false,
             "required": [
@@ -44,30 +49,41 @@
                     "type": "string",
                     "minLength": 1
                 }
-            },
-            "description": "Page <title> and meta description (also Open Graph)."
+            }
         },
         "brand": {
+            "description": "Logo text: «ورشة».",
             "type": "string",
-            "minLength": 1,
-            "description": "Name in the header logo. \"Wursha\" (Latin) except Arabic-script pages."
+            "minLength": 1
         },
         "nav": {
+            "description": "Header, mobile menu and footer links; `skip` is the skip link, `menu`/`close` the mobile menu.",
             "type": "object",
             "additionalProperties": false,
             "required": [
-                "editions",
-                "features",
+                "label",
+                "home",
+                "mushafs",
                 "library",
+                "recitations",
+                "athkar",
+                "radio",
                 "blog",
-                "language"
+                "download",
+                "menu",
+                "close",
+                "skip"
             ],
             "properties": {
-                "editions": {
+                "label": {
                     "type": "string",
                     "minLength": 1
                 },
-                "features": {
+                "home": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "mushafs": {
                     "type": "string",
                     "minLength": 1
                 },
@@ -75,28 +91,105 @@
                     "type": "string",
                     "minLength": 1
                 },
+                "recitations": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "athkar": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "radio": {
+                    "type": "string",
+                    "minLength": 1
+                },
                 "blog": {
                     "type": "string",
-                    "minLength": 1,
-                    "description": "Header link to /<lang>/blog/ (also in the footer)."
+                    "minLength": 1
                 },
-                "language": {
+                "download": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "menu": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "close": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "skip": {
                     "type": "string",
                     "minLength": 1
                 }
-            },
-            "description": "Header links and the language-picker label."
+            }
+        },
+        "counts": {
+            "description": "Arabic counting forms of each catalog count (`{n}` is the number): one, two, few (3–10), many (11–99), hundred (100, 200…).",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "mushafs",
+                "riwayat",
+                "books",
+                "tartilReciters",
+                "tartilRecordings",
+                "verseReciters",
+                "verseRecordings",
+                "athkarChapters",
+                "athkar",
+                "stations",
+                "channels"
+            ],
+            "properties": {
+                "mushafs": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "riwayat": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "books": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "tartilReciters": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "tartilRecordings": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "verseReciters": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "verseRecordings": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "athkarChapters": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "athkar": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "stations": {
+                    "$ref": "#/$defs/countForms"
+                },
+                "channels": {
+                    "$ref": "#/$defs/countForms"
+                }
+            }
         },
         "hero": {
+            "description": "Tagline under the app name, subtitle, the primary download button per device (`download`), the platforms line (`more`, with {platforms}), image alt texts, the release announcement.",
             "type": "object",
             "additionalProperties": false,
             "required": [
                 "title",
                 "subtitle",
                 "cta",
-                "ctaSecondary",
-                "platforms",
+                "download",
+                "more",
                 "imageAlt",
+                "phoneAlt",
                 "news"
             ],
             "properties": {
@@ -112,15 +205,137 @@
                     "type": "string",
                     "minLength": 1
                 },
-                "ctaSecondary": {
-                    "type": "string",
-                    "minLength": 1
+                "download": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "any",
+                        "ios",
+                        "android",
+                        "mac",
+                        "windows",
+                        "linux"
+                    ],
+                    "properties": {
+                        "any": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "sub"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "sub": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "ios": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "sub"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "sub": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "android": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "sub"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "sub": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "mac": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "sub"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "sub": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "windows": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "sub"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "sub": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "linux": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "sub"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "sub": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        }
+                    }
                 },
-                "platforms": {
+                "more": {
                     "type": "string",
                     "minLength": 1
                 },
                 "imageAlt": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "phoneAlt": {
                     "type": "string",
                     "minLength": 1
                 },
@@ -131,34 +346,27 @@
                         "label",
                         "text"
                     ],
-                    "description": "Announcement above the headline, linking to the newest blog post. Update `text` when a release gets its post.",
                     "properties": {
                         "label": {
                             "type": "string",
-                            "minLength": 1,
-                            "description": "Badge, e.g. New"
+                            "minLength": 1
                         },
                         "text": {
                             "type": "string",
-                            "minLength": 1,
-                            "description": "One line on the release"
+                            "minLength": 1
                         }
                     }
                 }
-            },
-            "description": "First screen. `title` marks the gold phrase with *…*."
+            }
         },
-        "editions": {
+        "sections": {
+            "description": "«أقسام التطبيق»: one tile per part of the app, each leading to its catalog page.",
             "type": "object",
             "additionalProperties": false,
             "required": [
                 "title",
                 "subtitle",
-                "mainLabel",
-                "specialTitle",
-                "specialSubtitle",
-                "layoutsTitle",
-                "list"
+                "tiles"
             ],
             "properties": {
                 "title": {
@@ -169,22 +377,309 @@
                     "type": "string",
                     "minLength": 1
                 },
-                "mainLabel": {
+                "tiles": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "read",
+                        "listen",
+                        "memorize",
+                        "reflect",
+                        "athkar",
+                        "radio"
+                    ],
+                    "properties": {
+                        "read": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "text"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "listen": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "text"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "memorize": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "text"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "reflect": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "text"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "athkar": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "text"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "radio": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "title",
+                                "text"
+                            ],
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "text": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "features": {
+            "description": "«أبواب التطبيق»: four tabs; `shots` pick public/shots/ar/<id>.webp.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "title",
+                "subtitle",
+                "tabs"
+            ],
+            "properties": {
+                "title": {
                     "type": "string",
                     "minLength": 1
                 },
-                "specialTitle": {
+                "subtitle": {
                     "type": "string",
                     "minLength": 1
                 },
-                "specialSubtitle": {
+                "tabs": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                            "id",
+                            "label",
+                            "title",
+                            "lede",
+                            "points",
+                            "shots"
+                        ],
+                        "properties": {
+                            "id": {
+                                "enum": [
+                                    "read",
+                                    "listen",
+                                    "memorize",
+                                    "reflect",
+                                    "athkar",
+                                    "radio"
+                                ]
+                            },
+                            "label": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "title": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "lede": {
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "points": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "minItems": 1
+                            },
+                            "shots": {
+                                "type": "array",
+                                "items": {
+                                    "enum": [
+                                        "radio",
+                                        "tv",
+                                        "recite",
+                                        "meaning",
+                                        "tartil",
+                                        "memorize",
+                                        "night",
+                                        "tracks",
+                                        "athkar",
+                                        "share"
+                                    ]
+                                },
+                                "minItems": 1
+                            },
+                            "note": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "download": {
+            "description": "The download section: platform names and notes, and the specialized editions in one line ({apps}).",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "title",
+                "subtitle",
+                "platforms",
+                "notes",
+                "editions"
+            ],
+            "properties": {
+                "title": {
                     "type": "string",
                     "minLength": 1
                 },
-                "layoutsTitle": {
+                "subtitle": {
                     "type": "string",
                     "minLength": 1
                 },
+                "platforms": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "ios",
+                        "android",
+                        "mac",
+                        "windows",
+                        "linux"
+                    ],
+                    "properties": {
+                        "ios": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "android": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "mac": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "windows": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "linux": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "notes": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "mac",
+                        "windows",
+                        "linux"
+                    ],
+                    "properties": {
+                        "mac": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "windows": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "linux": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "editions": {
+                    "type": "string",
+                    "minLength": 1
+                }
+            }
+        },
+        "editions": {
+            "description": "Edition names (`apps.json` ids) and one line each; the main app's name is the home page headline.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "list"
+            ],
+            "properties": {
                 "list": {
                     "type": "object",
                     "additionalProperties": false,
@@ -288,139 +783,34 @@
                         }
                     }
                 }
-            },
-            "description": "\"Choose your Mushaf\" cards. `list` is keyed by the ids in apps.json."
-        },
-        "story": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-                "title",
-                "subtitle",
-                "screensNote",
-                "scenes"
-            ],
-            "properties": {
-                "title": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "subtitle": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "screensNote": {
-                    "type": "string",
-                    "minLength": 0
-                },
-                "scenes": {
-                    "type": "array",
-                    "minItems": 10,
-                    "items": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "required": [
-                            "id",
-                            "title",
-                            "subtitle",
-                            "items"
-                        ],
-                        "properties": {
-                            "id": {
-                                "enum": [
-                                    "radio",
-                                    "tv",
-                                    "recite",
-                                    "meaning",
-                                    "tartil",
-                                    "memorize",
-                                    "night",
-                                    "tracks",
-                                    "athkar",
-                                    "share"
-                                ]
-                            },
-                            "title": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Caption title; *…* marks the highlighted phrase."
-                            },
-                            "subtitle": {
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "items": {
-                                "type": "array",
-                                "minItems": 1,
-                                "items": {
-                                    "type": "string",
-                                    "minLength": 1
-                                }
-                            },
-                            "note": {
-                                "type": "string",
-                                "minLength": 1,
-                                "description": "Optional honest caveat under the bullets."
-                            }
-                        }
-                    },
-                    "maxItems": 10
-                }
-            },
-            "description": "Feature scenes: the v38 features (radio, tv, recite), then the App Store screenshot order. `screensNote` explains which UI language the screenshots show (empty in en/ar)."
+            }
         },
         "library": {
+            "description": "The library card on the home page.",
             "type": "object",
             "additionalProperties": false,
             "required": [
                 "title",
-                "subtitle",
-                "more",
-                "groups"
+                "text",
+                "all"
             ],
             "properties": {
                 "title": {
                     "type": "string",
                     "minLength": 1
                 },
-                "subtitle": {
+                "text": {
                     "type": "string",
                     "minLength": 1
                 },
-                "more": {
+                "all": {
                     "type": "string",
                     "minLength": 1
-                },
-                "groups": {
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "required": [
-                            "title",
-                            "items"
-                        ],
-                        "properties": {
-                            "title": {
-                                "type": "string",
-                                "minLength": 1
-                            },
-                            "items": {
-                                "type": "array",
-                                "minItems": 1,
-                                "items": {
-                                    "type": "string",
-                                    "minLength": 1
-                                }
-                            }
-                        }
-                    }
                 }
-            },
-            "description": "Four lists of book names; `more` ends each list."
+            }
         },
         "languages": {
+            "description": "The interface languages card on the home page (names from locales.ts).",
             "type": "object",
             "additionalProperties": false,
             "required": [
@@ -436,16 +826,15 @@
                     "type": "string",
                     "minLength": 1
                 }
-            },
-            "description": "Language section; the 14 names come from src/app/i18n/locales.ts."
+            }
         },
         "account": {
+            "description": "Optional account card on the home page: why to sign in (Google OAuth brand verification reads it); its privacy link reuses footer.privacy.",
             "type": "object",
             "additionalProperties": false,
             "required": [
                 "title",
-                "subtitle",
-                "delete"
+                "subtitle"
             ],
             "properties": {
                 "title": {
@@ -455,24 +844,18 @@
                 "subtitle": {
                     "type": "string",
                     "minLength": 1
-                },
-                "delete": {
-                    "type": "string",
-                    "minLength": 1,
-                    "description": "Link text to /delete-account"
                 }
-            },
-            "description": "Optional account section on the home page: why to sign in, with the privacy and delete-account links. The privacy link reuses footer.privacy."
+            }
         },
         "downloads": {
+            "description": "Store and installer labels, the blog's version label.",
             "type": "object",
             "additionalProperties": false,
             "required": [
                 "version",
                 "columns",
                 "links",
-                "winNote",
-                "desktopNote"
+                "winNote"
             ],
             "properties": {
                 "version": {
@@ -499,13 +882,11 @@
                         },
                         "linux": {
                             "type": "string",
-                            "minLength": 1,
-                            "description": "Title of the Flathub button"
+                            "minLength": 1
                         },
                         "ubuntu": {
                             "type": "string",
-                            "minLength": 1,
-                            "description": "Title of the .deb button"
+                            "minLength": 1
                         }
                     }
                 },
@@ -539,36 +920,30 @@
                         },
                         "linux": {
                             "type": "string",
-                            "minLength": 1,
-                            "description": "Small line of the .deb button («Download .deb»)"
+                            "minLength": 1
                         },
                         "flathub": {
                             "type": "string",
-                            "minLength": 1,
-                            "description": "Small line of the Flathub button"
+                            "minLength": 1
                         }
                     }
                 },
                 "winNote": {
                     "type": "string",
                     "minLength": 1
-                },
-                "desktopNote": {
-                    "type": "string",
-                    "pattern": "\\{app\\}",
-                    "description": "Under the store badges of each specialized edition: Mac, Windows and Linux users get the main app. `{app}` becomes the main app's name (editions.list.madina.name), linked to its row."
                 }
-            },
-            "description": "Download labels: store badge alt text (links.ios/android), the Mac/Windows/Linux buttons on the hero and the main app's row (links.mac/windows over columns.mac/windows, winNote as the Windows tooltip; links.flathub over columns.linux, links.linux over columns.ubuntu), desktopNote under the specialized editions' badges, and the blog's version label."
+            }
         },
         "footer": {
+            "description": "Footer: about line, rights, column titles, privacy and license links.",
             "type": "object",
             "additionalProperties": false,
             "required": [
                 "about",
                 "rights",
                 "privacy",
-                "license"
+                "license",
+                "columns"
             ],
             "properties": {
                 "about": {
@@ -581,16 +956,764 @@
                 },
                 "privacy": {
                     "type": "string",
-                    "minLength": 1,
-                    "description": "Footer link text to the privacy policy page"
+                    "minLength": 1
                 },
                 "license": {
                     "type": "string",
-                    "minLength": 1,
-                    "description": "Footer link text to the license page"
+                    "minLength": 1
+                },
+                "columns": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "download",
+                        "sections",
+                        "about"
+                    ],
+                    "properties": {
+                        "download": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "sections": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "about": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
                 }
-            },
-            "description": "About line, credits and data sources."
+            }
+        },
+        "catalogs": {
+            "description": "The catalog pages (specs/website-redesign.md §10): Mushafs, library and books, recitations, athkar, radio and TV.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "breadcrumb",
+                "search",
+                "all",
+                "noResults",
+                "getApp",
+                "getAppNote",
+                "mushafs",
+                "mushaf",
+                "library",
+                "book",
+                "recitations",
+                "athkar",
+                "radio"
+            ],
+            "properties": {
+                "breadcrumb": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "search": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "all": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "noResults": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "getApp": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "getAppNote": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "any",
+                        "ios",
+                        "android",
+                        "mac",
+                        "windows",
+                        "linux",
+                        "flathub"
+                    ],
+                    "properties": {
+                        "any": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "ios": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "android": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "mac": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "windows": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "linux": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "flathub": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "mushafs": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "metaTitle",
+                        "metaDescription",
+                        "title",
+                        "lede"
+                    ],
+                    "properties": {
+                        "metaTitle": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "metaDescription": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "title": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "lede": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "mushaf": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "riwaya",
+                        "facts",
+                        "previews",
+                        "previewAlt",
+                        "page",
+                        "features",
+                        "unavailable",
+                        "featureNames",
+                        "credits",
+                        "info",
+                        "related",
+                        "series",
+                        "coverAlt"
+                    ],
+                    "properties": {
+                        "riwaya": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "facts": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "pages",
+                                "lines",
+                                "size",
+                                "version"
+                            ],
+                            "properties": {
+                                "pages": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "lines": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "size": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "version": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "previews": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "previewAlt": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "page": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "features": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "unavailable": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "featureNames": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "words",
+                                "farsh",
+                                "lines",
+                                "info",
+                                "hamsh",
+                                "tajweed",
+                                "colors"
+                            ],
+                            "properties": {
+                                "words": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "text"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "text": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "farsh": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "text"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "text": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "lines": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "text"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "text": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "info": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "text"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "text": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "hamsh": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "text"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "text": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "tajweed": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "text"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "text": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "colors": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "text"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "text": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "credits": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "info": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "riwaya",
+                                "publisher",
+                                "year",
+                                "updated"
+                            ],
+                            "properties": {
+                                "riwaya": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "publisher": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "year": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "updated": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "related": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "series": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "coverAlt": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "library": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "metaTitle",
+                        "metaDescription",
+                        "title",
+                        "lede",
+                        "searchHint"
+                    ],
+                    "properties": {
+                        "metaTitle": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "metaDescription": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "title": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "lede": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "searchHint": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "book": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "facts",
+                        "sample",
+                        "about",
+                        "source",
+                        "tags",
+                        "where",
+                        "whereText",
+                        "related",
+                        "died",
+                        "coverAlt",
+                        "kb",
+                        "mb"
+                    ],
+                    "properties": {
+                        "facts": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "download",
+                                "coverage",
+                                "full",
+                                "language",
+                                "arabic",
+                                "rev"
+                            ],
+                            "properties": {
+                                "download": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "coverage": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "full": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "language": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "arabic": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "rev": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
+                        "sample": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "about": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "source": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "tags": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "where": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "whereText": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "related": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "died": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "coverAlt": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "kb": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "mb": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "recitations": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "metaTitle",
+                        "metaDescription",
+                        "title",
+                        "lede",
+                        "tartil",
+                        "verse",
+                        "verseLede",
+                        "verseMetaTitle",
+                        "verseMetaDescription",
+                        "searchHint",
+                        "kind",
+                        "otherRiwayat",
+                        "more",
+                        "wholeSurahs",
+                        "verseByVerse",
+                        "letter"
+                    ],
+                    "properties": {
+                        "metaTitle": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "metaDescription": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "title": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "lede": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "tartil": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "verse": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "verseLede": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "verseMetaTitle": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "verseMetaDescription": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "searchHint": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "kind": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "otherRiwayat": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "more": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "wholeSurahs": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "verseByVerse": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "letter": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "athkar": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "metaTitle",
+                        "metaDescription",
+                        "title",
+                        "lede",
+                        "daily",
+                        "all",
+                        "searchHint",
+                        "times",
+                        "next",
+                        "prev",
+                        "inApp",
+                        "chapterDescription"
+                    ],
+                    "properties": {
+                        "metaTitle": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "metaDescription": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "title": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "lede": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "daily": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "all": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "searchHint": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "times": {
+                            "$ref": "#/$defs/countForms"
+                        },
+                        "next": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "prev": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "inApp": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "chapterDescription": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "radio": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                        "metaTitle",
+                        "metaDescription",
+                        "title",
+                        "lede",
+                        "tv",
+                        "live",
+                        "kinds",
+                        "tvKinds",
+                        "countries",
+                        "inApp"
+                    ],
+                    "properties": {
+                        "metaTitle": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "metaDescription": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "title": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "lede": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "tv": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "live": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "kinds": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "tvKinds": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "countries": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "inApp": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                }
+            }
         },
         "privacy": {
             "description": "The privacy policy page, /<lang>/privacy/ (/privacy is the address in the app stores).",
@@ -601,6 +1724,7 @@
             "$ref": "#/$defs/legalPage"
         },
         "blog": {
+            "description": "The blog, /<lang>/blog/; posts are in content/blog.json.",
             "type": "object",
             "additionalProperties": false,
             "required": [
@@ -631,26 +1755,22 @@
                 },
                 "readMore": {
                     "type": "string",
-                    "minLength": 1,
-                    "description": "Link from a post in the list to the post"
+                    "minLength": 1
                 },
                 "all": {
                     "type": "string",
-                    "minLength": 1,
-                    "description": "Link from a post back to the list"
+                    "minLength": 1
                 },
                 "langNote": {
                     "type": "string",
-                    "minLength": 1,
-                    "description": "Shown on a post that has no text in this language, above the English text"
+                    "minLength": 1
                 }
-            },
-            "description": "The blog, /<lang>/blog/ and /<lang>/blog/<slug>/: page head, list heading and link labels. Posts are in content/blog.json."
+            }
         },
         "notFound": {
+            "description": "The 404 page (404.html).",
             "type": "object",
             "additionalProperties": false,
-            "description": "The page GitHub Pages shows for an unknown address (404.html)",
             "required": [
                 "metaTitle",
                 "title",
@@ -672,8 +1792,7 @@
                 },
                 "home": {
                     "type": "string",
-                    "minLength": 1,
-                    "description": "Link to the home page"
+                    "minLength": 1
                 }
             }
         }
@@ -746,6 +1865,40 @@
                             }
                         }
                     }
+                }
+            }
+        },
+        "countForms": {
+            "description": "A number with its noun in Arabic counting; `{n}` is the number.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "one",
+                "two",
+                "few",
+                "many",
+                "hundred"
+            ],
+            "properties": {
+                "one": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "two": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "few": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "many": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "hundred": {
+                    "type": "string",
+                    "minLength": 1
                 }
             }
         }

@@ -1,7 +1,8 @@
 # wursha.com Redesign — Proposal & Plan
 
-> **Status (2026-10-16):** Direction A built and shipped to `main` (14 prerendered languages). Open: native review of the
-> 12 translated locales (Pashto and Uzbek have no store listing to start from).
+> **Status (2026-11-30):** The 2026 redesign (W16–W21) replaces Direction A: Arabic only, the main app alone on the
+> home page, and prerendered catalog pages for the Mushafs, books, recitations, athkar and radio (§10). Open: the
+> other 13 languages, in the new shape.
 >
 > Companion to the app repo's `specs/appstore-overhaul.md` and `specs/playstore-overhaul.md`: the
 > website should tell **the same story, in the same look, with the same words** as the new store
@@ -83,6 +84,14 @@ What we already have and should reuse:
 | W13 | Edition rows, no tag line (2026-11-12) | The riwaya · series line under each edition's name is removed (and its `riwaya` / `series` fields); the name and its one-line description stay. This replaces W7's "Hafs riwaya labels stay" |
 | W14 | v38 features lead the story (2026-11-18) | The hero subtitle names live Quran radio and TV and the memorization test; the story opens with three scenes for them (`radio`, `tv`, `recite`) before the seven store scenes. Their screens are the v38 promo screens in Arabic UI only (`ar` set on every page); `recite` notes the three apps that have it (Quran Holder, Tajweed, Shamarly) |
 | W15 | Desktop downloads in the hero; v39 (2026-11-28) | The hero's store badges are followed by the main app's Mac and Windows buttons, drawn like the editions row's (`.desktop`), so every platform is one click from the top. The hero subtitle adds the v39 book reader and root search; the edition icons and favicon are the 2026 icons, and the main app's promo card is the v39 cover |
+| W16 | Arabic only (2026-11-30) | The site is Arabic only until the other languages are rewritten for the new pages: `SITE_LANGS = ['ar']`, no language picker, no `hreflang`. The old `/<lang>/…` addresses are `noindex` redirect pages to `/ar/…` that keep the old anchors (scripts/seo-files.mjs) |
+| W17 | The main app alone on the home page (2026-11-30) | The home page is about «حامل القرآن» only. The specialized editions are one line in the download section, each name linked to its store page; the editions rows, promo cards and store badges are gone |
+| W18 | 2026 design system (2026-11-30) | The app's 2026 look: Markazi Text, deep teal `--brand-deep` #0d484a with warm gold #dfa131, cream buttons on deep panels, the lattice pattern on deep panels only, pills with 44px tap targets; digits 0–9; no stars or crescents. Tokens are in `src/styles.scss` |
+| W19 | Home page order (2026-11-30) | Header · hero (name, tagline, one device-aware download button, the spread and a phone) · «أقسام التطبيق» tiles linking to the catalog pages · «أبواب التطبيق» tabs · download (five platforms and the editions line) · library, languages and account cards · footer |
+| W20 | Catalog pages (2026-11-30) | Every catalog the app reads gets a list page and, where an item has enough to say, a page per item, prerendered at build time from the catalogs for search engines (§10) |
+| W21 | Genuine Arabic copy (2026-11-30) | Copy is written in Arabic, not translated: no English idioms or slogans carried over (W5's hero line is dropped). Counts come from the catalogs through `{tokens}` with Arabic counting forms |
+| W22 | Footer and legal pages name no edition series (2026-11-30) | The footer says «تطبيقات المصاحف من إنتاج الورشة الرقمية للتطبيقات» and the privacy policy and license «تطبيقات المصاحف من الورشة الرقمية للتطبيقات», without «خير زاد»; the blog and the catalog keep the name |
+| W23 | Screens in 3D, and motion (2026-11-30) | Screenshots are clean captures of the current app; the site draws the iPhone in CSS with depth, glare, shadow and a floor reflection (`app-device`). The hero shows the spread as an open book in 3D with the tafsir phone turned towards it; each feature tab fans its screens in 3D, the chosen one in front. Both follow the pointer (`appTilt`). Sections rise into view (`appReveal`), covers turn on their spine on hover, the hero enters in steps. Everything stops with `prefers-reduced-motion` |
 
 ### 3.1 Principles
 
@@ -266,3 +275,45 @@ translation work.
 6. Brand on the site: lead with **Wursha**, **Quran Holder / Khair Zad**, or the editions themselves?
 7. Images: commit to the repo, or host elsewhere?
 8. Pashto and Uzbek: English screenshots, or Persian for Pashto?
+
+## 10. Catalog pages
+
+### 10.1 Routes
+
+| Address | Component | Shows |
+|---|---|---|
+| `/ar/mushafs/` | `catalogs/mushafs.component` | The main app's Mushafs by series, with a riwaya filter |
+| `/ar/mushafs/<key>/` | `catalogs/mushaf.component` | Cover, previews, facts (pages, lines, size, version), features, credits, other Mushafs of its riwaya and series |
+| `/ar/library/` | `catalogs/library.component` | Every book with its cover, a category filter and a search that ignores diacritics and hamza forms |
+| `/ar/library/<column>/` | `catalogs/book.component` | The book's metadata as the app shows it: author and death year, category, language, coverage, size, summary, sample, source, tags, related books |
+| `/ar/recitations/` | `catalogs/tartil.component` | Tartil reciters (whole surahs), with a riwaya filter and search |
+| `/ar/recitations/verse/` | `catalogs/verse-reciters.component` | Verse-by-verse reciters, with a riwaya filter and search |
+| `/ar/athkar/` | `catalogs/athkar.component` | The daily athkar first, then every chapter, with search |
+| `/ar/athkar/<id>/` | `catalogs/chapter.component` | A chapter's athkar with their repeat counts and sources, previous and next chapter |
+| `/ar/radio/` | `catalogs/radio.component` | TV channels, then radio stations by kind, with country |
+
+### 10.2 Data
+
+- `scripts/fetch-catalogs.mjs` (prebuild) reads data.wursha.com — `catalog.json` (the Madina edition's allowed layouts), `books.json`, `tartil.json` and `tartil-ar.json`, `verse-reciters.json`, `athkar.json`, `radio.json` and `tv.json` — and writes the Arabic fields the pages show to `content/catalogs/<name>.json`, plus `stats.json` with the counts.
+- Covers: the big cover (a Mushaf's `cover`, a book's `art.full`) everywhere, lists included; the small one is the app's thumbnail and the site doesn't keep it.
+- Withdrawn or disabled items are left out. A catalog that fails to fetch or fails its sanity check keeps its committed copy, so the build never loses pages.
+- `src/app/catalogs/data.ts` imports each file on demand, so a catalog's data loads only on its own pages.
+- The deploy workflow runs every night at 02:30 UTC as well as on push, so the pages follow the catalogs without a commit.
+
+### 10.3 Resolvers and prerender
+
+- Each route's resolver (`src/app/catalogs/resolvers.ts`) loads its catalog, sets the head through `I18nService.use` (title, description, canonical, Open Graph image, JSON-LD) and returns the component's `page` input (`withComponentInputBinding()`).
+- Item routes use a `canMatch` that accepts only items the catalog lists; anything else falls through to the 404 page.
+- `app.routes.server.ts` prerenders every list and item page for every language in `SITE_LANGS`, from the same JSON files.
+
+### 10.4 SEO
+
+- Every catalog page is in `sitemap.xml`, canonical to itself.
+- JSON-LD: a `BreadcrumbList` matching the visible breadcrumb, and an `ItemList` of the page's items; a Mushaf page adds a `Book` with its riwaya and publisher, a book page a `Book` with its author and language (`structured-data.ts`).
+- Item titles end with the app's name («… — حامل القرآن»); descriptions are cut to about 160 characters at a word boundary.
+
+### 10.5 What the pages don't do
+
+- Nothing plays: radio, TV and recitations are listed, with a line saying they play in the app and the download button.
+- No deep links: «اقرأه في حامل القرآن» opens the device's store, or the home page's download section until the device is known. Fine print under it (`catalogs.getAppNote`, by device) says where the link goes.
+- Covers and previews load from data.wursha.com; the site keeps no copy.

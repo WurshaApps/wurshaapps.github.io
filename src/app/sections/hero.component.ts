@@ -1,140 +1,150 @@
-import { Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { POSTS } from '../blog/posts';
 import { I18nService } from '../i18n/i18n.service';
-import { APPS, badge, shotSet, storeUrl } from '../shared/catalog';
+import { DEVICE_PLATFORMS, DeviceService, PLATFORM_ICONS, downloadUrl } from '../shared/download';
 import { HlComponent } from '../shared/hl.component';
+import { DeviceComponent } from '../shared/device.component';
+import { IconComponent } from '../shared/icon.component';
+import { TiltDirective } from '../shared/motion';
 
 /**
- * The main app leads: its icon and name are the page's headline (`editions.list.madina.name`), `hero.title`
- * is the tagline under it. Everything is centred over the two-page spread, which rises from the bottom
- * of the section and fades out.
+ * The main app's name is the page's headline, `hero.title` the line under it. One primary button: the visitor's
+ * store once the device is known (`DeviceService`), the download section before; the other platforms are one line
+ * under it. The Mushaf spread floats as an open book in 3D, with the tafsir screen on a phone turned towards it;
+ * both follow the pointer (`appTilt`) and enter with a short animation.
  */
 @Component({
     selector: 'app-hero',
-    imports: [HlComponent, RouterLink],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [HlComponent, RouterLink, IconComponent, DeviceComponent, TiltDirective],
     template: `
         @let t = i18n.t().hero;
-        <section id="top" class="dark">
-            <div class="wrap intro">
-                <a class="news" [routerLink]="['/', i18n.lang(), 'blog', latest.slug]">
-                    <span class="badge">{{ t.news.label }}</span>
-                    <span class="text">{{ t.news.text }}</span>
-                    <span class="arrow" aria-hidden="true">{{ i18n.dir() === 'rtl' ? '←' : '→' }}</span>
-                </a>
-                <div class="icon">
-                    <img [src]="'editions/' + main.id + '-icon.webp'" alt="" width="128" height="128" fetchpriority="high" />
-                </div>
-                <h1>{{ i18n.t().editions.list[main.id].name }}</h1>
-                <p class="tagline"><app-hl [text]="t.title" /></p>
-                <div class="divider" aria-hidden="true"><i></i></div>
-                <p class="sub">{{ t.subtitle }}</p>
-                <div class="stores">
-                    @for (p of storePlatforms; track p) {
-                        @if (storeUrl(main, p, i18n.lang()); as url) {
-                            <a [href]="url" rel="noopener">
-                                <img [src]="badge(p, i18n.lang())" [alt]="i18n.t().downloads.links[p]" height="56" />
+        @let lang = i18n.lang();
+        <section id="top" class="on-deep lattice">
+            <div class="wrap grid">
+                <div class="text">
+                    <a class="news" [routerLink]="['/', lang, 'blog', latest.slug]">
+                        <span class="badge">{{ t.news.label }}</span>
+                        <span>{{ t.news.text }}</span>
+                    </a>
+                    <h1>{{ i18n.t().editions.list.madina.name }}</h1>
+                    <p class="tagline"><app-hl [text]="t.title" /></p>
+                    <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+                    <p class="sub">{{ i18n.fill(t.subtitle) }}</p>
+                    <div class="actions">
+                        @let d = primary();
+                        @if (d.url) {
+                            <a class="primary" [href]="d.url" rel="noopener">
+                                <app-icon [name]="d.icon" [size]="26" />
+                                <span class="label"><b>{{ d.title }}</b><small>{{ d.sub }}</small></span>
+                            </a>
+                        } @else {
+                            <a class="primary" [routerLink]="[]" fragment="download">
+                                <app-icon name="download" [size]="26" [stroke]="2" />
+                                <span class="label"><b>{{ d.title }}</b><small>{{ d.sub }}</small></span>
                             </a>
                         }
-                    }
-                    <!-- Mac, Windows and Linux: the main app's installers, drawn to match the store badges (as on its editions row). -->
-                    @let d = i18n.t().downloads;
-                    @if (main.urls.mac; as url) {
-                        <a class="desktop" [href]="url" rel="noopener">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V15H4zM6 6v7h12V6zM2 16.5h20v.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" /></svg>
-                            <span><small>{{ d.links.mac }}</small>{{ d.columns.mac }}</span>
-                        </a>
-                    }
-                    @if (main.urls.windows; as url) {
-                        <a class="desktop" [href]="url" rel="noopener" [title]="d.winNote">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v6.9L3 18.4zM11.4 12.5H21V21l-9.6-1.4z" /></svg>
-                            <span><small>{{ d.links.windows }}</small>{{ d.columns.windows }}</span>
-                        </a>
-                    }
-                    <!-- Linux: Flathub once listed, then the .deb for Ubuntu (Wursha_QuranHolder specs/linux-desktop.md §6.2). -->
-                    @if (main.urls.flathub; as url) {
-                        <a class="desktop" [href]="url" rel="noopener">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 14H5L4 7zm2 0h6V6a3 3 0 0 0-6 0z" /></svg>
-                            <span><small>{{ d.links.flathub }}</small>{{ d.columns.linux }}</span>
-                        </a>
-                    }
-                    @if (main.urls.linux; as url) {
-                        <a class="desktop" [href]="url" rel="noopener">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11zm0 2.2 6.6 3.3L12 10.8 5.4 7.5zM5 9.1l6 3v7.6l-6-3zm8 10.6v-7.6l6-3v7.6z" /></svg>
-                            <span><small>{{ d.links.linux }}</small>{{ d.columns.ubuntu }}</span>
-                        </a>
-                    }
+                        <a class="more" [routerLink]="[]" fragment="download">{{ more() }}</a>
+                    </div>
                 </div>
-                <p class="platforms">{{ t.platforms }}</p>
-                <a class="btn btn--ghost choose" [routerLink]="[]" fragment="editions">{{ t.ctaSecondary }}</a>
-            </div>
-            <div class="wrap stage">
-                <img
-                    class="spread"
-                    [src]="'shots/' + set() + '/spread.webp'"
-                    [attr.srcset]="'shots/' + set() + '/spread-800.webp 800w, shots/' + set() + '/spread.webp 1400w'"
-                    sizes="(max-width: 1000px) 92vw, 940px"
-                    [alt]="t.imageAlt"
-                    width="1400"
-                    height="1114"
-                    fetchpriority="high" />
+                <div class="art" appTilt>
+                    <span class="glow" aria-hidden="true"></span>
+                    <div class="book">
+                        <div class="spread">
+                            <img
+                                src="shots/ar/spread.webp"
+                                srcset="shots/ar/spread-800.webp 800w, shots/ar/spread.webp 1400w"
+                                sizes="(max-width: 900px) 92vw, 680px"
+                                [alt]="t.imageAlt"
+                                width="1400"
+                                height="1000"
+                                fetchpriority="high" />
+                            <span class="fold" aria-hidden="true"></span>
+                            <span class="shine" aria-hidden="true"></span>
+                        </div>
+                        <div class="spread-reflection" aria-hidden="true"><img src="shots/ar/spread-800.webp" alt="" width="800" height="572" /></div>
+                    </div>
+                    <app-device class="phone" src="shots/ar/meaning.webp" shot="meaning" [alt]="t.phoneAlt" [reflect]="false" />
+                </div>
             </div>
         </section>
     `,
     styles: `
-        section { position: relative; overflow: hidden; padding-top: clamp(40px, 6vw, 80px); background: var(--dark-panel); color: #fff; }
-        /* A soft gold glow behind the icon and name. */
-        section::before { content: ''; position: absolute; inset-inline: 0; top: 0; height: 640px; background: radial-gradient(42% 60% at 50% 22%, rgb(217 174 95 / 0.16), transparent 70%); pointer-events: none; }
-        .intro { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        section { overflow: hidden; }
+        .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: end; padding-top: clamp(40px, 6vw, 72px); }
+        .text { display: flex; flex-direction: column; gap: 20px; padding-bottom: clamp(40px, 6vw, 88px); }
+        .news { align-self: flex-start; display: flex; align-items: center; gap: 10px; max-width: 100%; padding-block: 6px; padding-inline: 8px 16px; border-radius: 999px; background: rgb(246 241 228 / 0.1); color: var(--cream); font-size: 17px; line-height: 1.35; text-decoration: none; }
+        .news:hover { background: rgb(246 241 228 / 0.16); color: var(--cream); }
+        .badge { flex: none; padding: 2px 12px; border-radius: 999px; background: var(--gold); color: var(--on-gold); font-weight: 700; }
+        h1 { font-size: clamp(56px, 8vw, 84px); line-height: 1; }
+        .tagline { font-size: clamp(26px, 3vw, 34px); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+        .rule { display: flex; align-items: center; gap: 10px; }
+        .rule i { width: 72px; height: 1px; background: linear-gradient(to left, var(--gold), transparent); }
+        .rule i:last-child { background: linear-gradient(to right, var(--gold), transparent); }
+        .rule b { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+        .sub { max-width: 460px; color: var(--cream-muted); font-size: clamp(19px, 2vw, 22px); line-height: 1.6; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 8px; }
+        .primary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 28px; border-radius: 999px; background: var(--cream); color: var(--brand-deep); text-decoration: none; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
+        .primary:hover { background: #fff; color: var(--brand-deep); }
+        .label { display: flex; flex-direction: column; line-height: 1.15; }
+        .label b { font-size: 22px; }
+        .label small { color: var(--ink-muted); font-size: 15px; }
+        .more { display: flex; align-items: center; min-height: 44px; color: var(--cream); font-size: 19px; text-underline-offset: 6px; }
+        .more:hover { color: #fff; }
 
-        .news { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-bottom: clamp(32px, 4vw, 48px); padding-block: 6px; padding-inline: 6px 16px; border-radius: 20px; background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(217 174 95 / 0.55); color: #fff; font-size: 15px; line-height: 1.45; text-align: start; text-decoration: none; transition: background 0.15s; }
-        .news:hover { background: rgb(255 255 255 / 0.14); }
-        .badge { flex: none; padding: 3px 12px; border-radius: 999px; background: var(--gold); color: #1b1407; font-weight: 700; font-size: 13.5px; }
-        .text { min-width: 0; }
-        .arrow { flex: none; color: var(--gold); font-weight: 700; }
+        /* Entrance: the text lines rise one after another, the book settles onto its tilt, the phone slides in. */
+        .text > * { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        .text > :nth-child(2) { animation-delay: 0.08s; }
+        .text > :nth-child(3) { animation-delay: 0.16s; }
+        .text > :nth-child(4) { animation-delay: 0.22s; }
+        .text > :nth-child(5) { animation-delay: 0.28s; }
+        .text > :nth-child(6) { animation-delay: 0.36s; }
+        .primary { position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
+        .primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgb(0 0 0 / 0.32); }
+        .primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.7) 50%, transparent 65%) no-repeat; background-size: 200% 100%; animation: sheen 3.2s ease-in-out 1.4s infinite; pointer-events: none; }
 
-        .icon { padding: 6px; border-radius: 34px; background: linear-gradient(145deg, rgb(217 174 95 / 0.9), rgb(217 174 95 / 0.25)); box-shadow: 0 18px 48px rgb(0 0 0 / 0.4); }
-        .icon img { display: block; width: clamp(96px, 10vw, 128px); height: auto; aspect-ratio: 1; border-radius: 28px; }
+        .art { --tilt-x: 0; --tilt-y: 0; position: relative; min-width: 0; padding-block: 24px 72px; perspective: 1600px; }
+        .glow { position: absolute; inset: 0 -10% 10%; background: radial-gradient(closest-side, rgb(223 161 49 / 0.32), rgb(31 122 124 / 0.18) 55%, transparent); filter: blur(20px); pointer-events: none; }
+        .book { position: relative; transform-style: preserve-3d; transform: rotateX(calc(16deg - var(--tilt-y) * 6deg)) rotateY(calc(-12deg + var(--tilt-x) * 8deg)) rotateZ(1.5deg); transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); animation: book-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both; }
+        .spread { position: relative; padding: 10px; border-radius: 10px; background: linear-gradient(180deg, #fffdf6, #efe7d2); box-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 30px 60px -12px rgb(0 0 0 / 0.55), 0 60px 90px -30px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.1); }
+        .spread img { width: 100%; border-radius: 4px; }
+        /* The gutter where the two pages meet, and light across the paper. */
+        .fold { position: absolute; top: 10px; bottom: 10px; left: 50%; width: 9%; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgb(60 40 10 / 0.16) 45%, rgb(60 40 10 / 0.26) 50%, rgb(60 40 10 / 0.16) 55%, transparent); pointer-events: none; }
+        .shine { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.28) 47%, transparent 58%); background-size: 260% 100%; background-position: calc(70% - var(--tilt-x) * 30%) 0; mix-blend-mode: soft-light; transition: background-position 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); pointer-events: none; }
+        .spread-reflection { position: absolute; top: 100%; left: 10px; right: 10px; height: 38%; margin-top: 6px; overflow: hidden; opacity: 0.18; transform: scaleY(-1); transform-origin: top; -webkit-mask-image: linear-gradient(to top, #000, transparent 80%); mask-image: linear-gradient(to top, #000, transparent 80%); filter: blur(1.5px); }
+        .spread-reflection img { width: 100%; transform: translateY(calc(-100% + 100cqh)); }
+        .spread-reflection { container-type: size; }
+        .phone { position: absolute; inset-inline-end: -8px; bottom: 28px; width: clamp(130px, 15vw, 190px); --ry: 22deg; --rx: 4deg; --rz: -3deg; animation: phone-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both, float 6s ease-in-out 1.6s infinite; }
+        @keyframes book-in { from { opacity: 0; transform: rotateX(40deg) rotateY(-20deg) translateY(60px) scale(0.92); } }
+        @keyframes phone-in { from { opacity: 0; translate: -40px 60px; } }
 
-        h1 { margin-top: 22px; font-size: clamp(48px, 7.4vw, 92px); line-height: 1.1; }
-        .tagline { max-width: 30ch; margin-top: 14px; font-size: clamp(24px, 3vw, 36px); font-weight: 600; line-height: var(--heading-leading); text-wrap: balance; }
-
-        .divider { display: flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--gold); }
-        .divider::before, .divider::after { content: ''; width: 56px; height: 1px; background: currentColor; opacity: 0.7; }
-        .divider i { width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); }
-
-        .sub { max-width: 52ch; margin-top: 22px; color: var(--on-dark-soft); font-size: 1.12em; }
-        /* Official store badges, shown as given: same height, no recolouring. */
-        .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 34px; }
-        .stores a { display: block; border-radius: 10px; transition: transform 0.15s, filter 0.15s; }
-        .stores a:hover { transform: translateY(-2px); filter: drop-shadow(0 8px 18px rgb(0 0 0 / 0.35)); }
-        .stores img { display: block; width: auto; height: 56px; }
-        .stores .desktop { display: flex; align-items: center; gap: 10px; height: 56px; padding-inline: 14px 18px; border: 1px solid #a6a6a6; border-radius: 10px; background: #000; color: #fff; text-decoration: none; }
-        .desktop svg { flex: none; width: 30px; height: 30px; fill: currentColor; }
-        .desktop span { display: flex; flex-direction: column; font-size: 22px; font-weight: 600; line-height: 1.05; white-space: nowrap; text-align: start; }
-        .desktop small { font-size: 12px; font-weight: 400; letter-spacing: 0.02em; }
-        .platforms { margin-top: 18px; color: var(--on-dark-soft); font-size: 14px; }
-        .choose { margin-top: 26px; }
-
-        /* The spread rises from the bottom edge and fades into it. */
-        .stage { position: relative; display: flex; justify-content: center; margin-top: clamp(40px, 6vw, 72px); height: clamp(220px, 40vw, 460px); overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
-        .spread { width: min(100%, 940px); height: auto; align-self: flex-start; border-radius: 8px 8px 0 0; box-shadow: 0 -10px 60px rgb(0 0 0 / 0.35); }
-
-        @media (max-width: 560px) {
-            .news { font-size: 14px; }
-            .stores img, .stores .desktop { height: 48px; }
-            .desktop span { font-size: 19px; }
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+            .text { padding-bottom: 24px; }
+            .art { padding-block: 8px 48px; }
+            .phone { inset-inline-end: 4px; bottom: 4px; width: 30vw; }
         }
-        @media (prefers-reduced-motion: reduce) { .news, .stores a { transition: none; } }
     `,
 })
 export class HeroComponent {
     readonly i18n = inject(I18nService);
-    readonly set = computed(() => shotSet(this.i18n.dir()));
+    private readonly device = inject(DeviceService);
     /** The announcement (`hero.news`) links to the newest post. */
     readonly latest = POSTS[0];
-    readonly main = APPS[0];
-    readonly storePlatforms = ['ios', 'android'] as const;
-    readonly storeUrl = storeUrl;
-    readonly badge = badge;
+
+    readonly primary = computed(() => {
+        const t = this.i18n.t().hero.download;
+        const platform = this.device.platform();
+        const url = platform ? downloadUrl(platform, this.i18n.lang()) : undefined;
+        return platform && url ? { ...t[platform], url, icon: PLATFORM_ICONS[platform] } : { ...t.any, url: undefined, icon: PLATFORM_ICONS.ios };
+    });
+
+    /** «ومتوفر لأندرويد وماك وويندوز ولينكس»: every platform but the visitor's. */
+    readonly more = computed(() => {
+        const t = this.i18n.t();
+        const platform = this.device.platform();
+        const names = DEVICE_PLATFORMS.filter((p) => p !== platform).map((p) => t.download.platforms[p]);
+        return this.i18n.fill(t.hero.more, { platforms: names.join(' و') });
+    });
 }
