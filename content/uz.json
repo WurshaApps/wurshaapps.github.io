@@ -356,5 +356,11 @@
         "readMore": "Batafsil",
         "all": "Barcha yozuvlar",
         "langNote": "Bu yozuv ingliz tilida."
+    },
+    "notFound": {
+        "metaTitle": "Sahifa topilmadi — Wursha",
+        "title": "Sahifa topilmadi",
+        "text": "Bu sahifa mavjud emas yoki ko‘chirilgan. Ilovalar va ular haqidagi hamma narsa bosh sahifada.",
+        "home": "Bosh sahifaga o‘tish"
     }
 }

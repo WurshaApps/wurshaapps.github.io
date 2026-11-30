@@ -356,5 +356,11 @@
         "readMore": "Weiterlesen",
         "all": "Alle Beiträge",
         "langNote": "Dieser Beitrag ist auf Englisch."
+    },
+    "notFound": {
+        "metaTitle": "Seite nicht gefunden — Wursha",
+        "title": "Seite nicht gefunden",
+        "text": "Diese Seite gibt es nicht oder sie wurde verschoben. Die Apps und alles über sie finden Sie auf der Startseite.",
+        "home": "Zur Startseite"
     }
 }

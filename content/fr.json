@@ -356,5 +356,11 @@
         "readMore": "Lire la suite",
         "all": "Tous les articles",
         "langNote": "Cet article est en anglais."
+    },
+    "notFound": {
+        "metaTitle": "Page introuvable — Wursha",
+        "title": "Page introuvable",
+        "text": "Cette page n'existe pas ou a été déplacée. Les applications et tout ce qui les concerne sont sur la page d'accueil.",
+        "home": "Aller à l'accueil"
     }
 }

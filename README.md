@@ -30,6 +30,15 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
   `src/app/shared/catalog.ts`), read in App Store Connect (App Analytics → Campaigns) and Play Console
   (acquisition by UTM). Desktop downloads: the Mac/Windows links go through `data.wursha.com/dl/`, whose logs count each download per day and country (wursha-data `npm run stats:downloads`); GitHub's all-time counts are `npm run download-counts`. Page visits go
   to a cookieless Cloudflare Web Analytics counter, switched on by the `token` in `src/index.html`'s last script.
+- Search engines: after `ng build`, `scripts/seo-files.mjs` (`postbuild`) writes `sitemap.xml` (every page whose
+  canonical link is its own address, with its `hreflang` alternates), `robots.txt` (allows all, names the sitemap) and
+  `404.html`. Submit `https://wursha.com/sitemap.xml` in Search Console once; it updates itself with each build.
+- Each page head carries schema.org JSON-LD (`src/app/i18n/structured-data.ts`, written by `I18nService`): the home
+  pages an `Organization`, the `WebSite` and one `MobileApplication` per edition with its store links; a blog post a
+  `BlogPosting`. Only facts the page shows: never add ratings or review counts the page doesn't display.
+- `404.html` is the prerendered `/404` route (`src/app/not-found/`), text in the `notFound` block. GitHub Pages serves
+  it, with status 404, for any unknown address; it shows in the address's language (`/en/…` is English, Arabic
+  otherwise), carries `noindex` and no canonical link.
 - All copy lives in `content/` — see `content/README.md`. Design and copy rules: `specs/website-redesign.md`.
 
 ## Commands
@@ -37,7 +46,7 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
 | Command                 | Does                                                                     |
 | ----------------------- | ------------------------------------------------------------------------ |
 | `npm start`             | Dev server at http://localhost:4200 (server-renders the requested page)  |
-| `npm run build`         | Checks content, then builds and prerenders every page into `dist/wdc/browser` |
+| `npm run build`         | Checks content, builds and prerenders every page into `dist/wdc/browser`, then writes `sitemap.xml`, `robots.txt` and `404.html` |
 | `npm run check-content` | Compares every `content/<lang>.json` with `en.json`                      |
 | `npm run update-links`  | Pulls the newest Mac/Windows/Linux (.deb) download links into `content/apps.json` (through `data.wursha.com/dl/`, which counts each download) |
 | `npm run update-layouts` | Pulls each edition's Mushafs from the apps' layout catalog into `content/layouts.json` |

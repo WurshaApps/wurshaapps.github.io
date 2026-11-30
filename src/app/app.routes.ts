@@ -2,7 +2,8 @@ import { inject } from '@angular/core';
 import type { ActivatedRouteSnapshot, CanMatchFn, ResolveFn, Routes, UrlSegment } from '@angular/router';
 import { HomeComponent } from './home/home.component';
 import { LegalPageComponent } from './legal/legal-page.component';
-import { I18nService } from './i18n/i18n.service';
+import { NotFoundComponent } from './not-found/not-found.component';
+import { I18nService, SITE_URL } from './i18n/i18n.service';
 import { isLang, type Lang } from './i18n/locales';
 import type { Dict } from './i18n/translations';
 
@@ -18,17 +19,22 @@ const legalDict =
     (page: 'privacy' | 'license'): ResolveFn<Dict> =>
     (route: ActivatedRouteSnapshot) =>
         inject(I18nService).use((route.paramMap.get('lang') as Lang | null) ?? 'ar', page);
+const notFoundDict: ResolveFn<Dict> = (_route, state) => {
+    const segment = state.url.split(/[/?#]/)[1];
+    return inject(I18nService).use(isLang(segment) ? segment : 'ar', 'notFound');
+};
 const blogDict: ResolveFn<Dict> = (route: ActivatedRouteSnapshot) =>
     inject(I18nService).use(route.paramMap.get('lang') as Lang, 'blog');
 const postDict: ResolveFn<Dict> = async (route: ActivatedRouteSnapshot) => {
     const i18n = inject(I18nService); // before the await, while still in the injection context
-    const { findPost, postText } = await import('./blog/posts');
+    const [{ findPost, postText }, { postLd }] = await Promise.all([import('./blog/posts'), import('./i18n/structured-data')]);
     const lang = route.paramMap.get('lang') as Lang;
     const post = findPost(route.paramMap.get('slug'))!;
-    const { text } = postText(post, lang);
+    const { text, lang: textLang } = postText(post, lang);
     return i18n.use(lang, `blog/${post.slug}`, (dict) => ({
         title: `${text.title} — ${dict.brand}`,
         description: text.summary,
+        ld: postLd(dict, post, text, textLang, `${SITE_URL}/${lang}/blog/${post.slug}/`),
     }));
 };
 
@@ -53,5 +59,9 @@ export const routes: Routes = [
         loadComponent: () => import('./blog/post.component').then((m) => m.PostComponent),
         resolve: { dict: postDict },
     },
-    { path: '**', redirectTo: '' },
+    // `404` is prerendered to `404.html` (scripts/seo-files.mjs moves it), which GitHub Pages serves for every
+    // unknown address; `**` shows the same page when the app is already running. Its language comes from the
+    // address (`/en/old-page` is English), Arabic when it has none.
+    { path: '404', component: NotFoundComponent, resolve: { dict: notFoundDict } },
+    { path: '**', component: NotFoundComponent, resolve: { dict: notFoundDict } },
 ];

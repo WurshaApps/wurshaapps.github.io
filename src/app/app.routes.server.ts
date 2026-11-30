@@ -17,5 +17,6 @@ export const serverRoutes: ServerRoute[] = [
         renderMode: RenderMode.Prerender,
         getPrerenderParams: async () => LOCALES.flatMap((l) => POSTS.map((p) => ({ lang: l.code, slug: p.slug }))),
     },
+    { path: '404', renderMode: RenderMode.Prerender },
     { path: '**', renderMode: RenderMode.Client },
 ];

@@ -97,6 +97,8 @@ export interface Dict {
         /** Shown on a post that has no text in this language, above the English text. */
         langNote: string;
     };
+    /** The page GitHub Pages serves for an unknown address (`404.html`). */
+    notFound: { metaTitle: string; title: string; text: string; home: string };
 }
 
 /**
