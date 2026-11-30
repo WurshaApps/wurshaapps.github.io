@@ -256,7 +256,8 @@
             "windows": "Windows 10 dan yang lebih baru",
             "linux": "Untuk Ubuntu dan turunannya"
         },
-        "editions": "Ingin satu mushaf tertentu saja? Ada aplikasi terpisah untuk Android dan iPhone: {apps}. Semua mushafnya juga ada di Quran Holder."
+        "editions": "Ingin satu mushaf tertentu saja? Ada aplikasi terpisah untuk Android dan iPhone: {apps}. Semua mushafnya juga ada di Quran Holder.",
+        "qr": "Pindai dengan kamera ponsel untuk mengunduh aplikasi"
     },
     "editions": {
         "list": {

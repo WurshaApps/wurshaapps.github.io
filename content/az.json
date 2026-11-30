@@ -256,7 +256,8 @@
             "windows": "Windows 10 və daha yeni",
             "linux": "Ubuntu və onun əsasında qurulan sistemlər üçün"
         },
-        "editions": "Müəyyən bir Mushaf istəyənlər üçün Android və iPhone-da ayrıca tətbiqlər də var: {apps}. Onların bütün Mushafları Quran Hafizində də var."
+        "editions": "Müəyyən bir Mushaf istəyənlər üçün Android və iPhone-da ayrıca tətbiqlər də var: {apps}. Onların bütün Mushafları Quran Hafizində də var.",
+        "qr": "Tətbiqi yükləmək üçün telefonunuzun kamerası ilə skan edin"
     },
     "editions": {
         "list": {

@@ -256,7 +256,8 @@
             "windows": "Windows 10 and later",
             "linux": "For Ubuntu and distributions based on it"
         },
-        "editions": "If you want one particular Mushaf, there are separate apps for Android and iPhone: {apps}. All their Mushafs are also in Quran Holder."
+        "editions": "If you want one particular Mushaf, there are separate apps for Android and iPhone: {apps}. All their Mushafs are also in Quran Holder.",
+        "qr": "Scan with your phone's camera to get the app"
     },
     "editions": {
         "list": {

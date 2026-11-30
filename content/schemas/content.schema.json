@@ -604,7 +604,8 @@
                 "subtitle",
                 "platforms",
                 "notes",
-                "editions"
+                "editions",
+                "qr"
             ],
             "properties": {
                 "title": {
@@ -672,6 +673,10 @@
                     }
                 },
                 "editions": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "qr": {
                     "type": "string",
                     "minLength": 1
                 }

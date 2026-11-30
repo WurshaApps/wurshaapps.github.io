@@ -17,7 +17,8 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
 
 /**
  * «تنزيل حامل القرآن»: the main app for every platform, then the specialized editions in one line (the front page
- * is about the main app only; specs/website-redesign.md §2).
+ * is about the main app only; specs/website-redesign.md §2). On wider screens a QR code of wursha.com/madina (which
+ * opens Google Play or the App Store by device; public/madina/) sits beside the heading, for scanning with a phone.
  */
 @Component({
     selector: 'app-download',
@@ -32,6 +33,10 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
                     <h2 id="download-title">{{ t.download.title }}</h2>
                     <p>{{ t.download.subtitle }}</p>
                 </div>
+                <figure class="qr">
+                    <img src="qr/madina.svg" alt="wursha.com/madina" width="104" height="104" loading="lazy" />
+                    <figcaption>{{ t.download.qr }}</figcaption>
+                </figure>
             </div>
             <div class="grid">
                 @for (p of platforms; track p; let i = $index) {
@@ -52,6 +57,9 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
         .block { display: flex; flex-direction: column; gap: 28px; padding-block: 64px 24px; }
         .head { display: flex; align-items: center; gap: 20px; }
         .head img { flex-shrink: 0; width: 80px; height: 80px; border-radius: 20px; box-shadow: 0 8px 20px rgb(13 72 74 / 0.25); }
+        .qr { display: flex; flex-shrink: 0; align-items: center; gap: 14px; max-width: 300px; margin: 0 0 0 0; margin-inline-start: auto; padding: 12px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-card); }
+        .qr img { flex-shrink: 0; width: 104px; height: 104px; padding: 8px; border-radius: 10px; background: #fff; }
+        .qr figcaption { color: var(--ink-muted); font-size: 16px; line-height: 1.4; }
         .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
         .target { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 150px; padding: 22px 18px; text-align: center; }
         .ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--brand-soft); color: var(--on-brand-soft); }
@@ -59,6 +67,8 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
         .target .muted { font-size: 16px; line-height: 1.3; }
         .editions { padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 18px; }
         @media (max-width: 960px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+        /* Phones open the store from the cards; there is nothing to scan with. */
+        @media (max-width: 760px) { .qr { display: none; } }
         @media (max-width: 560px) {
             .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .head img { width: 64px; height: 64px; border-radius: 16px; }

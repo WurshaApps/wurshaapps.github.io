@@ -256,7 +256,8 @@
             "windows": "Windows 10 ve üzeri",
             "linux": "Ubuntu ve ona dayalı dağıtımlar için"
         },
-        "editions": "Belirli bir Mushafı isteyenler için Android ve iPhone'da ayrı uygulamalar da var: {apps}. Bunların tüm Mushafları Kur'an Hafızı'nda da bulunur."
+        "editions": "Belirli bir Mushafı isteyenler için Android ve iPhone'da ayrı uygulamalar da var: {apps}. Bunların tüm Mushafları Kur'an Hafızı'nda da bulunur.",
+        "qr": "Uygulamayı indirmek için telefonunuzun kamerasıyla tarayın"
     },
     "editions": {
         "list": {
