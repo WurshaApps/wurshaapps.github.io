@@ -1011,7 +1011,6 @@
                 "all",
                 "noResults",
                 "getApp",
-                "getAppNote",
                 "mushafs",
                 "mushaf",
                 "library",
@@ -1040,49 +1039,6 @@
                 "getApp": {
                     "type": "string",
                     "minLength": 1
-                },
-                "getAppNote": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "required": [
-                        "any",
-                        "ios",
-                        "android",
-                        "mac",
-                        "windows",
-                        "linux",
-                        "flathub"
-                    ],
-                    "properties": {
-                        "any": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "ios": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "android": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "mac": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "windows": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "linux": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "flathub": {
-                            "type": "string",
-                            "minLength": 1
-                        }
-                    }
                 },
                 "mushafs": {
                     "type": "object",

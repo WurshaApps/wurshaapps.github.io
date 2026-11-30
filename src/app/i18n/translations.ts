@@ -130,8 +130,6 @@ export interface Dict {
         all: string;
         noResults: string;
         getApp: string;
-        /** The fine print under «اقرأه في حامل القرآن»: where the link goes on this device. */
-        getAppNote: Record<'any' | 'ios' | 'android' | 'mac' | 'windows' | 'linux' | 'flathub', string>;
         /** `other`: the series of the Mushafs that belong to none. */
         mushafs: ListPage & { other: string };
         mushaf: {

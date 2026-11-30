@@ -338,15 +338,6 @@
         "all": "Barchasi",
         "noResults": "«{q}» boʻyicha natija yoʻq.",
         "getApp": "Hamil Al-Quran ilovasida oʻqing",
-        "getAppNote": {
-            "any": "Qurilmangizni tanlashingiz uchun bosh sahifadagi yuklab olish boʻlimiga oʻtadi.",
-            "ios": "Bepul yuklab olishingiz uchun Hamil Al-Quran ilovasining App Store sahifasini ochadi.",
-            "android": "Bepul yuklab olishingiz uchun Hamil Al-Quran ilovasining Google Play sahifasini ochadi.",
-            "mac": "Hamil Al-Quran ilovasining Mac uchun oʻrnatish faylini (.dmg) bepul yuklab oladi.",
-            "windows": "Hamil Al-Quran ilovasining Windows uchun oʻrnatish faylini (.exe) bepul yuklab oladi.",
-            "linux": "Hamil Al-Quran ilovasining Ubuntu uchun paketini (.deb) bepul yuklab oladi.",
-            "flathub": "Bepul yuklab olishingiz uchun Hamil Al-Quran ilovasining Flathub sahifasini ochadi."
-        },
         "mushafs": {
             "metaTitle": "Mushaflar: asl sahifalari bilan {mushafs} — Hamil Al-Quran",
             "metaDescription": "{riwayat}da {mushafs}: Madina Mushafi, Qirol Fahd majmuasi Mushaflari, Shamarli, Tajvid, Khair Zad va Nahhos Mushaflari, asl sahifalari bilan Hamil Al-Quran ilovasida.",

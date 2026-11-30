@@ -46,7 +46,7 @@ languages: { title, subtitle }
 account:   { title, subtitle }   // the privacy link reuses footer.privacy
 downloads: { version, columns: { mac, windows, linux, ubuntu }, links: { ios, android, mac, windows, linux, flathub }, winNote }
 footer:    { about, rights, privacy, license, columns: { download, sections, about } }
-catalogs:  { breadcrumb, search, all, noResults, getApp, getAppNote,
+catalogs:  { breadcrumb, search, all, noResults, getApp,
              mushafs, mushaf, library, book, recitations, athkar, radio }   // one block per page; see schemas/content.schema.json
 privacy:   { metaTitle, metaDescription, title, updated, intro,
              sections: [{ title, paragraphs: string[], items: string[] }] }
@@ -69,8 +69,6 @@ Notes:
 - `catalogs.*.metaTitle` / `metaDescription`: each list page's head; they may use count tokens.
 - `catalogs.radio.countries`, `.kinds`, `.tvKinds`: names of the catalog's country codes and kinds. A new code in the
   radio catalog needs its name here, or the page shows the code.
-- `catalogs.getAppNote`: the fine print under «اقرأه في حامل القرآن», one line per target: `any` (the download
-  section, before the device is known), `ios`, `android`, `mac`, `windows`, `linux` (the .deb), `flathub`.
 - `catalogs.library.categories`: each book category's name and its Aya page tab (`whereText`'s `{tab}`), in the
   app's words; `catalogs.mushaf.roles`: the credit roles printed, published, prepared; `catalogs.mushafs.other`: the
   series of Mushafs in none; `catalogs.book.hijri`: a death year, «{n} هـ».
