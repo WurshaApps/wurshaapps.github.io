@@ -198,13 +198,17 @@
         "version": "الإصدار",
         "columns": {
             "mac": "ماك",
-            "windows": "ويندوز"
+            "windows": "ويندوز",
+            "linux": "لينكس",
+            "ubuntu": "أوبونتو"
         },
         "links": {
             "ios": "App Store",
             "android": "Google Play",
             "mac": "تنزيل ‎.dmg",
-            "windows": "تنزيل ‎.exe"
+            "windows": "تنزيل ‎.exe",
+            "linux": "تنزيل ‎.deb",
+            "flathub": "Flathub"
         },
         "winNote": "ويندوز 10 فما فوق.",
         "desktopNote": "على ماك أو ويندوز؟ نزّل {app}: فيه كل مصاحف هذا التطبيق وميزاته."

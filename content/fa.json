@@ -200,13 +200,17 @@
         "version": "نسخه",
         "columns": {
             "mac": "مک",
-            "windows": "ویندوز"
+            "windows": "ویندوز",
+            "linux": "لینوکس",
+            "ubuntu": "اوبونتو"
         },
         "links": {
             "ios": "App Store",
             "android": "Google Play",
             "mac": "دانلود ‎.dmg",
-            "windows": "دانلود ‎.exe"
+            "windows": "دانلود ‎.exe",
+            "linux": "دانلود ‎.deb",
+            "flathub": "Flathub"
         },
         "winNote": "ویندوز ۱۰ و بالاتر.",
         "desktopNote": "در مک یا ویندوز؟ {app} را دانلود کنید: همهٔ مصحف‌ها و امکانات این برنامه را دارد."

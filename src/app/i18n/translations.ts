@@ -2,7 +2,8 @@ import type { Lang } from './locales';
 
 export type EditionId = 'madina' | 'tajweed' | 'warsh' | 'qalon' | 'shamarli';
 export type SceneId = 'radio' | 'tv' | 'recite' | 'meaning' | 'tartil' | 'memorize' | 'night' | 'tracks' | 'athkar' | 'share';
-export type Platform = 'ios' | 'android' | 'mac' | 'windows';
+/** Download targets: the stores, the Mac and Windows installers, the Linux .deb (`linux`) and Flathub. */
+export type Platform = 'ios' | 'android' | 'mac' | 'windows' | 'linux' | 'flathub';
 
 /**
  * Shape of one locale's content. Mirrors `content/schemas/content.schema.json`.
@@ -64,7 +65,8 @@ export interface Dict {
     /** Download labels: store badge alt text, the Mac/Windows buttons, the blog's "Version" label. */
     downloads: {
         version: string;
-        columns: Record<'mac' | 'windows', string>;
+        /** Button titles: `linux` under Flathub's button, `ubuntu` under the .deb's. */
+        columns: Record<'mac' | 'windows' | 'linux' | 'ubuntu', string>;
         links: Record<Platform, string>;
         /** Tooltip of the Windows button. */
         winNote: string;

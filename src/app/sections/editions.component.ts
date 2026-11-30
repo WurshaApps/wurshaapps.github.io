@@ -65,7 +65,7 @@ import { APPS, badge, layoutNames, storeUrl } from '../shared/catalog';
                                         <a [href]="url" rel="noopener"><img [src]="badge(p, lang)" [alt]="d.links[p]" height="40" loading="lazy" /></a>
                                     }
                                 }
-                                <!-- Mac and Windows: GitHub release downloads, drawn to match the store badges. -->
+                                <!-- Mac, Windows and Linux: GitHub release downloads, drawn to match the store badges. -->
                                 @if (app.urls.mac; as url) {
                                     <a class="desktop" [href]="url" rel="noopener">
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5V15H4zM6 6v7h12V6zM2 16.5h20v.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" /></svg>
@@ -76,6 +76,19 @@ import { APPS, badge, layoutNames, storeUrl } from '../shared/catalog';
                                     <a class="desktop" [href]="url" rel="noopener" [title]="d.winNote">
                                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.6 10.4 4.6v6.9H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v6.9L3 18.4zM11.4 12.5H21V21l-9.6-1.4z" /></svg>
                                         <span><small>{{ d.links.windows }}</small>{{ d.columns.windows }}</span>
+                                    </a>
+                                }
+                                <!-- Linux: Flathub once listed, then the .deb for Ubuntu (Wursha_QuranHolder specs/linux-desktop.md §6.2). -->
+                                @if (app.urls.flathub; as url) {
+                                    <a class="desktop" [href]="url" rel="noopener">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3l-1 14H5L4 7zm2 0h6V6a3 3 0 0 0-6 0z" /></svg>
+                                        <span><small>{{ d.links.flathub }}</small>{{ d.columns.linux }}</span>
+                                    </a>
+                                }
+                                @if (app.urls.linux; as url) {
+                                    <a class="desktop" [href]="url" rel="noopener">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11zm0 2.2 6.6 3.3L12 10.8 5.4 7.5zM5 9.1l6 3v7.6l-6-3zm8 10.6v-7.6l6-3v7.6z" /></svg>
+                                        <span><small>{{ d.links.linux }}</small>{{ d.columns.ubuntu }}</span>
                                     </a>
                                 }
                             </div>

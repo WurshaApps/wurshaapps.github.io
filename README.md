@@ -39,7 +39,7 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
 | `npm start`             | Dev server at http://localhost:4200 (server-renders the requested page)  |
 | `npm run build`         | Checks content, then builds and prerenders every page into `dist/wdc/browser` |
 | `npm run check-content` | Compares every `content/<lang>.json` with `en.json`                      |
-| `npm run update-links`  | Pulls the newest Mac/Windows download links into `content/apps.json` (through `data.wursha.com/dl/`, which counts each download) |
+| `npm run update-links`  | Pulls the newest Mac/Windows/Linux (.deb) download links into `content/apps.json` (through `data.wursha.com/dl/`, which counts each download) |
 | `npm run update-layouts` | Pulls each edition's Mushafs from the apps' layout catalog into `content/layouts.json` |
 | `npm run download-counts` | Mac/Windows downloads per edition from GitHub (`-- --versions` per release) |
 | `npm run short-links`   | Rewrites the app short-link pages in `public/<slug>/`                    |

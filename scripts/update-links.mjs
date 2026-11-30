@@ -28,21 +28,29 @@ function pickLatestForPrefix(releases, prefix) {
         (r) => !r.draft && !r.prerelease && r.tag_name.startsWith(`${prefix}-v`),
     );
     if (published.length === 0) throw new Error(`No release found for prefix '${prefix}'`);
-    const latestWith = (ext) => {
+    const find = (ext) => {
         for (const r of published) {
             const asset = r.assets.find((a) => a.name.endsWith(ext));
             if (asset) return { tag: r.tag_name, url: `${DOWNLOAD_URL}/${r.tag_name}/${encodeURIComponent(asset.name)}` };
         }
-        throw new Error(`No ${ext} asset in any '${prefix}' release`);
+        return null;
+    };
+    const latestWith = (ext) => {
+        const found = find(ext);
+        if (!found) throw new Error(`No ${ext} asset in any '${prefix}' release`);
+        return found;
     };
     const mac = latestWith('.dmg');
     const windows = latestWith('.exe');
+    // Optional: releases before the Linux build have no .deb.
+    const linux = find('_amd64.deb');
     const version = published[0].tag_name.slice(prefix.length + 2); // strip "<prefix>-v"
     return {
         tag: mac.tag === windows.tag ? mac.tag : `mac ${mac.tag}, windows ${windows.tag}`,
         version,
         mac: mac.url,
         windows: windows.url,
+        linux: linux?.url,
     };
 }
 
@@ -73,10 +81,12 @@ async function main() {
         // even if its release prefix still has old builds (kept for download-counts).
         if (!app.release || !(app.urls?.mac || app.urls?.windows)) continue;
         const prefix = app.release;
-        const { tag, version, mac, windows } = pickLatestForPrefix(releases, prefix);
+        const { tag, version, mac, windows, linux } = pickLatestForPrefix(releases, prefix);
 
         if (app.urls.mac) app.urls.mac = mac;
         if (app.urls.windows) app.urls.windows = windows;
+        // The .deb link appears with the first release that has one (urls.flathub is set by hand).
+        if (linux) app.urls.linux = linux;
 
         if (!highestVersion || compareSemver(version, highestVersion) > 0) {
             highestVersion = version;

@@ -200,13 +200,17 @@
         "version": "ورژن",
         "columns": {
             "mac": "میک",
-            "windows": "ونڈوز"
+            "windows": "ونڈوز",
+            "linux": "لینکس",
+            "ubuntu": "اوبنٹو"
         },
         "links": {
             "ios": "App Store",
             "android": "Google Play",
             "mac": "‎.dmg ڈاؤن لوڈ کریں",
-            "windows": "‎.exe ڈاؤن لوڈ کریں"
+            "windows": "‎.exe ڈاؤن لوڈ کریں",
+            "linux": "‎.deb ڈاؤن لوڈ کریں",
+            "flathub": "Flathub"
         },
         "winNote": "ونڈوز 10 اور اس کے بعد کے ورژن۔",
         "desktopNote": "میک یا ونڈوز پر؟ {app} ڈاؤن لوڈ کریں: اس ایپ کے تمام مصاحف اور خصوصیات اس میں ہیں۔"

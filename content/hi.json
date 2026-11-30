@@ -200,13 +200,17 @@
         "version": "वर्ज़न",
         "columns": {
             "mac": "Mac",
-            "windows": "Windows"
+            "windows": "Windows",
+            "linux": "Linux",
+            "ubuntu": "Ubuntu"
         },
         "links": {
             "ios": "App Store",
             "android": "Google Play",
             "mac": ".dmg डाउनलोड करें",
-            "windows": ".exe डाउनलोड करें"
+            "windows": ".exe डाउनलोड करें",
+            "linux": ".deb डाउनलोड करें",
+            "flathub": "Flathub"
         },
         "winNote": "Windows 10 और उसके बाद के वर्ज़न।",
         "desktopNote": "Mac या Windows पर? {app} डाउनलोड करें: इसमें इस ऐप के सभी मुसहफ़ और सुविधाएँ हैं।"
