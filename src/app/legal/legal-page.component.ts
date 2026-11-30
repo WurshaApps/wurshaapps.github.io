@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { I18nService } from '../i18n/i18n.service';
 import { FooterComponent } from '../sections/footer.component';
 import { HeaderComponent } from '../sections/header.component';
@@ -11,14 +11,17 @@ interface TextPart {
 // URLs and email addresses in the policy text become links (content stays plain JSON).
 const LINKABLE = /(https?:\/\/[^\s،,)]+[^\s،,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
 
-/** The privacy policy, `/<lang>/privacy/`: the address the app stores link to (via `/privacy`). */
+/**
+ * The privacy policy `/<lang>/privacy/` and the license `/<lang>/license/`: one layout, text from the dictionary
+ * block named like the page. `/privacy` is the address the app stores link to; `/license` is the one in the Linux app's metainfo.
+ */
 @Component({
-    selector: 'app-privacy',
+    selector: 'app-legal-page',
     imports: [HeaderComponent, FooterComponent],
     template: `
-        @let p = i18n.t().privacy;
+        @let p = i18n.t()[page()];
         <app-header />
-        <main class="wrap privacy">
+        <main class="wrap legal">
             <h1>{{ p.title }}</h1>
             <p class="updated">{{ p.updated }}</p>
             <p class="intro">{{ p.intro }}</p>
@@ -57,7 +60,7 @@ const LINKABLE = /(https?:\/\/[^\s،,)]+[^\s،,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)
         <app-footer />
     `,
     styles: `
-        .privacy { max-width: 780px; padding-block: 56px 72px; }
+        .legal { max-width: 780px; padding-block: 56px 72px; }
         h1 { margin-bottom: 8px; }
         .updated { margin-bottom: 28px; color: var(--ink-soft); font-size: 14.5px; }
         .intro { margin-bottom: 8px; font-size: 18px; }
@@ -68,8 +71,9 @@ const LINKABLE = /(https?:\/\/[^\s،,)]+[^\s،,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)
         a { color: var(--teal); overflow-wrap: anywhere; }
     `,
 })
-export class PrivacyComponent {
+export class LegalPageComponent {
     readonly i18n = inject(I18nService);
+    readonly page = computed(() => (this.i18n.page() === 'license' ? 'license' : 'privacy'));
 
     /** `split` with a capturing group alternates text and matches: odd positions are links. */
     parts(text: string): TextPart[] {

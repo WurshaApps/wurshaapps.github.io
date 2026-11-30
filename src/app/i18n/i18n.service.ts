@@ -9,7 +9,7 @@ const FALLBACK: Lang = 'ar';
 export const SITE_URL = 'https://wursha.com';
 
 /** The site's pages; each exists once per language at `/<lang>/<page>/`. A blog post is `blog/<slug>`. */
-export type Page = 'home' | 'privacy' | 'blog' | `blog/${string}`;
+export type Page = 'home' | 'privacy' | 'license' | 'blog' | `blog/${string}`;
 const pagePath = (page: Page) => (page === 'home' ? '' : `${page}/`);
 
 /** `<title>` and meta description of a page. */
@@ -86,7 +86,7 @@ export class I18nService {
     }
 
     private headText(dict: Dict, page: Page): HeadText {
-        if (page === 'privacy') return { title: dict.privacy.metaTitle, description: dict.privacy.metaDescription };
+        if (page === 'privacy' || page === 'license') return { title: dict[page].metaTitle, description: dict[page].metaDescription };
         if (page === 'blog') return { title: dict.blog.metaTitle, description: dict.blog.metaDescription };
         return dict.meta;
     }
@@ -112,8 +112,8 @@ export class I18nService {
         };
         link({ rel: 'canonical', href: `${SITE_URL}/${lang}/${path}` });
         for (const l of LOCALES) link({ rel: 'alternate', hreflang: l.code, href: `${SITE_URL}/${l.code}/${path}` });
-        // `/` and `/privacy` pick the visitor's language; the blog has no such page, so its default is Arabic like `/`.
-        const xDefault = page === 'home' || page === 'privacy' ? path : `ar/${path}`;
+        // `/`, `/privacy` and `/license` pick the visitor's language; the blog has no such page, so its default is Arabic like `/`.
+        const xDefault = page === 'home' || page === 'privacy' || page === 'license' ? path : `ar/${path}`;
         link({ rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/${xDefault}` });
     }
 }

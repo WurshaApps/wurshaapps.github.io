@@ -10,6 +10,10 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
   `content/<lang>.json`. `/privacy` — the address the app stores link to — sends visitors to their language
   the same way `/` does, and is the Arabic page for crawlers. Keep it in step with what the apps do
   (the app repo's `specs/accounts.md` §4/§8) and change `privacy.updated` with every edit.
+- The license is `/<lang>/license/`, text in the `license` block, same layout as the privacy policy
+  (`src/app/legal/`). `/license` sends visitors to their language like `/privacy` and is the license URL in the
+  Linux app's AppStream metainfo (`LicenseRef-proprietary=https://wursha.com/license/`, app repo
+  `specs/linux-desktop.md`): never move it. Change `license.updated` with every edit.
 - The blog is `/<lang>/blog/` (`src/app/blog/`): one announcement per app release, linked from the header and
   footer. Posts are in `content/blog.json`, in English and Arabic (from the app repo's `CHANGELOG.md` and the
   store's What's New); other languages show the English text with a note. Add a post at the top for every release. Posts may

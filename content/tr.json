@@ -214,7 +214,8 @@
     "footer": {
         "about": "Wursha Digital Apps, Kur'an Hafızı ve Khair Zad Mushaf uygulamalarını yayımlar.",
         "rights": "© Wursha Digital Apps",
-        "privacy": "Gizlilik politikası"
+        "privacy": "Gizlilik politikası",
+        "license": "Lisans"
     },
     "privacy": {
         "metaTitle": "Gizlilik Politikası — Wursha",
@@ -284,6 +285,60 @@
                 "title": "Değişiklikler ve iletişim",
                 "paragraphs": [
                     "Bu politika değişirse bu sayfayı ve en üstteki tarihi güncelleriz. Soru ve talepleriniz için wursha.apps@gmail.com adresine yazın."
+                ],
+                "items": []
+            }
+        ]
+    },
+    "license": {
+        "metaTitle": "Lisans — Wursha",
+        "metaDescription": "Kur'an Hafızı ve Khair Zad Mushaf uygulamalarının kullanım koşulları: yüklemek, kullanmak ve paylaşmak ücretsizdir; içerikleri ise sahiplerine aittir.",
+        "title": "Lisans",
+        "updated": "Son güncelleme: 30 Kasım 2026",
+        "intro": "Bu lisans, Wursha Digital Apps'in iPhone, iPad, Android, Mac, Windows ve Linux için Kur'an Hafızı ve Khair Zad Mushaf uygulamalarını kapsar. Uygulamalar Wursha Digital Apps'e aittir ve açık kaynak değildir, ancak ücretsizdir: yükleyin, kullanın ve dilediğiniz kişiyle paylaşın.",
+        "sections": [
+            {
+                "title": "Yapabilecekleriniz",
+                "paragraphs": [],
+                "items": [
+                    "Uygulamaları ücretsiz olarak, dilediğiniz kadar cihaza yüklemek ve kullanmak: kendiniz, aileniz, bir cami, bir okul veya bir hafızlık halkası için.",
+                    "Uygulamaları ve kurulum dosyalarını, değiştirmeden ve ücretsiz paylaştığınız sürece başkalarıyla paylaşmak."
+                ]
+            },
+            {
+                "title": "Yapamayacaklarınız",
+                "paragraphs": [],
+                "items": [
+                    "Uygulamaları satmak, karşılığında ücret almak veya ücretli bir ürüne dahil etmek.",
+                    "Uygulamaları değiştirmek ya da bir kopyasını başka bir adla veya başka içerikle yayımlamak.",
+                    "Mushaf sayfalarını, tilavetleri, kitapları veya diğer içerikleri başka bir yerde yayımlamak için uygulamalardan çıkarmak."
+                ]
+            },
+            {
+                "title": "Uygulamalardaki içerik",
+                "paragraphs": [
+                    "Mushaf sayfaları, tilavetler, kitaplar, tefsirler ve çeviriler; bunları uygulamalarda sunmamıza izin veren yayıncılarına, karilerine ve yazarlarına aittir. Uygulamalar onların adlarını belirtir ve bazıları kendi sınırlamalarını koyar; örneğin yalnızca telefonlarda sunulan bir Mushaf. İçerikleri yalnızca uygulamalar aracılığıyla kullanılabilir."
+                ],
+                "items": []
+            },
+            {
+                "title": "Uygulama mağazaları",
+                "paragraphs": [
+                    "Bir uygulamayı App Store, Google Play veya Flathub gibi bir uygulama mağazasından yüklerseniz, o mağazanın kullanım koşulları da geçerlidir."
+                ],
+                "items": []
+            },
+            {
+                "title": "Garanti verilmez",
+                "paragraphs": [
+                    "Kur'an metnine ve uygulamaların gösterdiği her şeye büyük özen gösteriyor, bize bildirilen her hatayı düzeltiyoruz. Yine de uygulamalar hiçbir garanti verilmeksizin olduğu gibi sunulur ve yasaların izin verdiği ölçüde Wursha Digital Apps, kullanımlarından doğan hiçbir kayıptan sorumlu değildir. Bir hata bulursanız lütfen uygulamadaki “Bize doğrudan ulaşın” üzerinden bize bildirin."
+                ],
+                "items": []
+            },
+            {
+                "title": "Değişiklikler ve iletişim",
+                "paragraphs": [
+                    "Bu lisans değişirse bu sayfayı ve en üstteki tarihi güncelleriz. Sorularınız için wursha.apps@gmail.com adresine yazın."
                 ],
                 "items": []
             }

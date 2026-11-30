@@ -214,7 +214,8 @@
     "footer": {
         "about": "Wursha Digital Apps Quran Hafizi və Khair Zad Mushaf tətbiqlərini nəşr edir.",
         "rights": "© Wursha Digital Apps",
-        "privacy": "Məxfilik siyasəti"
+        "privacy": "Məxfilik siyasəti",
+        "license": "Lisenziya"
     },
     "privacy": {
         "metaTitle": "Məxfilik siyasəti — Wursha",
@@ -284,6 +285,60 @@
                 "title": "Dəyişikliklər və əlaqə",
                 "paragraphs": [
                     "Bu siyasət dəyişərsə, bu səhifəni və yuxarıdakı tarixi yeniləyirik. Suallar və müraciətlər üçün wursha.apps@gmail.com ünvanına yazın."
+                ],
+                "items": []
+            }
+        ]
+    },
+    "license": {
+        "metaTitle": "Lisenziya — Wursha",
+        "metaDescription": "Quran Hafizi və Khair Zad Mushaf tətbiqlərindən istifadə şərtləri: quraşdırmaq, istifadə etmək və paylaşmaq pulsuzdur, məzmunları isə sahiblərinə məxsusdur.",
+        "title": "Lisenziya",
+        "updated": "Son yenilənmə: 30 noyabr 2026",
+        "intro": "Bu lisenziya Wursha Digital Apps-in iPhone, iPad, Android, Mac, Windows və Linux üçün Quran Hafizi və Khair Zad Mushaf tətbiqlərini əhatə edir. Tətbiqlər Wursha Digital Apps-ə məxsusdur və açıq mənbəli deyil, lakin pulsuzdur: onları quraşdırın, istifadə edin və istədiyiniz hər kəslə paylaşın.",
+        "sections": [
+            {
+                "title": "Edə biləcəkləriniz",
+                "paragraphs": [],
+                "items": [
+                    "Tətbiqləri istədiyiniz qədər cihazda pulsuz quraşdırmaq və istifadə etmək: özünüz, ailəniz, məscid, məktəb və ya Quran hifz dərnəyi üçün.",
+                    "Tətbiqləri və onların quraşdırma fayllarını başqaları ilə paylaşmaq, bir şərtlə ki, onları dəyişdirmədən və pulsuz paylaşasınız."
+                ]
+            },
+            {
+                "title": "Edə bilməyəcəkləriniz",
+                "paragraphs": [],
+                "items": [
+                    "Tətbiqləri satmaq, onlar üçün haqq almaq və ya onları ödənişli məhsula daxil etmək.",
+                    "Tətbiqləri dəyişdirmək və ya onların nüsxəsini başqa ad altında, yaxud başqa məzmunla dərc etmək.",
+                    "Mushaf səhifələrini, tilavətləri, kitabları və ya digər məzmunu başqa yerdə dərc etmək üçün tətbiqlərdən çıxarmaq."
+                ]
+            },
+            {
+                "title": "Tətbiqlərdəki məzmun",
+                "paragraphs": [
+                    "Mushaf səhifələri, tilavətlər, kitablar, təfsirlər və tərcümələr onların naşirlərinə, qarilərinə və müəlliflərinə məxsusdur; onlar bizə bunları tətbiqlərdə təqdim etməyə icazə veriblər. Tətbiqlər onların adlarını çəkir, bəziləri isə öz məhdudiyyətlərini qoyur, məsələn, yalnız telefonlarda təqdim olunan Mushaf. Onların məzmunundan yalnız tətbiqlər vasitəsilə istifadə etmək olar."
+                ],
+                "items": []
+            },
+            {
+                "title": "Tətbiq mağazaları",
+                "paragraphs": [
+                    "Tətbiqi App Store, Google Play və ya Flathub kimi tətbiq mağazasından quraşdırsanız, həmin mağazanın istifadə şərtləri də qüvvədədir."
+                ],
+                "items": []
+            },
+            {
+                "title": "Zəmanət yoxdur",
+                "paragraphs": [
+                    "Quran mətninə və tətbiqlərin göstərdiyi hər şeyə böyük diqqət yetiririk və bizə bildirilən hər səhvi düzəldirik. Buna baxmayaraq, tətbiqlər olduğu kimi, heç bir zəmanət olmadan təqdim edilir və qanunun icazə verdiyi həddə Wursha Digital Apps onlardan istifadə nəticəsində yaranan heç bir zərərə görə məsuliyyət daşımır. Səhv tapsanız, lütfən, tətbiqdəki «Bizimlə birbaşa əlaqə» vasitəsilə bizə bildirin."
+                ],
+                "items": []
+            },
+            {
+                "title": "Dəyişikliklər və əlaqə",
+                "paragraphs": [
+                    "Bu lisenziya dəyişərsə, bu səhifəni və yuxarıdakı tarixi yeniləyirik. Suallar üçün wursha.apps@gmail.com ünvanına yazın."
                 ],
                 "items": []
             }

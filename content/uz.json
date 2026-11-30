@@ -214,7 +214,8 @@
     "footer": {
         "about": "Wursha Digital Apps Quran Holder va Khair Zad Mushaf ilovalarini nashr etadi.",
         "rights": "© Wursha Digital Apps",
-        "privacy": "Maxfiylik siyosati"
+        "privacy": "Maxfiylik siyosati",
+        "license": "Litsenziya"
     },
     "privacy": {
         "metaTitle": "Maxfiylik siyosati — Wursha",
@@ -284,6 +285,60 @@
                 "title": "O'zgarishlar va aloqa",
                 "paragraphs": [
                     "Agar bu siyosat o'zgarsa, ushbu sahifani va yuqoridagi sanani yangilaymiz. Savol yoki so'rovlar uchun wursha.apps@gmail.com manziliga yozing."
+                ],
+                "items": []
+            }
+        ]
+    },
+    "license": {
+        "metaTitle": "Litsenziya — Wursha",
+        "metaDescription": "Quran Holder va Khair Zad Mushaf ilovalaridan foydalanish shartlari: o'rnatish, foydalanish va ulashish bepul, ularning kontenti esa egalariga tegishli.",
+        "title": "Litsenziya",
+        "updated": "Oxirgi yangilanish: 2026-yil 30-noyabr",
+        "intro": "Ushbu litsenziya Wursha Digital Apps'ning iPhone, iPad, Android, Mac, Windows va Linux uchun Quran Holder va Khair Zad Mushaf ilovalariga tegishli. Ilovalar Wursha Digital Apps'ga tegishli va ochiq kodli emas, lekin bepul: ularni o'rnating, ulardan foydalaning va xohlagan kishingiz bilan ulashing.",
+        "sections": [
+            {
+                "title": "Nimalarga ruxsat beriladi",
+                "paragraphs": [],
+                "items": [
+                    "Ilovalarni bepul, xohlagancha qurilmaga o'rnatish va ulardan foydalanish: o'zingiz, oilangiz, masjid, maktab yoki Qur'on yodlash halqasi uchun.",
+                    "Ilovalar va ularning o'rnatish fayllarini boshqalar bilan ulashish, faqat ularni o'zgartirmasdan va bepul ulashsangiz."
+                ]
+            },
+            {
+                "title": "Nimalarga ruxsat berilmaydi",
+                "paragraphs": [],
+                "items": [
+                    "Ilovalarni sotish, ular uchun haq olish yoki ularni pullik mahsulotga kiritish.",
+                    "Ilovalarni o'zgartirish yoki ularning nusxasini boshqa nom ostida yoki boshqa kontent bilan nashr etish.",
+                    "Mushaf sahifalari, tilovatlar, kitoblar yoki boshqa kontentni boshqa joyda nashr etish uchun ilovalardan chiqarib olish."
+                ]
+            },
+            {
+                "title": "Ilovalardagi kontent",
+                "paragraphs": [
+                    "Mushaf sahifalari, tilovatlar, kitoblar, tafsirlar va tarjimalar ularni ilovalarda taqdim etishimizga ruxsat bergan nashriyotlari, qorilari va mualliflariga tegishli. Ilovalar ularning nomlarini ko'rsatadi, ayrimlari esa o'z cheklovlarini qo'yadi, masalan, faqat telefonlarda taqdim etiladigan Mushaf. Ularning kontentidan faqat ilovalar orqali foydalanish mumkin."
+                ],
+                "items": []
+            },
+            {
+                "title": "Ilova do'konlari",
+                "paragraphs": [
+                    "Agar ilovani App Store, Google Play yoki Flathub kabi ilova do'konidan o'rnatsangiz, o'sha do'konning foydalanish shartlari ham amal qiladi."
+                ],
+                "items": []
+            },
+            {
+                "title": "Kafolat berilmaydi",
+                "paragraphs": [
+                    "Biz Qur'on matni va ilovalar ko'rsatadigan hamma narsaga katta e'tibor beramiz va bizga xabar qilingan har bir xatoni tuzatamiz. Shunday bo'lsa-da, ilovalar hech qanday kafolatsiz, qanday bo'lsa shundayligicha taqdim etiladi va qonun ruxsat bergan darajada Wursha Digital Apps ulardan foydalanish natijasida yetgan hech qanday zarar uchun javobgar emas. Agar xato topsangiz, iltimos, ilovadagi «Biz bilan bevosita bog‘lanish» orqali bizga xabar bering."
+                ],
+                "items": []
+            },
+            {
+                "title": "O'zgarishlar va aloqa",
+                "paragraphs": [
+                    "Agar bu litsenziya o'zgarsa, ushbu sahifani va yuqoridagi sanani yangilaymiz. Savollar uchun wursha.apps@gmail.com manziliga yozing."
                 ],
                 "items": []
             }

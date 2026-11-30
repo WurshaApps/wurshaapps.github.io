@@ -214,7 +214,8 @@
     "footer": {
         "about": "Wursha Digital Apps gibt die Mushaf-Apps Quran Holder und Khair Zad heraus.",
         "rights": "© Wursha Digital Apps",
-        "privacy": "Datenschutzerklärung"
+        "privacy": "Datenschutzerklärung",
+        "license": "Lizenz"
     },
     "privacy": {
         "metaTitle": "Datenschutzerklärung — Wursha",
@@ -284,6 +285,60 @@
                 "title": "Änderungen und Kontakt",
                 "paragraphs": [
                     "Wenn sich diese Erklärung ändert, aktualisieren wir diese Seite und das Datum oben. Für Fragen oder Anliegen schreiben Sie an wursha.apps@gmail.com."
+                ],
+                "items": []
+            }
+        ]
+    },
+    "license": {
+        "metaTitle": "Lizenz — Wursha",
+        "metaDescription": "Die Bedingungen für die Nutzung der Mushaf-Apps Quran Holder und Khair Zad: kostenlos zu installieren, zu nutzen und zu teilen, wobei ihre Inhalte ihren Eigentümern gehören.",
+        "title": "Lizenz",
+        "updated": "Zuletzt aktualisiert: 30. November 2026",
+        "intro": "Diese Lizenz gilt für die Mushaf-Apps Quran Holder und Khair Zad von Wursha Digital Apps auf iPhone, iPad, Android, Mac, Windows und Linux. Die Apps gehören Wursha Digital Apps und sind nicht Open Source, aber kostenlos: Installieren Sie sie, nutzen Sie sie und teilen Sie sie mit wem Sie möchten.",
+        "sections": [
+            {
+                "title": "Was Sie dürfen",
+                "paragraphs": [],
+                "items": [
+                    "Die Apps kostenlos installieren und nutzen, auf so vielen Geräten, wie Sie möchten: für sich selbst, Ihre Familie, eine Moschee, eine Schule oder einen Quran-Lernkreis.",
+                    "Die Apps und ihre Installationsdateien an andere weitergeben, solange Sie sie unverändert und kostenlos weitergeben."
+                ]
+            },
+            {
+                "title": "Was Sie nicht dürfen",
+                "paragraphs": [],
+                "items": [
+                    "Die Apps verkaufen, Geld für sie verlangen oder sie in ein kostenpflichtiges Produkt aufnehmen.",
+                    "Die Apps verändern oder eine Kopie unter einem anderen Namen oder mit anderen Inhalten veröffentlichen.",
+                    "Die Mushaf-Seiten, Rezitationen, Bücher oder andere Inhalte aus den Apps herausnehmen, um sie anderswo zu veröffentlichen."
+                ]
+            },
+            {
+                "title": "Inhalte in den Apps",
+                "paragraphs": [
+                    "Die Mushaf-Seiten, Rezitationen, Bücher, Tafsir-Werke und Übersetzungen gehören ihren Verlagen, Rezitatoren und Autoren, die uns erlauben, sie in den Apps anzubieten. Die Apps nennen sie, und manche setzen eigene Grenzen, etwa ein Mushaf, das nur auf Handys angeboten wird. Ihre Inhalte dürfen nur über die Apps genutzt werden."
+                ],
+                "items": []
+            },
+            {
+                "title": "App-Stores",
+                "paragraphs": [
+                    "Wenn Sie eine App aus einem App-Store wie dem App Store, Google Play oder Flathub installieren, gelten zusätzlich die Nutzungsbedingungen dieses Stores."
+                ],
+                "items": []
+            },
+            {
+                "title": "Keine Gewährleistung",
+                "paragraphs": [
+                    "Wir verwenden große Sorgfalt auf den Qurantext und alles, was die Apps anzeigen, und korrigieren jeden Fehler, der uns gemeldet wird. Dennoch werden die Apps so bereitgestellt, wie sie sind, ohne jegliche Gewährleistung, und soweit gesetzlich zulässig haftet Wursha Digital Apps nicht für Schäden aus ihrer Nutzung. Wenn Sie einen Fehler finden, teilen Sie ihn uns bitte über „Direkter Kontakt“ in der App mit."
+                ],
+                "items": []
+            },
+            {
+                "title": "Änderungen und Kontakt",
+                "paragraphs": [
+                    "Wenn sich diese Lizenz ändert, aktualisieren wir diese Seite und das Datum oben. Bei Fragen schreiben Sie an wursha.apps@gmail.com."
                 ],
                 "items": []
             }

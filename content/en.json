@@ -214,7 +214,8 @@
     "footer": {
         "about": "Wursha Digital Apps publishes the Quran Holder and Khair Zad Mushaf apps.",
         "rights": "© Wursha Digital Apps",
-        "privacy": "Privacy policy"
+        "privacy": "Privacy policy",
+        "license": "License"
     },
     "privacy": {
         "metaTitle": "Privacy Policy — Wursha",
@@ -284,6 +285,60 @@
                 "title": "Changes and contact",
                 "paragraphs": [
                     "If this policy changes, we update this page and the date at the top. For questions or requests, email wursha.apps@gmail.com."
+                ],
+                "items": []
+            }
+        ]
+    },
+    "license": {
+        "metaTitle": "License — Wursha",
+        "metaDescription": "The terms for using the Quran Holder and Khair Zad Mushaf apps: free to install, use and share, with their content belonging to its owners.",
+        "title": "License",
+        "updated": "Last updated: 30 November 2026",
+        "intro": "This license covers the Quran Holder and Khair Zad Mushaf apps by Wursha Digital Apps on iPhone, iPad, Android, Mac, Windows and Linux. The apps belong to Wursha Digital Apps and are not open source, but they are free: install them, use them and share them with anyone.",
+        "sections": [
+            {
+                "title": "What you may do",
+                "paragraphs": [],
+                "items": [
+                    "Install and use the apps free of charge, on as many devices as you like: for yourself, your family, a mosque, a school or a Quran circle.",
+                    "Share the apps and their installers with others, as long as you share them unchanged and free of charge."
+                ]
+            },
+            {
+                "title": "What you may not do",
+                "paragraphs": [],
+                "items": [
+                    "Sell the apps, charge for them, or include them in a paid product.",
+                    "Modify the apps, or publish a copy under another name or with other content.",
+                    "Take the Mushaf pages, recitations, books or other content out of the apps to publish them elsewhere."
+                ]
+            },
+            {
+                "title": "Content in the apps",
+                "paragraphs": [
+                    "The Mushaf pages, recitations, books, tafsirs and translations belong to their publishers, reciters and authors, who allow us to offer them in the apps. The apps name them, and some set their own limits, such as a Mushaf offered on phones only. Their content may be used only through the apps."
+                ],
+                "items": []
+            },
+            {
+                "title": "App stores",
+                "paragraphs": [
+                    "If you install an app from an app store such as the App Store, Google Play or Flathub, that store's terms of use apply as well."
+                ],
+                "items": []
+            },
+            {
+                "title": "No warranty",
+                "paragraphs": [
+                    "We take great care over the Quran text and everything the apps show, and we correct every error reported to us. Even so, the apps are provided as they are, without warranty of any kind, and as far as the law allows, Wursha Digital Apps is not liable for any loss from using them. If you find an error, please tell us through «Contact us directly» in the app."
+                ],
+                "items": []
+            },
+            {
+                "title": "Changes and contact",
+                "paragraphs": [
+                    "If this license changes, we update this page and the date at the top. For questions, email wursha.apps@gmail.com."
                 ],
                 "items": []
             }
