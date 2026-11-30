@@ -472,6 +472,8 @@
             "more": "et {n} autres",
             "wholeSurahs": "Sourates complètes",
             "verseByVerse": "Verset par verset",
+            "toVerse": "Récitations verset par verset",
+            "toTartil": "Récitations de sourates complètes",
             "letter": "Lettre {letter}"
         },
         "athkar": {

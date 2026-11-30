@@ -472,6 +472,8 @@
             "more": "و{n} أخرى",
             "wholeSurahs": "سور كاملة",
             "verseByVerse": "آية بآية",
+            "toVerse": "التلاوات آيةً آيةً",
+            "toTartil": "ترتيل السور كاملةً",
             "letter": "حرف {letter}"
         },
         "athkar": {

@@ -472,6 +472,8 @@
             "more": "و {n} مورد دیگر",
             "wholeSurahs": "سوره‌های کامل",
             "verseByVerse": "آیه به آیه",
+            "toVerse": "تلاوت‌های آیه به آیه",
+            "toTartil": "تلاوت سوره‌های کامل",
             "letter": "حرف {letter}"
         },
         "athkar": {

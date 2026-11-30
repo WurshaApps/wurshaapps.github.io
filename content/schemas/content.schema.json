@@ -1653,6 +1653,8 @@
                         "more",
                         "wholeSurahs",
                         "verseByVerse",
+                        "toVerse",
+                        "toTartil",
                         "letter"
                     ],
                     "properties": {
@@ -1713,6 +1715,14 @@
                             "minLength": 1
                         },
                         "verseByVerse": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "toVerse": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "toTartil": {
                             "type": "string",
                             "minLength": 1
                         },

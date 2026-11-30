@@ -472,6 +472,8 @@
             "more": "او {n} نور",
             "wholeSurahs": "بشپړ سورتونه",
             "verseByVerse": "آیت په آیت",
+            "toVerse": "آیت په آیت تلاوتونه",
+            "toTartil": "د بشپړو سورتونو تلاوتونه",
             "letter": "توری {letter}"
         },
         "athkar": {

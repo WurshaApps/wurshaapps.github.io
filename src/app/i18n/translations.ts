@@ -178,6 +178,9 @@ export interface Dict {
             more: string;
             wholeSurahs: string;
             verseByVerse: string;
+            /** The link to the other recitations page, after each page's lede. */
+            toVerse: string;
+            toTartil: string;
             letter: string;
         };
         athkar: ListPage & {

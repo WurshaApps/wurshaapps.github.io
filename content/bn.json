@@ -472,6 +472,8 @@
             "more": "আরও {n}টি",
             "wholeSurahs": "পুরো সূরা",
             "verseByVerse": "আয়াত ধরে ধরে",
+            "toVerse": "আয়াত ধরে ধরে তিলাওয়াত",
+            "toTartil": "পুরো সূরার তিলাওয়াত",
             "letter": "{letter} বর্ণ"
         },
         "athkar": {

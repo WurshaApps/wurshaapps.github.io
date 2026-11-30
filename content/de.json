@@ -472,6 +472,8 @@
             "more": "und {n} weitere",
             "wholeSurahs": "Ganze Suren",
             "verseByVerse": "Vers für Vers",
+            "toVerse": "Rezitationen Vers für Vers",
+            "toTartil": "Rezitationen ganzer Suren",
             "letter": "Buchstabe {letter}"
         },
         "athkar": {

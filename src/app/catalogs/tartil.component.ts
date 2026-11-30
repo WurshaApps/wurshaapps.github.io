@@ -19,7 +19,8 @@ import { OTHER, matchesRiwaya, topRiwayat, type RiwayaFilter } from './riwaya-fi
     template: `
         @let t = i18n.t().catalogs;
         <app-layout>
-            <app-page-head [crumbs]="page().crumbs" [title]="t.recitations.title" [lede]="i18n.fill(t.recitations.lede)">
+            <app-page-head [crumbs]="page().crumbs" [title]="t.recitations.title" [lede]="i18n.fill(t.recitations.lede)"
+                [more]="{ text: t.recitations.toVerse, link: ['/', i18n.lang(), 'recitations', 'verse'] }">
                 <app-search-field [label]="t.recitations.searchHint" [(query)]="query" />
             </app-page-head>
             <div class="chip-bar">

@@ -472,6 +472,8 @@
             "more": "और {n} अन्य",
             "wholeSurahs": "पूरी सूरतें",
             "verseByVerse": "आयत-दर-आयत",
+            "toVerse": "आयत-दर-आयत तिलावतें",
+            "toTartil": "पूरी सूरतों की तिलावतें",
             "letter": "अक्षर {letter}"
         },
         "athkar": {

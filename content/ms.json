@@ -472,6 +472,8 @@
             "more": "dan {n} lagi",
             "wholeSurahs": "Surah penuh",
             "verseByVerse": "Ayat demi ayat",
+            "toVerse": "Bacaan ayat demi ayat",
+            "toTartil": "Bacaan surah penuh",
             "letter": "Huruf {letter}"
         },
         "athkar": {
