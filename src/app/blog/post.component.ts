@@ -73,7 +73,7 @@ import { findPost, formatDate, postText } from './posts';
         section p { margin: 0 0 12px; }
         ul { display: grid; gap: 8px; margin: 0 0 12px; padding-inline-start: 22px; }
         .shot { display: block; width: min(100%, 420px); height: auto; margin: 20px auto 0; border-radius: 20px; box-shadow: 0 12px 32px rgb(7 60 70 / 0.18); }
-        .cta { align-self: flex-start; max-width: 360px; margin-top: 48px; }
+        .cta { align-self: flex-start; width: fit-content; margin-top: 48px; }
     `,
 })
 export class PostComponent {
