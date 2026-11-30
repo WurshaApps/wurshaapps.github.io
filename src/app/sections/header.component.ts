@@ -32,6 +32,7 @@ export const NAV: { key: 'mushafs' | 'library' | 'recitations' | 'athkar' | 'rad
                     <span>{{ t.brand }}</span>
                 </a>
                 <nav class="links" [attr.aria-label]="t.nav.label">
+                    <a [routerLink]="['/', lang]" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">{{ t.nav.home }}</a>
                     @for (item of nav; track item.key) {
                         <a [routerLink]="['/', lang, item.key]" routerLinkActive="on" ariaCurrentWhenActive="page">{{ t.nav[item.key] }}</a>
                     }
