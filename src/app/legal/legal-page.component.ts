@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { I18nService } from '../i18n/i18n.service';
+import { GetAppComponent } from '../shared/get-app.component';
 import { LayoutComponent } from '../shared/layout.component';
 
 interface TextPart {
@@ -16,7 +17,7 @@ const LINKABLE = /(https?:\/\/[^\s،,)]+[^\s،,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)
  */
 @Component({
     selector: 'app-legal-page',
-    imports: [LayoutComponent],
+    imports: [LayoutComponent, GetAppComponent],
     template: `
         @let p = i18n.t()[page()];
         <app-layout>
@@ -55,6 +56,7 @@ const LINKABLE = /(https?:\/\/[^\s،,)]+[^\s،,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)
                     }
                 </section>
             }
+            <app-get-app class="cta" [label]="i18n.t().hero.cta" />
         </div>
         </app-layout>
     `,
@@ -69,6 +71,7 @@ const LINKABLE = /(https?:\/\/[^\s،,)]+[^\s،,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)
         p { margin: 0 0 12px; }
         ul { display: grid; gap: 8px; margin: 0 0 12px; padding-inline-start: 22px; }
         a { overflow-wrap: anywhere; }
+        .cta { max-width: 360px; margin-top: 48px; }
     `,
 })
 export class LegalPageComponent {

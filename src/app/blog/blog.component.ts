@@ -1,19 +1,21 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../i18n/i18n.service';
+import { GetAppComponent } from '../shared/get-app.component';
 import { LayoutComponent } from '../shared/layout.component';
 import { POSTS, formatDate, postText } from './posts';
 
 /** The blog, `/<lang>/blog/`: one announcement per app release, newest first (`content/blog.json`). */
 @Component({
     selector: 'app-blog',
-    imports: [RouterLink, LayoutComponent],
+    imports: [RouterLink, LayoutComponent, GetAppComponent],
     template: `
         @let t = i18n.t();
         <app-layout>
         <div class="wrap blog">
             <h1>{{ t.blog.title }}</h1>
             <p class="lede">{{ t.blog.subtitle }}</p>
+            <app-get-app class="cta" [label]="t.hero.cta" />
             <ol>
                 @for (item of items(); track item.post.slug) {
                     @let link = ['/', i18n.lang(), 'blog', item.post.slug];
@@ -37,6 +39,7 @@ import { POSTS, formatDate, postText } from './posts';
         .blog { max-width: 820px; padding-block: 56px 0; }
         h1 { font-size: clamp(42px, 6vw, 56px); }
         .lede { margin-top: 8px; color: var(--ink-muted); font-size: 21px; }
+        .cta { max-width: 360px; margin-top: 24px; }
         ol { display: grid; gap: 0; margin: 40px 0 0; padding: 0; list-style: none; }
         li { padding: 28px 0; border-top: 1px solid var(--line); }
         .meta { color: var(--ink-muted); font-size: 17px; }

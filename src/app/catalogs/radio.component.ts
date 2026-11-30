@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18nService } from '../i18n/i18n.service';
-import { GetAppComponent } from '../shared/get-app.component';
 import { IconComponent } from '../shared/icon.component';
 import { LayoutComponent } from '../shared/layout.component';
 import { PageHeadComponent } from '../shared/page-head.component';
@@ -14,13 +13,11 @@ const KINDS = ['official', 'knowledge', 'qiraat', 'themed', 'athkar', 'translati
 @Component({
     selector: 'app-radio',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, LayoutComponent, PageHeadComponent, IconComponent, GetAppComponent],
+    imports: [RouterLink, LayoutComponent, PageHeadComponent, IconComponent],
     template: `
         @let t = i18n.t().catalogs.radio;
         <app-layout>
-            <app-page-head [crumbs]="page().crumbs" [title]="t.title" [lede]="i18n.fill(t.lede)">
-                <div class="cta"><app-get-app [label]="i18n.t().hero.cta" /></div>
-            </app-page-head>
+            <app-page-head [crumbs]="page().crumbs" [title]="t.title" [lede]="i18n.fill(t.lede)" />
             <div class="chip-bar">
                 <nav class="wrap" [attr.aria-label]="t.title">
                     <a class="chip" [routerLink]="[]" fragment="tv">{{ t.tv }} · {{ page().catalog.channels.length }}</a>
@@ -67,7 +64,6 @@ const KINDS = ['official', 'knowledge', 'qiraat', 'themed', 'athkar', 'translati
         </app-layout>
     `,
     styles: `
-        .cta { align-self: flex-start; margin-top: 8px; }
         ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
         .tv { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
         .tv li { display: flex; flex-direction: column; overflow: hidden; }
