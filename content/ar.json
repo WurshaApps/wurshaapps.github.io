@@ -461,14 +461,8 @@
             "metaDescription": "ترتيل السور كاملةً بأصوات {tartilReciters} في {tartilRecordings} بروايات متعددة، تستمع إليها في تطبيق حامل القرآن أو تنزّلها للاستماع دون اتصال.",
             "title": "التلاوات",
             "lede": "ترتيل السور كاملةً بأصوات {tartilReciters} في {tartilRecordings}، تستمع إليها في حامل القرآن أو تنزّلها للاستماع دون اتصال. و{verseRecordings} آيةً آيةً بأصوات {verseReciters}، تتابعها في حامل القرآن على صفحة المصحف وتكرّرها للحفظ.",
-            "tartil": "السور كاملة",
-            "verse": "آية بآية",
             "searchHint": "ابحث باسم القارئ أو الرواية",
-            "kind": "نوع التلاوة",
             "otherRiwayat": "روايات أخرى",
-            "more": "و{n} أخرى",
-            "wholeSurahs": "سور كاملة",
-            "verseByVerse": "آية بآية",
             "letter": "حرف {letter}"
         },
         "athkar": {

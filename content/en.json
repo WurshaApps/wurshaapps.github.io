@@ -461,14 +461,8 @@
             "metaDescription": "Whole-surah recitations by {tartilReciters} in {tartilRecordings} across several riwayat. Listen in the Quran Holder app, or download them to listen offline.",
             "title": "Recitations",
             "lede": "Whole-surah recitations by {tartilReciters} in {tartilRecordings}. Listen in Quran Holder, or download them to listen offline. {verseRecordings} verse by verse by {verseReciters}. Follow them on the Mushaf page in Quran Holder, and repeat them to memorize.",
-            "tartil": "Whole surahs",
-            "verse": "Verse by verse",
             "searchHint": "Search by reciter or riwaya",
-            "kind": "Recitation type",
             "otherRiwayat": "Other riwayat",
-            "more": "and {n} more",
-            "wholeSurahs": "Whole surahs",
-            "verseByVerse": "Verse by verse",
             "letter": "Letter {letter}"
         },
         "athkar": {

@@ -167,15 +167,8 @@ export interface Dict {
             mb: string;
         };
         recitations: ListPage & {
-            tartil: string;
-            verse: string;
             searchHint: string;
-            kind: string;
             otherRiwayat: string;
-            more: string;
-            wholeSurahs: string;
-            verseByVerse: string;
-            /** The link to the other recitations page, after each page's lede. */
             letter: string;
         };
         athkar: ListPage & {

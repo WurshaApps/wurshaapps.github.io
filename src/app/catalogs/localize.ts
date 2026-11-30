@@ -61,9 +61,8 @@ export function tartil(raw: data.RawTartilCatalog, lang: Lang): data.TartilCatal
  * under the Tartil name, the others get their own. A verse recording's riwaya takes the Tartil catalog's name for the
  * same riwaya, so the riwaya chips don't list it twice.
  */
-export function recitations(rawTartil: data.RawTartilCatalog, rawVerse: data.RawVerseRecitersCatalog, lang: Lang, dict: Dict): data.RecitationsCatalog {
+export function recitations(rawTartil: data.RawTartilCatalog, rawVerse: data.RawVerseRecitersCatalog, lang: Lang): data.RecitationsCatalog {
     const t = tartil(rawTartil, lang);
-    const v = dict.catalogs.recitations;
     const riwayaByArabic = new Map(Object.entries(rawTartil.rewayas).map(([id, n]) => [fold(n.ar), t.rewayas[id]]));
     const byTartil = new Map<number, data.Reciter>();
     const list: data.Reciter[] = t.reciters.map((r) => {
@@ -73,7 +72,7 @@ export function recitations(rawTartil: data.RawTartilCatalog, rawVerse: data.Raw
     });
     rawVerse.reciters.forEach((r, i) => {
         const verse = r.recordings.map((x) => ({
-            title: x.title ? text(x.title, lang) : x.whole ? v.wholeSurahs : undefined,
+            title: x.title ? text(x.title, lang) : undefined,
             rewaya: riwayaByArabic.get(fold(x.rewaya.ar)) ?? text(x.rewaya, lang).replace(/\s+/g, ' ').trim(),
         }));
         const joined = r.tartil === undefined ? undefined : byTartil.get(r.tartil);

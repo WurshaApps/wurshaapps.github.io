@@ -152,7 +152,7 @@ export const recitationsPage: ResolveFn<RecitationsPage> = async (route) => {
     const i18n = inject(I18nService);
     const lang = langOf(route);
     const [tartil, verse, dict] = await Promise.all([data.loadTartil(), data.loadVerseReciters(), i18n.dict(lang)]);
-    const catalog = localize.recitations(tartil, verse, lang, dict);
+    const catalog = localize.recitations(tartil, verse, lang);
     let crumbs: Crumbs = [];
     await i18n.use(lang, 'recitations', (dict) => {
         const t = dict.catalogs.recitations;

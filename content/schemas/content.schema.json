@@ -1642,14 +1642,8 @@
                         "metaDescription",
                         "title",
                         "lede",
-                        "tartil",
-                        "verse",
                         "searchHint",
-                        "kind",
                         "otherRiwayat",
-                        "more",
-                        "wholeSurahs",
-                        "verseByVerse",
                         "letter"
                     ],
                     "properties": {
@@ -1669,35 +1663,11 @@
                             "type": "string",
                             "minLength": 1
                         },
-                        "tartil": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "verse": {
-                            "type": "string",
-                            "minLength": 1
-                        },
                         "searchHint": {
                             "type": "string",
                             "minLength": 1
                         },
-                        "kind": {
-                            "type": "string",
-                            "minLength": 1
-                        },
                         "otherRiwayat": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "more": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "wholeSurahs": {
-                            "type": "string",
-                            "minLength": 1
-                        },
-                        "verseByVerse": {
                             "type": "string",
                             "minLength": 1
                         },

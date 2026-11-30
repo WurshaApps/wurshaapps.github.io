@@ -461,14 +461,8 @@
             "metaDescription": "Ganze Suren als Tartil von {tartilReciters} in {tartilRecordings} und mehreren Riwayat, zum Anhören in der App Quran Holder oder zum Herunterladen und Offline-Hören.",
             "title": "Rezitationen",
             "lede": "Ganze Suren als Tartil von {tartilReciters} in {tartilRecordings}, zum Anhören in Quran Holder oder zum Herunterladen und Offline-Hören. {verseRecordings} Vers für Vers von {verseReciters}, in Quran Holder auf der Mushaf-Seite mitzuverfolgen und zum Auswendiglernen zu wiederholen.",
-            "tartil": "Ganze Suren",
-            "verse": "Vers für Vers",
             "searchHint": "Nach Rezitator oder Riwaya suchen",
-            "kind": "Art der Rezitation",
             "otherRiwayat": "Weitere Riwayat",
-            "more": "und {n} weitere",
-            "wholeSurahs": "Ganze Suren",
-            "verseByVerse": "Vers für Vers",
             "letter": "Buchstabe {letter}"
         },
         "athkar": {

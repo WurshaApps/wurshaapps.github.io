@@ -461,14 +461,8 @@
             "metaDescription": "Turli rivoyatlarda {tartilReciters} ijrosidagi toʻliq suralar, {tartilRecordings}. Hamil Al-Quran ilovasida tinglang yoki yuklab olib, internetsiz tinglang.",
             "title": "Tilovatlar",
             "lede": "{tartilReciters} ijrosidagi toʻliq suralar, {tartilRecordings}. Hamil Al-Quran ilovasida tinglang yoki yuklab olib, internetsiz tinglang. {verseReciters} ijrosida oyatma-oyat tilovatlar, {verseRecordings}. Hamil Al-Quran ilovasida Mushaf sahifasida kuzatib boring va yodlash uchun takrorlang.",
-            "tartil": "Toʻliq suralar",
-            "verse": "Oyatma-oyat",
             "searchHint": "Qori yoki rivoyat nomi boʻyicha qidiring",
-            "kind": "Tilovat turi",
             "otherRiwayat": "Boshqa rivoyatlar",
-            "more": "va yana {n} ta",
-            "wholeSurahs": "Toʻliq suralar",
-            "verseByVerse": "Oyatma-oyat",
             "letter": "«{letter}» harfi"
         },
         "athkar": {

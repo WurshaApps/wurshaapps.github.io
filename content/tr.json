@@ -461,14 +461,8 @@
             "metaDescription": "Farklı rivayetlerde {tartilReciters}den {tartilRecordings} sure tilaveti. Kur'an Hafızı uygulamasında dinleyin ya da indirip internetsiz dinleyin.",
             "title": "Tilavetler",
             "lede": "{tartilReciters}den {tartilRecordings} sure tilaveti. Kur'an Hafızı'nda dinleyin ya da indirip internetsiz dinleyin. {verseReciters}den ayet ayet {verseRecordings}. Kur'an Hafızı'nda Mushaf sayfasında takip edin, ezber için tekrarlayın.",
-            "tartil": "Tam sureler",
-            "verse": "Ayet ayet",
             "searchHint": "Kâri veya rivayet adıyla arayın",
-            "kind": "Tilavet türü",
             "otherRiwayat": "Diğer rivayetler",
-            "more": "ve {n} tane daha",
-            "wholeSurahs": "Tam sureler",
-            "verseByVerse": "Ayet ayet",
             "letter": "{letter} harfi"
         },
         "athkar": {
