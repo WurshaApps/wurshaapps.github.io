@@ -1,5 +1,4 @@
 import catalog from '@content/apps.json';
-import layouts from '@content/layouts.json';
 import type { Direction } from '../i18n/locales';
 import type { EditionId, Platform, SceneId } from '../i18n/translations';
 
@@ -14,19 +13,6 @@ export interface App {
 
 /** Editions in display order, from `content/apps.json`. */
 export const APPS = catalog.apps as App[];
-
-/**
- * The Mushafs each edition offers, bundled one first (`content/layouts.json`, written by
- * `npm run update-layouts` from the apps' layout catalog). The catalog names layouts in Arabic and English
- * only: RTL pages show the Arabic names, the others the English ones.
- */
-export function layoutNames(dir: Direction): Record<EditionId, string[]> {
-    const lang = dir === 'rtl' ? 'ar' : 'en';
-    const names = layouts.layouts as Record<string, { ar: string; en: string }>;
-    return Object.fromEntries(
-        Object.entries(layouts.editions).map(([id, keys]) => [id, keys.map((k) => names[k][lang])]),
-    ) as Record<EditionId, string[]>;
-}
 
 /**
  * App Store Connect provider token (the `pt` value in a link from App Analytics' campaign link generator),

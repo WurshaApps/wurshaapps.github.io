@@ -1,62 +1,54 @@
 # Site content
 
 This directory is the **single source of truth** for wursha.com. The Angular app reads these files at
-build time and prerenders one page per language at `/<lang>/` — to change copy, edit JSON here.
+build time and prerenders every page under `/ar/` — to change copy, edit JSON here.
 
 ## Files
 
-| File                          | What it holds                                                       | Edit when…                         |
-| ----------------------------- | ------------------------------------------------------------------- | ---------------------------------- |
-| `apps.json`                   | The six editions in display order: accent colour, release prefix, store/download URLs, version | New release; URL change |
-| `<lang>.json` (14 files)      | All copy for one language; `en.json` is the master                  | Any copy change                    |
-| `layouts.json`                | The Mushafs each edition offers, with their names; written by `npm run update-layouts` | A layout is published or a catalog rule changes |
-| `blog.json`                   | Blog posts (release announcements), newest first, in en and ar      | Every app release                  |
-| `schemas/apps.schema.json`    | JSON Schema for `apps.json`                                         | Adding an app field                |
-| `schemas/layouts.schema.json` | JSON Schema for `layouts.json`                                      | Changing its shape                 |
-| `schemas/blog.schema.json`    | JSON Schema for `blog.json`                                         | Changing the post shape            |
-| `schemas/content.schema.json` | JSON Schema for every `<lang>.json`                                 | Adding/removing a field            |
-| `CONTRACT.md`                 | Every section and field, and what it controls                       | When the shape changes             |
+| File | What it holds | Edit when… |
+|---|---|---|
+| `apps.json` | The six editions in display order: accent colour, release prefix, store/download URLs, version | New release; URL change |
+| `ar.json` | All copy of the site, which is Arabic only for now; the master | Any copy change |
+| `<lang>.json` (13 other files) | The old copy of the other languages, kept in the old shape until they come back; not built or checked | When a language is brought back |
+| `catalogs/*.json` | The site's copies of the apps' catalogs: `mushafs`, `books`, `tartil`, `reciters` (verse by verse), `athkar`, `radio`, and `stats` (the counts the copy uses); written by `npm run fetch-catalogs` | Never by hand; the build refreshes them |
+| `blog.json` | Blog posts (release announcements), newest first, in en and ar | Every app release |
+| `schemas/apps.schema.json` | JSON Schema for `apps.json` | Adding an app field |
+| `schemas/blog.schema.json` | JSON Schema for `blog.json` | Changing the post shape |
+| `schemas/content.schema.json` | JSON Schema for `ar.json` (and every site language) | Adding/removing a field |
+| `CONTRACT.md` | Every section and field, and what it controls | When the shape changes |
 
 ## Editing flow
 
-1. Edit `en.json` and `ar.json` first, then the same keys in the other 12 files. Copy that also appears on
-   the store pages (edition names, scene captions) should follow the app repo's
-   `store/listings/<locale>/listing.json`, so the site and the store say the same thing.
-2. `npm run check-content` compares every file's keys with `en.json` (it also runs before `npm run build`).
+1. Edit `ar.json`. Write genuine Arabic: no translated English idioms or slogans (`specs/website-redesign.md` §5).
+2. `npm run check-content` checks every language in `SITE_LANGS` against `ar.json`: same keys, no empty text, only
+   known `{placeholders}` (it also runs before `npm run build`).
 3. Shape change (a field added or removed): update `schemas/content.schema.json`, the `Dict` interface in
    `src/app/i18n/translations.ts`, and the component that reads it.
 
-## Rules for copy
+## Counts in the copy
 
-See `specs/website-redesign.md` §5. In short: every number is counted and rounded down (50+ books,
-200+ reciters), "offline" only for what is on the device, no superlatives, say what stays in Arabic.
-`*…*` in a title marks the highlighted phrase.
+`{books}`, `{mushafs}`, `{tartilReciters}`, … in any text become the catalog's count with its noun in Arabic
+counting, from `counts` in `ar.json` and `catalogs/stats.json`, exact: «244 قارئاً». Use them instead
+of writing a number, so the copy follows the catalogs.
+
+## Catalogs
+
+`scripts/fetch-catalogs.mjs` runs before every build. It reads the catalogs the apps read on data.wursha.com and
+keeps only what the pages show, in Arabic. A catalog that can't be fetched or looks wrong keeps its committed copy,
+so commit `catalogs/` when it changes. The deploy workflow also runs every night, so the published pages follow the
+catalogs without a commit.
 
 ## Images
 
 `public/shots/{en,ar}/` is made by `npm run import-shots` from the store screenshots (see the script header).
-LTR pages use the English set, RTL pages the Arabic set.
+The site uses the Arabic set: the hero's spread and phone, and the features section's screens.
 
-`public/editions/` holds each edition's:
-- `<id>-icon.webp`: a WebP copy of the app repo's `editions/<edition>/assets/icon.png`; copy it again when an
-  app's icon changes.
-- `<id>-promo.webp` (1080x1350) and `<id>-promo-640.webp`: the edition's promo card from the latest release
-  (the blog post's images, `public/blog/<slug>/`), shown on its editions row. Its alt text is `promoAlt` in
-  `apps.json`. Replace them with the next release's cards: copy the 1080 file and make the 640 one with
-  `magick <card> -resize 640x -quality 82 <id>-promo-640.webp`.
+`public/editions/<id>-icon.webp` is a WebP copy of the app repo's `editions/<edition>/assets/icon.png`; copy it
+again when an app's icon changes. Book covers and Mushaf covers and previews load from data.wursha.com.
 
-## Store badges
-
-App Store and Google Play links (hero and each edition row) are the stores' official badges, shown as given:
-`public/badges/app-store/<lang>.svg` (Apple's black badge, from Apple's marketing tools
-`toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/<locale>`) and
-`public/badges/google-play/<lang>.png` (Google's `…/badges/static/images/badges/<lang>_badge_web_generic.png`,
-trimmed of its transparent margin with `magick -trim +repage` so both badges line up at the same height).
-Apple has no badge for az, fa, hi, ps and uz, Google none for ps: those pages show the English badge. The
-lists of languages that have their own badge are in `badge()` in `src/app/shared/catalog.ts`; update them when
-you add a file. `downloads.links.ios` / `.android` are the badges' alt text. The Mac, Windows and Linux buttons
-are drawn in CSS to match the badges (`.desktop` in `src/app/sections/editions.component.ts`, and the main app's
-in the hero, `src/app/sections/hero.component.ts`).
+The stores' badges (`public/badges/`) and the editions' promo cards (`public/editions/<id>-promo*.webp`) are not
+shown by the current pages: the download buttons are drawn in CSS (`src/app/shared/get-app.component.ts`,
+`src/app/sections/download.component.ts`).
 
 ## Releases
 
@@ -71,5 +63,5 @@ other languages under `text`; languages without one show the English text and `b
 A post's text and each of its sections may have an `image` (`{ src, alt }`, a 4:5 1080x1350 picture under
 `public/blog/<slug>/`, shown under the summary or after the section); give it `alt` text in each language.
 `npm run check-content` checks the order, slugs, that no text is empty and that every image exists.
-For a release worth announcing on the home page, also change `hero.news.text` in all 14 files: the line
+For a release worth announcing on the home page, also change `hero.news.text` in `ar.json`: the line
 above the headline links to the newest post.

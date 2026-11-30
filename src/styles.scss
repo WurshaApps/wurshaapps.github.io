@@ -1,45 +1,39 @@
-// Direction A — store-matched (specs/website-redesign.md §3). Tokens follow the App Store style A art.
+// The «حامل القرآن» design system (specs/website-redesign.md §3): deep teal, warm gold and cream, Markazi Text,
+// pill controls with 44px tap targets. Arabic only for now (SITE_LANGS), so the page is RTL.
 :root {
-    --teal: #094d59;
-    --deep: #063640;
-    --gold: #d9ae5f;
-    --gold-ink: #8c6420; // gold for text on light backgrounds (AA on white)
-    --ink: #0b2f36;
-    --ink-soft: #4a6168;
-    --mist: #eef4f4;
-    --rule: #d5e2e3;
-    --on-dark-soft: #bcd3d6;
-    --gutter: clamp(16px, 4vw, 48px);
+    --brand-deep: #0d484a;
+    --brand: #1f7a7c;
+    --on-brand: #ffffff;
+    --brand-soft: #e1efee;
+    --on-brand-soft: #145a5c;
+    --gold: #dfa131;
+    --gold-bright: #e7b24a; // gold for text and focus rings on the deep teal
+    --on-gold: #3a2604;
+    --gold-ink: #8f600e; // gold for text on light backgrounds (AA on white)
+    --gold-soft: #f8ecd0;
+    --cream: #f6f1e4;
+    --cream-muted: #b9d0cd;
+    --bg: #f4f7f6;
+    --surface: #ffffff;
+    --surface-2: #e9efee;
+    --line: #d5e0de;
+    --line-strong: #74908c;
+    --ink: #142b2c;
+    --ink-muted: #4f6564;
+    --live: #b3261e;
+    --strap: rgb(246 241 228 / 0.09);
+    --strap-light: rgb(13 72 74 / 0.07);
+    --shadow-card: 0 1px 2px rgb(13 72 74 / 0.08), 0 2px 8px rgb(13 72 74 / 0.06);
+    --shadow-cover: 0 2px 6px rgb(13 72 74 / 0.18), 0 10px 24px rgb(13 72 74 / 0.1);
+    // The lattice of the deep panels (header band, hero, page heads).
+    --lattice: repeating-linear-gradient(45deg, var(--strap) 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(-45deg, var(--strap) 0 1px, transparent 1px 34px);
+    --lattice-light: repeating-linear-gradient(45deg, var(--strap-light) 0 1px, transparent 1px 30px),
+        repeating-linear-gradient(-45deg, var(--strap-light) 0 1px, transparent 1px 30px);
+    --font: "Markazi Text", "Noto Naskh Arabic", system-ui, sans-serif;
+    --gutter: clamp(16px, 4vw, 32px);
     --max: 1200px;
-    --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='1.2'%3E%3Crect x='30' y='30' width='36' height='36'/%3E%3Crect x='30' y='30' width='36' height='36' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E");
-    --dark-panel: var(--pattern), radial-gradient(120% 90% at 70% 40%, var(--teal), var(--deep));
-    --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --leading: 1.6;
-    --heading-leading: 1.15;
-}
-
-// Script-specific families; Google Fonts serves them by unicode-range, so a page only downloads its own.
-html[lang="ar"],
-html[lang="fa"],
-html[lang="ps"] {
-    --font: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
-    --leading: 1.75;
-    --heading-leading: 1.35;
-}
-html[lang="ur"] {
-    --font: "Noto Nastaliq Urdu", "IBM Plex Sans Arabic", serif;
-    --leading: 2.1;
-    --heading-leading: 1.9;
-}
-html[lang="hi"] {
-    --font: "IBM Plex Sans", "Noto Sans Devanagari", sans-serif;
-    --leading: 1.75;
-    --heading-leading: 1.4;
-}
-html[lang="bn"] {
-    --font: "IBM Plex Sans", "Noto Sans Bengali", sans-serif;
-    --leading: 1.75;
-    --heading-leading: 1.4;
+    --header: 72px;
 }
 
 *,
@@ -60,17 +54,13 @@ html {
 
 body {
     margin: 0;
-    background: #fff;
+    background: var(--bg);
     color: var(--ink);
     font-family: var(--font);
-    font-size: 17px;
-    line-height: var(--leading);
+    font-size: 19px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-}
-
-html[dir="rtl"] body {
-    font-size: 18px;
 }
 
 img {
@@ -80,13 +70,25 @@ img {
 }
 
 a {
-    color: inherit;
+    color: var(--brand);
+}
+
+a:hover {
+    color: var(--on-brand-soft);
+}
+
+button {
+    font: inherit;
 }
 
 :focus-visible {
-    outline: 3px solid var(--gold);
-    outline-offset: 3px;
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
     border-radius: 4px;
+}
+
+.on-deep :focus-visible {
+    outline-color: var(--gold-bright);
 }
 
 h1,
@@ -94,20 +96,8 @@ h2,
 h3 {
     margin: 0;
     font-weight: 700;
-    line-height: var(--heading-leading);
+    line-height: 1.15;
     text-wrap: balance;
-}
-
-html[dir="ltr"] :is(h1, h2, h3) {
-    letter-spacing: -0.01em;
-}
-
-h2 {
-    font-size: clamp(30px, 4vw, 44px);
-}
-
-h3 {
-    font-size: clamp(24px, 2.6vw, 32px);
 }
 
 p {
@@ -115,83 +105,445 @@ p {
 }
 
 [id] {
-    scroll-margin-top: 64px;
+    scroll-margin-top: calc(var(--header) + 72px);
 }
 
-// Shared section pieces.
+// Layout.
 .wrap {
     max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
+    margin-inline: auto;
+    padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
-.section {
-    padding: clamp(64px, 9vw, 120px) 0;
+.on-deep {
+    background-color: var(--brand-deep);
+    color: var(--cream);
 }
 
-.lede {
-    max-width: 60ch;
-    margin-top: 14px;
-    color: var(--ink-soft);
-    font-size: 1.1em;
+.lattice {
+    background-image: var(--lattice);
+}
+
+.muted {
+    color: var(--ink-muted);
 }
 
 .hl {
     color: var(--gold-ink);
 }
 
-.dark .hl {
-    color: var(--gold);
+.on-deep .hl {
+    color: var(--gold-bright);
 }
 
-.note {
-    margin-top: 18px;
-    padding-inline-start: 12px;
-    border-inline-start: 2px solid var(--rule);
-    color: var(--ink-soft);
-    font-size: 14px;
+.card {
+    background: var(--surface);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
 }
 
+a.card {
+    color: var(--ink);
+    text-decoration: none;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+a.card:hover {
+    color: var(--ink);
+    box-shadow: 0 2px 4px rgb(13 72 74 / 0.1), 0 8px 20px rgb(13 72 74 / 0.1);
+}
+
+// Section headings with their count: «التفاسير  66 كتاباً».
+.sec {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-size: clamp(26px, 3vw, 32px);
+    line-height: 1.2;
+}
+
+.sec small {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ink-muted);
+}
+
+.section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.section-head h2 {
+    font-size: clamp(32px, 4vw, 44px);
+}
+
+.section-head p {
+    font-size: 21px;
+    color: var(--ink-muted);
+}
+
+// Pills.
 .btn {
     display: inline-flex;
     align-items: center;
-    padding: 13px 22px;
-    border: 1.5px solid transparent;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 24px;
+    border: 0;
     border-radius: 999px;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
     text-decoration: none;
+    cursor: pointer;
+}
+
+.btn--brand {
+    background: var(--brand);
+    color: var(--on-brand);
+}
+
+.btn--brand:hover {
+    background: var(--on-brand-soft);
+    color: var(--on-brand);
+}
+
+.btn--cream {
+    background: var(--cream);
+    color: var(--brand-deep);
+}
+
+.btn--cream:hover {
+    background: #fff;
+    color: var(--brand-deep);
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 18px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.chip:hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+}
+
+.chip[aria-pressed="true"],
+.chip[aria-current] {
+    border-color: var(--brand);
+    background: var(--brand);
+    color: var(--on-brand);
+}
+
+.tag {
+    align-self: flex-start;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--on-brand-soft);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.tag--gold {
+    background: var(--gold-soft);
+    color: var(--gold-ink);
+    font-weight: 700;
+}
+
+// Book and Mushaf covers, drawn as bound volumes.
+.cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 6px 10px 10px 6px;
+    background: var(--surface-2);
+    box-shadow: var(--shadow-cover);
+}
+
+// A cover with its title and a line under it.
+.tile {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.tile:hover {
+    color: var(--brand);
+}
+
+.tile .cover {
+    transition: transform 0.15s;
+}
+
+.tile:hover .cover {
+    transform: translateY(-3px);
+}
+
+.tile b,
+.tile span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tile b {
+    font-size: 19px;
+    line-height: 1.25;
+}
+
+.tile span {
+    color: var(--ink-muted);
+    font-size: 16px;
     line-height: 1.3;
 }
 
-.btn--primary {
-    background: var(--gold);
-    color: #2a1d05;
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 28px 22px;
 }
 
-.btn--primary:hover {
-    background: #e4bd75;
+@media (max-width: 560px) {
+    .tiles {
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+        gap: 22px 14px;
+    }
 }
 
-.btn--ghost {
-    border-color: currentColor;
-}
-
-.btn--ghost:hover {
-    background: rgb(255 255 255 / 0.08);
+// The round initial of a reciter or a station.
+.initial {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--brand);
+    font-size: 22px;
+    font-weight: 700;
 }
 
 .skip-link {
     position: absolute;
     inset-inline-start: 12px;
-    top: -60px;
+    top: -80px;
     z-index: 100;
-    padding: 10px 16px;
-    border-radius: 8px;
-    background: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--surface);
     color: var(--ink);
 }
 
 .skip-link:focus {
     top: 12px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+// Catalog pages (specs/website-redesign.md §10).
+// The sticky bar of chips under a list page's head: jump to a section or filter the list.
+.chip-bar {
+    position: sticky;
+    top: var(--header);
+    z-index: 4;
+    border-bottom: 1px solid var(--line);
+    background: rgb(244 247 246 / 0.94);
+    backdrop-filter: blur(8px);
+}
+
+.chip-bar .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-block: 12px;
+}
+
+// On phones the chips stay on one line and scroll sideways.
+@media (max-width: 760px) {
+    .chip-bar .wrap {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+}
+
+.catalog {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-block: 40px 0;
+}
+
+.catalog > section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.empty {
+    padding: 48px 0;
+    color: var(--ink-muted);
+    font-size: 21px;
+    text-align: center;
+}
+
+// A book's or a Mushaf's page: its cover and the app button in a sticky column, the facts beside it.
+.detail {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+    padding-block: 48px 0;
+}
+
+.detail-aside {
+    position: sticky;
+    top: calc(var(--header) + 32px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.detail-main {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    min-width: 0;
+}
+
+.detail-main > section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.detail-main h2 {
+    font-size: 26px;
+}
+
+.detail-title {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detail-title h1 {
+    font-size: clamp(38px, 5vw, 54px);
+    line-height: 1.1;
+}
+
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.facts > div {
+    display: flex;
+    flex: 1 1 110px;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 14px 8px;
+    text-align: center;
+}
+
+.facts > div + div {
+    border-inline-start: 1px solid var(--line);
+}
+
+.facts strong {
+    font-size: 26px;
+    line-height: 1.1;
+}
+
+.facts span {
+    color: var(--ink-muted);
+    font-size: 16px;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0 28px;
+    margin: 0;
+    padding: 6px 22px;
+    font-size: 19px;
+}
+
+.info dt,
+.info dd {
+    margin: 0;
+    padding: 12px 0;
+}
+
+.info dt {
+    color: var(--ink-muted);
+}
+
+.info dt:not(:first-of-type),
+.info dt:not(:first-of-type) + dd {
+    border-top: 1px solid var(--line);
+}
+
+.crumb-band {
+    padding-block: 14px;
+}
+
+@media (max-width: 860px) {
+    .detail {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding-top: 28px;
+    }
+
+    .detail-aside {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-end;
+    }
+
+    .detail-aside .cover {
+        width: 140px;
+    }
+
+    .detail-aside app-get-app {
+        flex: 1 1 220px;
+    }
 }

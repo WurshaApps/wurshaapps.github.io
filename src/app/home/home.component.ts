@@ -1,40 +1,24 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { I18nService } from '../i18n/i18n.service';
-import { AccountComponent } from '../sections/account.component';
-import { EditionsComponent } from '../sections/editions.component';
-import { FooterComponent } from '../sections/footer.component';
-import { HeaderComponent } from '../sections/header.component';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { BandComponent } from '../sections/band.component';
+import { DownloadComponent } from '../sections/download.component';
+import { FeaturesComponent } from '../sections/features.component';
 import { HeroComponent } from '../sections/hero.component';
-import { LibraryComponent } from '../sections/library.component';
-import { StoryComponent } from '../sections/story.component';
+import { TilesComponent } from '../sections/tiles.component';
+import { LayoutComponent } from '../shared/layout.component';
 
-/** The whole site: one page per language (specs/website-redesign.md §4). */
+/** The home page, about the main app only (specs/website-redesign.md §4). */
 @Component({
     selector: 'app-home',
-    imports: [
-        RouterLink,
-        HeaderComponent,
-        HeroComponent,
-        EditionsComponent,
-        StoryComponent,
-        LibraryComponent,
-        AccountComponent,
-        FooterComponent,
-    ],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [LayoutComponent, HeroComponent, TilesComponent, FeaturesComponent, DownloadComponent, BandComponent],
     template: `
-        <a class="skip-link" [routerLink]="[]" fragment="editions">{{ i18n.t().editions.title }}</a>
-        <app-header />
-        <main>
+        <app-layout>
             <app-hero />
-            <app-editions />
-            <app-story />
-            <app-library />
-            <app-account />
-        </main>
-        <app-footer />
+            <app-tiles />
+            <app-features />
+            <app-download />
+            <app-band />
+        </app-layout>
     `,
 })
-export class HomeComponent {
-    readonly i18n = inject(I18nService);
-}
+export class HomeComponent {}
