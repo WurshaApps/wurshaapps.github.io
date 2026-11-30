@@ -84,8 +84,8 @@ export interface TartilCatalog {
 export interface Reciter {
     key: string;
     name: string;
-    whole: { name: string; rewaya: string }[];
-    verse: { title?: string; rewaya: string }[];
+    /** Each riwaya the reciter recorded, with the styles of those recordings (مرتل، المصحف المجود…; may be empty). */
+    riwayat: { name: string; styles: string[] }[];
 }
 export interface RecitationsCatalog {
     reciters: Reciter[];

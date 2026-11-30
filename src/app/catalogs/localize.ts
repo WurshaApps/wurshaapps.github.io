@@ -56,29 +56,48 @@ export function tartil(raw: data.RawTartilCatalog, lang: Lang): data.TartilCatal
     };
 }
 
+const clean = (s: string) => s.replace(/\s+/g, ' ').replace(/\s*-\s*-\s*/g, ' - ').replace(/^[\s-]+|[\s-]+$/g, '').trim();
+
 /**
  * Both reciter catalogs as one list: a verse-by-verse reciter matched to a Tartil reciter (`tartil`) joins their entry
- * under the Tartil name, the others get their own. A verse recording's riwaya takes the Tartil catalog's name for the
- * same riwaya, so the riwaya chips don't list it twice.
+ * under the Tartil name, the others get their own. Each reciter's recordings are grouped by riwaya, each with its
+ * styles (مرتل، المصحف المجود…), without saying which catalog a recording is in:
+ * - a Tartil recording's style is its name without the riwaya in front;
+ * - a verse recording's style is its title, without a trailing «- سور كاملة»; one with no title adds only its riwaya.
+ * A verse recording's riwaya takes the Tartil catalog's name for the same riwaya, so it is listed (and chipped) once.
  */
 export function recitations(rawTartil: data.RawTartilCatalog, rawVerse: data.RawVerseRecitersCatalog, lang: Lang): data.RecitationsCatalog {
     const t = tartil(rawTartil, lang);
     const riwayaByArabic = new Map(Object.entries(rawTartil.rewayas).map(([id, n]) => [fold(n.ar), t.rewayas[id]]));
-    const byTartil = new Map<number, data.Reciter>();
-    const list: data.Reciter[] = t.reciters.map((r) => {
-        const entry = { key: `t${r.id}`, name: r.name, whole: r.moshafs.map((m) => ({ name: m.name, rewaya: t.rewayas[m.rewaya] ?? '' })), verse: [] };
-        byTartil.set(r.id, entry);
-        return entry;
-    });
+    const byTartil = new Map<number, Map<string, string[]>>();
+    const entries: { key: string; name: string; riwayat: Map<string, string[]> }[] = [];
+    const add = (riwayat: Map<string, string[]>, riwaya: string, style?: string) => {
+        if (!riwaya) return;
+        const styles = riwayat.get(riwaya) ?? [];
+        if (style && !styles.some((s) => fold(s) === fold(style))) styles.push(style);
+        riwayat.set(riwaya, styles);
+    };
+    for (const r of t.reciters) {
+        const riwayat = new Map<string, string[]>();
+        for (const m of r.moshafs) {
+            const riwaya = t.rewayas[m.rewaya] ?? '';
+            const name = m.name.replace(/\s+/g, ' ').replace(/^برواية /, '');
+            add(riwayat, riwaya, clean(name.startsWith(riwaya) ? name.slice(riwaya.length) : name));
+        }
+        byTartil.set(r.id, riwayat);
+        entries.push({ key: `t${r.id}`, name: r.name, riwayat });
+    }
     rawVerse.reciters.forEach((r, i) => {
-        const verse = r.recordings.map((x) => ({
-            title: x.title ? text(x.title, lang) : undefined,
-            rewaya: riwayaByArabic.get(fold(x.rewaya.ar)) ?? text(x.rewaya, lang).replace(/\s+/g, ' ').trim(),
-        }));
-        const joined = r.tartil === undefined ? undefined : byTartil.get(r.tartil);
-        if (joined) joined.verse.push(...verse);
-        else list.push({ key: `v${i}`, name: text(r.name, lang), whole: [], verse });
+        let riwayat = r.tartil === undefined ? undefined : byTartil.get(r.tartil);
+        if (!riwayat) entries.push({ key: `v${i}`, name: text(r.name, lang), riwayat: (riwayat = new Map()) });
+        for (const x of r.recordings) {
+            const riwaya = riwayaByArabic.get(fold(x.rewaya.ar)) ?? clean(text(x.rewaya, lang));
+            let style = x.title ? text(x.title, lang) : undefined;
+            if (style && x.title?.ar.endsWith('سور كاملة')) style = style.includes(' - ') ? style.slice(0, style.lastIndexOf(' - ')) : undefined;
+            add(riwayat, riwaya, style ? clean(style) : undefined);
+        }
     });
+    const list = entries.map((e) => ({ key: e.key, name: e.name, riwayat: [...e.riwayat].map(([name, styles]) => ({ name, styles })) }));
     return { reciters: byName(list, lang) };
 }
 

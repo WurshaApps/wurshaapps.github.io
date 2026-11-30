@@ -287,7 +287,7 @@ translation work.
 | `/ar/mushafs/<key>/` | `catalogs/mushaf.component` | Cover, previews, facts (pages, lines, size, version), features, credits, other Mushafs of its riwaya and series |
 | `/ar/library/` | `catalogs/library.component` | Every book with its cover, a category filter and a search that ignores diacritics and hamza forms |
 | `/ar/library/<column>/` | `catalogs/book.component` | The book's metadata as the app shows it: author and death year, category, language, coverage, size, summary, sample, source, tags, related books |
-| `/ar/recitations/` | `catalogs/recitations.component` | Every reciter of both catalogs (Tartil and verse by verse) once, each with every recording (riwaya and style); riwaya filter and search. `/ar/recitations/verse/` redirects here (`scripts/seo-files.mjs` MOVED) |
+| `/ar/recitations/` | `catalogs/recitations.component` | Every reciter of both catalogs (Tartil and verse by verse) once, each card listing the reciter's riwayat with the styles of their recordings (مرتل، المصحف المجود…), four until «+ N»; riwaya filter and search. `/ar/recitations/verse/` redirects here (`scripts/seo-files.mjs` MOVED) |
 | `/ar/athkar/` | `catalogs/athkar.component` | The daily athkar first, then every chapter, with search |
 | `/ar/athkar/<id>/` | `catalogs/chapter.component` | A chapter's athkar with their repeat counts and sources, previous and next chapter |
 | `/ar/radio/` | `catalogs/radio.component` | TV channels, then radio stations by kind, with country |
