@@ -71,7 +71,7 @@ const LINKABLE = /(https?:\/\/[^\s،,)]+[^\s،,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)
         p { margin: 0 0 12px; }
         ul { display: grid; gap: 8px; margin: 0 0 12px; padding-inline-start: 22px; }
         a { overflow-wrap: anywhere; }
-        .cta { max-width: 360px; margin-top: 48px; }
+        .cta { width: fit-content; margin-top: 48px; }
     `,
 })
 export class LegalPageComponent {

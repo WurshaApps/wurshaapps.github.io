@@ -182,7 +182,6 @@
                 "id": "read",
                 "label": "Oʻqish",
                 "title": "Mushafning asl sahifalari",
-                "lede": "Oʻzingiz oʻqiydigan rivoyatda, koʻzingiz oʻrgangan xatda.",
                 "points": [
                     "Hafs, Varsh, Qolun va boshqa rivoyatlarda {mushafs}; har bir xatm uchun birini tanlang",
                     "Bir nechta xatm; har birining Mushafi, joyi va qorisi alohida saqlanadi",
@@ -200,7 +199,6 @@
                 "id": "listen",
                 "label": "Tinglash",
                 "title": "{tartilReciters} tilovatlari",
-                "lede": "Surani toʻliq yoki oyatma-oyat tinglang; oʻqilayotgan oyat sahifada belgilanadi.",
                 "points": [
                     "{tartilReciters} ijrosida toʻliq suralar, pleylistlar va sevimli suralar",
                     "{verseReciters} ijrosida oyatma-oyat tilovat; uni Mushaf sahifasida kuzatib borasiz",
@@ -217,7 +215,6 @@
                 "id": "memorize",
                 "label": "Yodlash",
                 "title": "Avval takrorlash, keyin yoddan oʻqish",
-                "lede": "Takrorlar sonini, oyatlar orasidagi pauzani va tilovat tezligini sozlang; keyin yoddan oʻqing, ilova sizni soʻzma-soʻz kuzatib boradi.",
                 "points": [
                     "Oyat yoki parchani siz tanlagan marta takrorlash",
                     "Qoridan keyin qaytarishingiz uchun oyatlar orasida pauza",
@@ -234,7 +231,6 @@
                 "id": "reflect",
                 "label": "Tadabbur",
                 "title": "Har bir oyatda mufassirlar soʻzi",
-                "lede": "Tafsir, iʼrob, qiroatlar va tarjimalar, oʻqiyotgan oyatingiz yonida.",
                 "points": [
                     "Tafsir, Qurʼon ilmlari, qiroat va maʼnolar tarjimasi boʻyicha {books}",
                     "Soʻzga bosing, maʼnosi va iʼrobini koʻring",
