@@ -32,12 +32,11 @@ export function isLang(value: unknown): value is Lang {
 }
 
 /**
- * The languages the site is built in: Arabic only for now (2026-11-30). The other `content/<lang>.json` files
- * keep the copy of the previous home page until they are translated from `ar.json`; add a language here once
- * its file matches `ar.json` (`npm run check-content`). The old `/<lang>/…` addresses of the others redirect to
- * the Arabic page (scripts/seo-files.mjs).
+ * The languages the site is built in: every interface language of the apps. Each needs a `content/<lang>.json` that
+ * matches `ar.json` (`npm run check-content`). A language listed in LOCALES but not here gets redirect pages from its
+ * old addresses to the Arabic page (scripts/seo-files.mjs).
  */
-export const SITE_LANGS: readonly Lang[] = ['ar'];
+export const SITE_LANGS: readonly Lang[] = ['ar', 'en', 'az', 'bn', 'de', 'fa', 'fr', 'hi', 'id', 'ms', 'ps', 'tr', 'ur', 'uz'];
 export const SITE_LOCALES = LOCALES.filter((l) => SITE_LANGS.includes(l.code));
 
 export function isSiteLang(value: unknown): value is Lang {

@@ -4,7 +4,7 @@ import { I18nService } from '../i18n/i18n.service';
 import { CrumbsComponent } from '../shared/crumbs.component';
 import { GetAppComponent } from '../shared/get-app.component';
 import { LayoutComponent } from '../shared/layout.component';
-import { fileSize, format, languageName } from './format';
+import { fileSize, format, hijri, languageName } from './format';
 import type { BookPage } from './resolvers';
 
 /** `/ar/library/<column>/`: one book as the app's library shows it: cover, author, facts, a sample, the summary. */
@@ -26,11 +26,11 @@ import type { BookPage } from './resolvers';
                 <div class="detail-main">
                     <div class="detail-title">
                         <span class="tag">{{ page().category.title }}</span>
-                        <h1>{{ b.title }}</h1>
+                        <h1><bdi lang="ar">{{ b.title }}</bdi></h1>
                         @if (b.name) {
                             <p class="name">{{ b.name }}</p>
                         }
-                        <p class="muted by">{{ b.author }}{{ b.death ? ' · ' + t.book.died + ' ' + b.death : '' }}</p>
+                        <p class="muted by"><bdi lang="ar">{{ b.author }}</bdi>@if (b.death) { · {{ t.book.died }} <bdi>{{ death(b.death) }}</bdi>}</p>
                     </div>
                     <div class="card facts">
                         @if (b.size) {
@@ -48,14 +48,14 @@ import type { BookPage } from './resolvers';
                         <section>
                             <h2>{{ t.book.sample }}</h2>
                             <figure class="card sample">
-                                <figcaption>{{ s.ref }}</figcaption>
-                                <p [attr.lang]="b.language ?? null" [attr.dir]="b.language && !rtl() ? 'ltr' : null">{{ s.text }}</p>
+                                <figcaption lang="ar">{{ s.ref }}</figcaption>
+                                <p [attr.lang]="b.language ?? 'ar'" [attr.dir]="rtl() ? 'rtl' : 'ltr'">{{ s.text }}</p>
                             </figure>
                         </section>
                     }
                     <section class="about">
                         <h2>{{ t.book.about }}</h2>
-                        <p class="summary">{{ b.summary }}</p>
+                        <p class="summary" lang="ar" dir="rtl">{{ b.summary }}</p>
                         @if (b.source) {
                             <p class="muted source">{{ fmt(t.book.source, { source: b.source }) }}</p>
                         }
@@ -83,8 +83,8 @@ import type { BookPage } from './resolvers';
                         @for (o of page().related; track o.column) {
                             <a class="tile" [routerLink]="['/', lang, 'library', o.column]">
                                 <img class="cover" [src]="o.coverFull" alt="" width="300" height="400" loading="lazy" />
-                                <b>{{ o.title }}</b>
-                                <span>{{ o.author }}</span>
+                                <b><bdi lang="ar">{{ o.title }}</bdi></b>
+                                <span><bdi lang="ar">{{ o.author }}</bdi></span>
                             </a>
                         }
                     </div>
@@ -112,13 +112,17 @@ export class BookComponent {
     readonly page = input.required<BookPage>();
     readonly fmt = format;
 
+    death(years: string) {
+        return hijri(years, this.i18n.t().catalogs.book, this.i18n.comma());
+    }
+
     readonly coverage = computed(() => {
         const c = this.page().book.coverage ?? 1;
         return c >= 0.995 ? this.i18n.t().catalogs.book.facts.full : `${Math.round(c * 100)}%`;
     });
     readonly language = computed(() => {
         const code = this.page().book.language;
-        return code ? languageName(code) : this.i18n.t().catalogs.book.facts.arabic;
+        return code ? languageName(code, this.i18n.lang()) : this.i18n.t().catalogs.book.facts.arabic;
     });
     readonly rtl = computed(() => ['ar', 'fa', 'ur', 'ps'].includes(this.page().book.language ?? 'ar'));
 

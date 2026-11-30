@@ -38,9 +38,9 @@ export function postText(post: Post, lang: Lang): { text: PostText; lang: Lang }
 
 /**
  * "25 October 2026" in the page language, written the way `privacy.updated` is: Gregorian calendar
- * everywhere (Persian and Pashto default to the solar one) and Western digits on Arabic pages.
+ * everywhere (Persian and Pashto default to the solar one) and Western digits (0–9) in every language.
  */
 export function formatDate(date: string, lang: Lang): string {
-    const locale = lang === 'en' ? 'en-GB' : lang === 'ar' ? 'ar-u-ca-gregory-nu-latn' : `${lang}-u-ca-gregory`;
+    const locale = lang === 'en' ? 'en-GB' : `${lang}-u-ca-gregory-nu-latn`;
     return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 }

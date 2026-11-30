@@ -85,8 +85,9 @@ export class DownloadComponent {
         const [before, after] = t.download.editions.split('{apps}');
         const apps = APPS.slice(1);
         const parts: { text: string; href?: string }[] = [{ text: before }];
+        const joiners = this.i18n.listJoiners(apps.length);
         apps.forEach((app, i) => {
-            if (i > 0) parts.push({ text: i === apps.length - 1 ? '، و' : '، ' });
+            if (joiners[i]) parts.push({ text: joiners[i] });
             parts.push({ text: t.editions.list[app.id as EditionId].name, href: storeUrl(app, 'android', lang) ?? storeUrl(app, 'ios', lang) });
         });
         parts.push({ text: after ?? '' });

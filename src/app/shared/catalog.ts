@@ -1,5 +1,5 @@
 import catalog from '@content/apps.json';
-import type { Direction } from '../i18n/locales';
+import type { Lang } from '../i18n/locales';
 import type { EditionId, Platform, SceneId } from '../i18n/translations';
 
 export interface App {
@@ -54,16 +54,11 @@ export function badge(platform: 'ios' | 'android', lang: string): string {
 }
 
 /**
- * Screenshots (scripts/import-shots.mjs): clean captures of the current app, drawn in a CSS iPhone by `app-device`.
- * The site is Arabic only, so every page uses the Arabic set (`ar`); `en` holds older English captures for when LTR
- * languages come back, and the radio, tv, recite and memorize scenes exist in Arabic only.
+ * Screenshots (scripts/import-shots.mjs): clean captures of the current app in each site language
+ * (`public/shots/<lang>/`), drawn in a CSS iPhone by `app-device`. The memorization test exists in Arabic only.
  */
-export function shotSet(dir: Direction): 'en' | 'ar' {
-    return dir === 'rtl' ? 'ar' : 'en';
-}
+const ARABIC_ONLY = new Set<SceneId>(['memorize']);
 
-const ARABIC_ONLY = new Set<SceneId>(['radio', 'tv', 'recite', 'memorize']);
-
-export function sceneImage(scene: SceneId, dir: Direction): string {
-    return `shots/${ARABIC_ONLY.has(scene) ? 'ar' : shotSet(dir)}/${scene}.webp`;
+export function sceneImage(scene: SceneId, lang: Lang): string {
+    return `shots/${ARABIC_ONLY.has(scene) ? 'ar' : lang}/${scene}.webp`;
 }

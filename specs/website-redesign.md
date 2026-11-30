@@ -1,8 +1,8 @@
 # wursha.com Redesign — Proposal & Plan
 
-> **Status (2026-11-30):** The 2026 redesign (W16–W21) replaces Direction A: Arabic only, the main app alone on the
-> home page, and prerendered catalog pages for the Mushafs, books, recitations, athkar and radio (§10). Open: the
-> other 13 languages, in the new shape.
+> **Status (2026-11-30):** The 2026 redesign (W16–W24) replaces Direction A: the main app alone on the home page,
+> prerendered catalog pages for the Mushafs, books, recitations, athkar and radio (§10), in the apps' 14 interface
+> languages (W24).
 >
 > Companion to the app repo's `specs/appstore-overhaul.md` and `specs/playstore-overhaul.md`: the
 > website should tell **the same story, in the same look, with the same words** as the new store
@@ -84,7 +84,7 @@ What we already have and should reuse:
 | W13 | Edition rows, no tag line (2026-11-12) | The riwaya · series line under each edition's name is removed (and its `riwaya` / `series` fields); the name and its one-line description stay. This replaces W7's "Hafs riwaya labels stay" |
 | W14 | v38 features lead the story (2026-11-18) | The hero subtitle names live Quran radio and TV and the memorization test; the story opens with three scenes for them (`radio`, `tv`, `recite`) before the seven store scenes. Their screens are the v38 promo screens in Arabic UI only (`ar` set on every page); `recite` notes the three apps that have it (Quran Holder, Tajweed, Shamarly) |
 | W15 | Desktop downloads in the hero; v39 (2026-11-28) | The hero's store badges are followed by the main app's Mac and Windows buttons, drawn like the editions row's (`.desktop`), so every platform is one click from the top. The hero subtitle adds the v39 book reader and root search; the edition icons and favicon are the 2026 icons, and the main app's promo card is the v39 cover |
-| W16 | Arabic only (2026-11-30) | The site is Arabic only until the other languages are rewritten for the new pages: `SITE_LANGS = ['ar']`, no language picker, no `hreflang`. The old `/<lang>/…` addresses are `noindex` redirect pages to `/ar/…` that keep the old anchors (scripts/seo-files.mjs) |
+| W16 | Arabic only (2026-11-30, replaced by W24) | The site was Arabic only until the other languages are rewritten for the new pages: `SITE_LANGS = ['ar']`, no language picker, no `hreflang`; the old `/<lang>/…` addresses were `noindex` redirect pages to `/ar/…` |
 | W17 | The main app alone on the home page (2026-11-30) | The home page is about «حامل القرآن» only. The specialized editions are one line in the download section, each name linked to its store page; the editions rows, promo cards and store badges are gone |
 | W18 | 2026 design system (2026-11-30) | The app's 2026 look: Markazi Text, deep teal `--brand-deep` #0d484a with warm gold #dfa131, cream buttons on deep panels, the lattice pattern on deep panels only, pills with 44px tap targets; digits 0–9; no stars or crescents. Tokens are in `src/styles.scss` |
 | W19 | Home page order (2026-11-30) | Header · hero (name, tagline, one device-aware download button, the spread and a phone) · «أقسام التطبيق» tiles linking to the catalog pages · «أبواب التطبيق» tabs · download (five platforms and the editions line) · library, languages and account cards · footer |
@@ -92,6 +92,7 @@ What we already have and should reuse:
 | W21 | Genuine Arabic copy (2026-11-30) | Copy is written in Arabic, not translated: no English idioms or slogans carried over (W5's hero line is dropped). Counts come from the catalogs through `{tokens}` with Arabic counting forms |
 | W22 | Footer and legal pages name no edition series (2026-11-30) | The footer says «تطبيقات المصاحف من إنتاج الورشة الرقمية للتطبيقات» and the privacy policy and license «تطبيقات المصاحف من الورشة الرقمية للتطبيقات», without «خير زاد»; the blog and the catalog keep the name |
 | W23 | Screens in 3D, and motion (2026-11-30) | Screenshots are clean captures of the current app; the site draws the iPhone in CSS with depth, glare, shadow and a floor reflection (`app-device`). The hero shows the spread as an open book in 3D with the tafsir phone turned towards it; each feature tab fans its screens in 3D, the chosen one in front. Both follow the pointer (`appTilt`). Sections rise into view (`appReveal`), covers turn on their spine on hover, the hero enters in steps. Everything stops with `prefers-reduced-motion` |
+| W24 | The 14 languages are back (2026-11-30) | `SITE_LANGS` is every interface language of the apps. Each `content/<lang>.json` translates `ar.json` as natural copy with the app's own terms. A language picker (header, mobile menu, footer) links to the same page in each language and saves the choice for `/`; `hreflang` links join them. Catalog names follow the app exactly: translated where the catalog translates them (§10.2), Arabic where the app keeps them Arabic. Each language has its own screenshots (`public/shots/<lang>/`); Urdu is set in Nastaliq, Hindi and Bengali in Noto Sans |
 
 ### 3.1 Principles
 
@@ -294,7 +295,9 @@ translation work.
 
 ### 10.2 Data
 
-- `scripts/fetch-catalogs.mjs` (prebuild) reads data.wursha.com — `catalog.json` (the Madina edition's allowed layouts), `books.json`, `tartil.json` and `tartil-ar.json`, `verse-reciters.json`, `athkar.json`, `radio.json` and `tv.json` — and writes the Arabic fields the pages show to `content/catalogs/<name>.json`, plus `stats.json` with the counts.
+- `scripts/fetch-catalogs.mjs` (prebuild) reads data.wursha.com — `catalog.json` (the Madina edition's allowed layouts), `books.json`, `tartil.json` and `tartil-ar.json`, `verse-reciters.json`, `athkar.json`, `radio.json` and `tv.json` — and every `tartil-<lang>.json` the core lists, and writes the fields the pages show to `content/catalogs/<name>.json`, plus `stats.json` with the counts.
+- Names keep the catalog's translations as `{ ar, en, … }` (site languages only): Mushaf names, descriptions, riwayat, publishers, years, credits and series; verse reciters, their titles and riwayat; Tartil reciters, moshafs and riwayat; athkar chapter names; radio and TV names and owners; book tags and sources (stored once by key). `src/app/catalogs/localize.ts` picks the page's language with the app's fallbacks: lang → en → ar, athkar chapters lang → ar. Lists are sorted in the page's language.
+- Book titles, authors, summaries and samples, and athkar texts and notes, stay Arabic on every page, as in the app, marked `lang="ar"`. Book categories, credit roles and «سور كاملة» are interface words, in `content/<lang>.json`.
 - Covers: the big cover (a Mushaf's `cover`, a book's `art.full`) everywhere, lists included; the small one is the app's thumbnail and the site doesn't keep it.
 - Withdrawn or disabled items are left out. A catalog that fails to fetch or fails its sanity check keeps its committed copy, so the build never loses pages.
 - `src/app/catalogs/data.ts` imports each file on demand, so a catalog's data loads only on its own pages.

@@ -1,8 +1,13 @@
 #!/usr/bin/env node
-// Fetches the catalogs the apps read (data.wursha.com) and writes the site's Arabic copies to content/catalogs/:
-// the Mushafs of the main app, the books, the Tartil and verse-by-verse reciters, the athkar, and the radio
-// stations and TV channels. The catalog pages (/ar/mushafs/, /ar/library/, …) are prerendered from these files,
-// one page per list and per item (specs/website-redesign.md §10).
+// Fetches the catalogs the apps read (data.wursha.com) and writes the site's copies to content/catalogs/: the
+// Mushafs of the main app, the books, the Tartil and verse-by-verse reciters, the athkar, and the radio stations
+// and TV channels. The catalog pages (/<lang>/mushafs/, /<lang>/library/, …) are prerendered from these files, one
+// page per list and per item (specs/website-redesign.md §10).
+//
+// A name the catalog translates is kept as `{ ar, en, … }` (site languages only), and the site picks it with the
+// app's own fallback (src/app/catalogs/localize.ts). Text the app shows only in Arabic (book titles, authors and
+// summaries, athkar texts) stays a plain Arabic string. Labels the app takes from its interface strings (book
+// categories, credit roles) are keys here and words in content/<lang>.json.
 //
 // Runs before every build (package.json "prebuild"). A catalog that can't be fetched or doesn't look right keeps
 // its last committed copy, so a build never fails or loses pages because the data host is down. `--offline`
@@ -30,7 +35,16 @@ async function get(file) {
     }
 }
 
-const ar = (v) => (typeof v === 'string' ? v : (v?.ar ?? v?.en ?? ''));
+// content/<lang>.json languages (src/app/i18n/locales.ts LOCALES).
+const SITE = ['ar', 'en', 'az', 'bn', 'de', 'fa', 'fr', 'hi', 'id', 'ms', 'ps', 'tr', 'ur', 'uz'];
+/** A catalog name with its translations, `{ ar, en, … }`; `ar` is always there (the English one when it isn't). */
+function tr(v) {
+    if (v == null || v === '') return undefined;
+    if (typeof v === 'string') return { ar: v.trim() };
+    const o = Object.fromEntries(SITE.filter((l) => typeof v[l] === 'string' && v[l].trim()).map((l) => [l, v[l].trim()]));
+    o.ar ??= o.en ?? Object.values(o)[0];
+    return o.ar ? o : undefined;
+}
 /** Aya index (1-based, over the whole Quran) → «البقرة 2». */
 function verseRef(index) {
     let n = index;
@@ -42,18 +56,13 @@ function verseRef(index) {
 }
 const strip = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && !v.length)));
 
-// Book categories in the Aya page's tab order (app repo SPEC.md §12.17a), with the tab's name.
-const BOOK_CATEGORIES = [
-    { key: 'tafseer', title: 'التفاسير', tab: 'تفاسير' },
-    { key: 'short', title: 'المختصرات', tab: 'مختصرات' },
-    { key: 'qeraat', title: 'القراءات', tab: 'قراءات' },
-    { key: 'quranSciences', title: 'علوم القرآن', tab: 'علوم القرآن' },
-    { key: 'translation', title: 'ترجمات المعاني', tab: 'ترجمات' },
-];
+// Book categories in the Aya page's tab order (app repo SPEC.md §12.17a); their names are in content/<lang>.json
+// (catalogs.library.categories).
+const BOOK_CATEGORIES = ['tafseer', 'short', 'qeraat', 'quranSciences', 'translation'];
 
 function books(src) {
     if (src.format !== 1 || !Array.isArray(src.books) || src.books.length < 50) throw new Error('unexpected books.json');
-    const cats = new Set(BOOK_CATEGORIES.map((c) => c.key));
+    const cats = new Set(BOOK_CATEGORIES);
     const list = src.books
         // `quranu` is the verse text itself (db "quran"), not a book of the store.
         .filter((b) => b.db !== 'quran' && cats.has(b.category) && b.art?.small)
@@ -66,10 +75,11 @@ function books(src) {
                 author: b.author,
                 death: b.death && b.death !== '—' ? b.death : undefined,
                 category: b.category,
-                language: b.language ? ar(b.language.name ?? b.language) : undefined,
+                language: typeof b.language === 'string' ? b.language : undefined,
                 summary: b.summary,
-                source: b.source ? ar(src.sources?.[b.source]?.name) : undefined,
-                tags: (b.tags ?? []).map((t) => ar(src.tags?.[t]?.name)).filter(Boolean),
+                // Keys of `sources` and `tags` below.
+                source: src.sources?.[b.source]?.name ? b.source : undefined,
+                tags: (b.tags ?? []).filter((t) => src.tags?.[t]?.name),
                 coverage: b.coverage,
                 sample: b.sample?.text ? { ref: verseRef(b.sample.aya), text: b.sample.text } : undefined,
                 // The big cover everywhere, lists included (the small one is the app's thumbnail).
@@ -79,13 +89,19 @@ function books(src) {
                 updatedAt: b.updatedAt,
             });
         });
-    return { release: src.release, categories: BOOK_CATEGORIES, books: list };
+    const names = (keys, of) => Object.fromEntries([...new Set(keys)].map((k) => [k, tr(of[k].name)]));
+    return {
+        release: src.release,
+        categories: BOOK_CATEGORIES,
+        sources: names(list.flatMap((b) => b.source ?? []), src.sources ?? {}),
+        tags: names(list.flatMap((b) => b.tags ?? []), src.tags ?? {}),
+        books: list,
+    };
 }
 
 // The series in the order the Mushafs page lists them.
 const SERIES = ['madina', 'kfgqpc', 'shamarly', 'tajweed', 'libya', 'khairzad', 'nahas', 'other'];
 const FEATURES = ['words', 'farsh', 'lines', 'info', 'hamsh', 'legend'];
-const ROLES = { printed: 'طباعة', published: 'نشر', prepared: 'المصحف من إعداد' };
 
 function mushafs(src) {
     const main = src.editions?.Madina;
@@ -95,17 +111,18 @@ function mushafs(src) {
         const l = src.layouts[key];
         return strip({
             key,
-            name: ar(l.name),
-            shortName: ar(l.shortName),
-            description: ar(l.description),
-            riwaya: ar(l.riwaya?.name),
+            name: tr(l.name),
+            shortName: tr(l.shortName),
+            description: tr(l.description),
+            riwaya: tr(l.riwaya?.name),
             riwayaKey: l.riwaya?.key,
             series: l.series,
-            publisher: l.publisher ? ar(l.publisher) : undefined,
+            publisher: tr(l.publisher),
+            // `role` is printed, published or prepared (catalogs.mushaf.roles).
             credits: (l.credits ?? [])
-                .map((c) => ({ role: ROLES[c.role] ?? '', name: ar(src.publishers?.[c.publisher]?.name) }))
+                .map((c) => ({ role: c.role, name: tr(src.publishers?.[c.publisher]?.name) }))
                 .filter((c) => c.name),
-            year: l.year ? ar(l.year) : undefined,
+            year: tr(l.year),
             pages: l.pages,
             lines: l.lines,
             features: FEATURES.filter((f) => l.capabilities?.[f]),
@@ -118,28 +135,40 @@ function mushafs(src) {
         });
     });
     const used = new Set(list.map((m) => m.series));
-    const series = SERIES.filter((s) => used.has(s) && src.series?.[s]).map((s) => ({ key: s, title: ar(src.series[s].name) }));
+    const series = SERIES.filter((s) => used.has(s) && src.series?.[s]).map((s) => ({ key: s, title: tr(src.series[s].name) }));
     for (const m of list) if (!series.some((s) => s.key === m.series)) m.series = 'other';
-    if (list.some((m) => m.series === 'other') && !series.some((s) => s.key === 'other')) series.push({ key: 'other', title: 'مصاحف أخرى' });
+    // Without a title, «other» takes catalogs.mushafs.other.
+    if (list.some((m) => m.series === 'other') && !series.some((s) => s.key === 'other')) series.push({ key: 'other' });
     return { updatedAt: src.updatedAt, series, mushafs: list };
 }
 
-function tartil(core, names) {
-    if (!Array.isArray(core.reciters) || !Array.isArray(names.reciters)) throw new Error('unexpected tartil.json');
-    const nameOf = new Map(names.reciters.map((r) => [r.id, r]));
+// Tartil names come from tartil-<lang>.json, one file per language the catalog lists (app repo specs/tartil.md §2.2).
+async function tartil(core) {
+    if (!Array.isArray(core.reciters) || !Array.isArray(core.languages)) throw new Error('unexpected tartil.json');
+    const langs = core.languages.filter((l) => SITE.includes(l));
+    const files = await Promise.all(langs.map((l) => get(`tartil-${l}.json`)));
+    const byLang = new Map(langs.map((l, i) => [l, files[i]]));
+    const ar = byLang.get('ar');
+    if (!Array.isArray(ar?.reciters)) throw new Error('unexpected tartil-ar.json');
+    /** `{ ar, en, … }` of one name, read from each language's file with `pick`. */
+    const names = (pick) => tr(Object.fromEntries(langs.map((l) => [l, pick(byLang.get(l))]).filter(([, v]) => v)));
+    const reciterIn = (file, id) => file.reciters?.find((r) => r.id === id);
     const reciters = core.reciters
         .map((r) => {
-            const n = nameOf.get(r.id);
-            if (!n?.name) return null;
-            const moshafName = new Map((n.moshaf ?? []).map((m) => [m.id, m.name]));
+            // A reciter the Arabic file doesn't name isn't shown, as before.
+            if (!reciterIn(ar, r.id)?.name) return null;
             const moshafs = r.moshaf
-                .map((m) => ({ name: moshafName.get(m.id), rewaya: m.rewaya_id, surahs: m.surah_total }))
-                .filter((m) => m.name);
-            return moshafs.length ? { id: r.id, name: n.name.trim(), moshafs } : null;
+                .map((m) => ({
+                    name: names((f) => reciterIn(f, r.id)?.moshaf?.find((x) => x.id === m.id)?.name),
+                    rewaya: m.rewaya_id,
+                    surahs: m.surah_total,
+                }))
+                .filter((m) => m.name?.ar);
+            return moshafs.length ? { id: r.id, name: names((f) => reciterIn(f, r.id)?.name), moshafs } : null;
         })
-        .filter(Boolean)
-        .sort((a, b) => a.name.localeCompare(b.name, 'ar'));
-    const rewayas = Object.fromEntries((names.rewayas ?? []).map((r) => [r.id, r.name]));
+        .filter(Boolean);
+    const ids = new Set((ar.rewayas ?? []).map((r) => r.id));
+    const rewayas = Object.fromEntries([...ids].map((id) => [id, names((f) => f.rewayas?.find((x) => x.id === id)?.name)]));
     return { release: core.release, rewayas, reciters };
 }
 
@@ -148,13 +177,18 @@ function verseReciters(src) {
     const groups = new Map();
     for (const r of src.reciters) {
         if (r.withdrawn || r.disabled) continue;
-        const name = ar(r.name);
-        if (!groups.has(name)) groups.set(name, []);
-        groups.get(name).push(
-            strip({ title: r.title ? ar(r.title) : r.surahs ? 'سور كاملة' : undefined, rewaya: ar(src.rewayas?.[r.rewaya]) || r.rewaya.replace(/\./g, ' ') }),
+        const name = tr(r.name);
+        if (!groups.has(name.ar)) groups.set(name.ar, { name, recordings: [] });
+        groups.get(name.ar).recordings.push(
+            strip({
+                title: tr(r.title),
+                // A recording of whole surahs with no title of its own: «سور كاملة» (catalogs.recitations.wholeSurahs).
+                whole: !r.title && r.surahs ? true : undefined,
+                rewaya: tr(src.rewayas?.[r.rewaya]) ?? { ar: r.rewaya.replace(/\./g, ' ') },
+            }),
         );
     }
-    return { release: src.release, reciters: [...groups].map(([name, recordings]) => ({ name, recordings })) };
+    return { release: src.release, reciters: [...groups.values()] };
 }
 
 function athkar(src) {
@@ -163,7 +197,8 @@ function athkar(src) {
         release: src.release,
         categories: src.categories.map((c) => ({
             id: c.id,
-            title: c.category.trim(),
+            // The app shows `names[lang]`, else the Arabic: no English step (localize.ts).
+            title: tr({ ...c.names, ar: c.category }),
             items: c.items.map((i) => strip({ text: i.text.trim(), note: i.footnote?.trim(), count: i.count })),
         })),
     };
@@ -173,15 +208,15 @@ function radio(stations, tv) {
     if (!Array.isArray(stations.stations) || !Array.isArray(tv.channels)) throw new Error('unexpected radio.json / tv.json');
     return {
         release: stations.release,
-        stations: stations.stations.filter((s) => !s.withdrawn).map((s) => strip({ id: s.id, name: ar(s.names), kind: s.kind, country: s.country })),
-        channels: tv.channels.filter((c) => !c.withdrawn).map((c) => strip({ id: c.id, name: ar(c.names), owner: ar(c.owner), kind: c.kind, country: c.country })),
+        stations: stations.stations.filter((s) => !s.withdrawn).map((s) => strip({ id: s.id, name: tr(s.names), kind: s.kind, country: s.country })),
+        channels: tv.channels.filter((c) => !c.withdrawn).map((c) => strip({ id: c.id, name: tr(c.names), owner: tr(c.owner), kind: c.kind, country: c.country })),
     };
 }
 
 const JOBS = [
     { out: 'mushafs', files: ['catalog.json'], make: mushafs },
     { out: 'books', files: ['books.json'], make: books },
-    { out: 'tartil', files: ['tartil.json', 'tartil-ar.json'], make: tartil },
+    { out: 'tartil', files: ['tartil.json'], make: tartil },
     { out: 'reciters', files: ['verse-reciters.json'], make: verseReciters },
     { out: 'athkar', files: ['athkar.json'], make: athkar },
     { out: 'radio', files: ['radio.json', 'tv.json'], make: radio },
@@ -193,7 +228,7 @@ for (const job of JOBS) {
     const target = join(OUT, `${job.out}.json`);
     if (!offline) {
         try {
-            const result = job.make(...(await Promise.all(job.files.map(get))));
+            const result = await job.make(...(await Promise.all(job.files.map(get))));
             await writeFile(target, JSON.stringify(result) + '\n');
         } catch (err) {
             if (!existsSync(target)) throw new Error(`${job.out}: ${err.message}, and there is no committed copy`);

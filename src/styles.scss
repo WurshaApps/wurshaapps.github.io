@@ -1,5 +1,5 @@
 // The «حامل القرآن» design system (specs/website-redesign.md §3): deep teal, warm gold and cream, Markazi Text,
-// pill controls with 44px tap targets. Arabic only for now (SITE_LANGS), so the page is RTL.
+// pill controls with 44px tap targets. Arabic, Persian, Urdu and Pashto pages are RTL, the others LTR.
 :root {
     --brand-deep: #0d484a;
     --brand: #1f7a7c;
@@ -603,3 +603,12 @@ a.card:hover {
         transition-duration: 1ms !important;
     }
 }
+
+// Scripts Markazi Text doesn't cover: Urdu in Nastaliq, Hindi and Bengali in Noto Sans (fonts loaded by I18nService on
+// those pages only). Arabic-only catalog text (book titles, athkar) marked `lang="ar"` keeps Markazi Text.
+html:lang(ur) body { font-family: 'Noto Nastaliq Urdu', var(--font); }
+// Nastaliq climbs and drops far beyond the line box: every Urdu line gets the room it needs, headings included.
+html:lang(ur) body :not([lang='ar'], [lang='ar'] *) { line-height: 2 !important; }
+html:lang(hi) body { font-family: 'Noto Sans Devanagari', var(--font); }
+html:lang(bn) body { font-family: 'Noto Sans Bengali', var(--font); }
+html:not(:lang(ar)) [lang='ar'] { font-family: var(--font); }

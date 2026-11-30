@@ -1,6 +1,6 @@
 # Content contract
 
-`ar.json` is the master: every language in `SITE_LANGS` (`src/app/i18n/locales.ts`, only `ar` for now) has its shape,
+`ar.json` is the master: every language in `SITE_LANGS` (`src/app/i18n/locales.ts`, the 14 interface languages of the apps) has its shape,
 checked by `npm run check-content` against `schemas/content.schema.json` and the `Dict` interface in
 `src/app/i18n/translations.ts`. `{name}` tokens: a key of `counts` becomes that catalog's count (content/README.md
 "Counts in the copy"); the others are filled by the component that reads the text, and check-content rejects unknown ones.
@@ -62,7 +62,7 @@ Notes:
   `DeviceService` switches it to the visitor's platform. `hero.more` (with `{platforms}`) lists the other platforms.
 - `hero.cta` is the blog posts' download button.
 - `features.tabs[].id` is one of read, listen, memorize, reflect, athkar, radio; each `shots` id picks
-  `public/shots/ar/<id>.webp`. `note` is an optional line under the points.
+  `public/shots/<lang>/<id>.webp`. `note` is an optional line under the points.
 - `download.editions` must contain `{apps}`: the specialized editions' names, each linked to its Google Play page
   (App Store when it has none).
 - `editions.list` keys must match `apps.json` ids.
@@ -71,6 +71,10 @@ Notes:
   radio catalog needs its name here, or the page shows the code.
 - `catalogs.getAppNote`: the fine print under «اقرأه في حامل القرآن», one line per target: `any` (the download
   section, before the device is known), `ios`, `android`, `mac`, `windows`, `linux` (the .deb), `flathub`.
+- `catalogs.library.categories`: each book category's name and its Aya page tab (`whereText`'s `{tab}`), in the
+  app's words; `catalogs.mushaf.roles`: the credit roles printed, published, prepared; `catalogs.mushafs.other`: the
+  series of Mushafs in none; `catalogs.book.hijri`: a death year, «{n} هـ».
+- `nav.language`: the language picker's label (header, mobile menu, footer).
 - `catalogs.athkar.chapterDescription` uses `{title}` and `{count}`; `catalogs.athkar.times` is the «تكرار» count.
 
 ## `apps.json`

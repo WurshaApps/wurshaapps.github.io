@@ -1,36 +1,264 @@
 {
     "$schema": "./schemas/content.schema.json",
     "meta": {
-        "title": "Wursha — Quran Mushaf apps with tafsir and recitation",
-        "description": "Five Mushaf editions (Madina, Tajweed, Warsh, Qalun, Shamarly) with 50+ tafsir and translation books and 200+ reciters. Free, with no ads, for iPhone, iPad, Android, Mac and Windows."
+        "title": "Quran Holder: recite from your Mushaf, reflect with the scholars — Wursha",
+        "description": "Quran Holder by Wursha: {mushafs} with their original pages, {books} of tafsir, qira'at, Quran sciences and translation, recitations by {tartilReciters}, adhkar and Quran radio. Free, with no ads, for iPhone, iPad, Android, Mac, Windows and Linux."
     },
     "brand": "Wursha",
     "nav": {
-        "editions": "Editions",
-        "features": "Features",
+        "label": "Sections",
+        "home": "Home",
+        "mushafs": "Mushafs",
         "library": "Library",
+        "recitations": "Recitations",
+        "athkar": "Adhkar",
+        "radio": "Radio & TV",
         "blog": "Blog",
-        "language": "Language"
+        "download": "Download the app",
+        "language": "Language",
+        "menu": "Menu",
+        "close": "Close menu",
+        "skip": "Skip to content"
     },
-    "hero": {
-        "title": "The *Mushaf* you know, with everything around it",
-        "subtitle": "25+ Mushafs to choose from for each khatma, 50+ books of tafsir and translation, 200+ reciters, live Quran radio and TV, a memorization test, a book reader with highlights and notes, and Quran search by root, in one app. Free, with no ads.",
-        "cta": "Download free",
-        "ctaSecondary": "Choose your Mushaf",
-        "platforms": "For iPhone, iPad, Android, Mac and Windows.",
-        "imageAlt": "Two facing pages of the Madina Mushaf in the app",
-        "news": {
-            "label": "New",
-            "text": "Version 39: a new design, a book reader, and Quran search by root"
+    "counts": {
+        "mushafs": {
+            "one": "1 Mushaf",
+            "two": "2 Mushafs",
+            "few": "{n} Mushafs",
+            "many": "{n} Mushafs",
+            "hundred": "{n} Mushafs"
+        },
+        "riwayat": {
+            "one": "1 riwaya",
+            "two": "2 riwayat",
+            "few": "{n} riwayat",
+            "many": "{n} riwayat",
+            "hundred": "{n} riwayat"
+        },
+        "books": {
+            "one": "1 book",
+            "two": "2 books",
+            "few": "{n} books",
+            "many": "{n} books",
+            "hundred": "{n} books"
+        },
+        "tartilReciters": {
+            "one": "1 reciter",
+            "two": "2 reciters",
+            "few": "{n} reciters",
+            "many": "{n} reciters",
+            "hundred": "{n} reciters"
+        },
+        "tartilRecordings": {
+            "one": "1 recording",
+            "two": "2 recordings",
+            "few": "{n} recordings",
+            "many": "{n} recordings",
+            "hundred": "{n} recordings"
+        },
+        "verseReciters": {
+            "one": "1 reciter",
+            "two": "2 reciters",
+            "few": "{n} reciters",
+            "many": "{n} reciters",
+            "hundred": "{n} reciters"
+        },
+        "verseRecordings": {
+            "one": "1 recording",
+            "two": "2 recordings",
+            "few": "{n} recordings",
+            "many": "{n} recordings",
+            "hundred": "{n} recordings"
+        },
+        "athkarChapters": {
+            "one": "1 chapter",
+            "two": "2 chapters",
+            "few": "{n} chapters",
+            "many": "{n} chapters",
+            "hundred": "{n} chapters"
+        },
+        "athkar": {
+            "one": "1 dhikr",
+            "two": "2 adhkar",
+            "few": "{n} adhkar",
+            "many": "{n} adhkar",
+            "hundred": "{n} adhkar"
+        },
+        "stations": {
+            "one": "1 station",
+            "two": "2 stations",
+            "few": "{n} stations",
+            "many": "{n} stations",
+            "hundred": "{n} stations"
+        },
+        "channels": {
+            "one": "1 channel",
+            "two": "2 channels",
+            "few": "{n} channels",
+            "many": "{n} channels",
+            "hundred": "{n} channels"
         }
     },
+    "hero": {
+        "title": "Recite from your Mushaf, *reflect with the words of the scholars*",
+        "subtitle": "{mushafs} with their original pages, {books} of tafsir, qira'at, Quran sciences and translation, and recitations by {tartilReciters}, all in one app. Free, with no ads.",
+        "cta": "Download the app",
+        "download": {
+            "any": {
+                "title": "Download the app",
+                "sub": "Free for all your devices"
+            },
+            "ios": {
+                "title": "Download for iPhone and iPad",
+                "sub": "Free on the App Store"
+            },
+            "android": {
+                "title": "Download for Android",
+                "sub": "Free on Google Play"
+            },
+            "mac": {
+                "title": "Download for Mac",
+                "sub": "Free · .dmg file"
+            },
+            "windows": {
+                "title": "Download for Windows",
+                "sub": "Free · Windows 10 and later"
+            },
+            "linux": {
+                "title": "Download for Linux",
+                "sub": "Free · .deb package"
+            }
+        },
+        "more": "Also available for {platforms}",
+        "imageAlt": "Two facing pages of the Madina Mushaf in the app",
+        "phoneAlt": "The tafsir of a verse in the app",
+        "news": {
+            "label": "New",
+            "text": "Version 39: a book reader, and Quran search by root"
+        }
+    },
+    "sections": {
+        "title": "Inside the app",
+        "subtitle": "Start with what matters to you.",
+        "tiles": {
+            "read": {
+                "title": "Read",
+                "text": "{mushafs} in {riwayat}, and several khatmas at once"
+            },
+            "listen": {
+                "title": "Listen",
+                "text": "Recitations by {tartilReciters}, whole surahs or verse by verse"
+            },
+            "memorize": {
+                "title": "Memorize",
+                "text": "Repetition, and a recitation test that catches your mistakes"
+            },
+            "reflect": {
+                "title": "Reflect",
+                "text": "{books} of tafsir, qira'at and Quran sciences"
+            },
+            "athkar": {
+                "title": "Adhkar",
+                "text": "{athkarChapters} of adhkar for the day and night"
+            },
+            "radio": {
+                "title": "Radio & TV",
+                "text": "{stations}, and live broadcasts from the Two Holy Mosques"
+            }
+        }
+    },
+    "features": {
+        "title": "What the app offers",
+        "subtitle": "Each part comes with the tools to help you along.",
+        "tabs": [
+            {
+                "id": "read",
+                "label": "Read",
+                "title": "The original Mushaf pages",
+                "lede": "In the riwaya you recite, and in the script your eyes already know.",
+                "points": [
+                    "{mushafs} in the riwayat of Hafs, Warsh, Qalun and others, with a choice for each khatma",
+                    "Several khatmas, each keeping its own Mushaf, place and reciter",
+                    "Night mode, several page colors, and two pages side by side when you turn your device",
+                    "Quran search with or without diacritics, or by root",
+                    "Share a verse as an image, or as text with its tafsir"
+                ],
+                "shots": [
+                    "night",
+                    "tracks",
+                    "share"
+                ]
+            },
+            {
+                "id": "listen",
+                "label": "Listen",
+                "title": "Recitations by {tartilReciters}",
+                "lede": "Whole surahs, or verse by verse with the verse highlighted on the page.",
+                "points": [
+                    "Whole-surah recitations by {tartilReciters}, with playlists and favorite surahs",
+                    "Verse-by-verse recitation by {verseReciters}, followed on the Mushaf page",
+                    "Download surahs to listen offline",
+                    "{stations} for the Quran and its sciences, and live broadcasts from the Two Holy Mosques"
+                ],
+                "shots": [
+                    "tartil",
+                    "radio",
+                    "tv"
+                ]
+            },
+            {
+                "id": "memorize",
+                "label": "Memorize",
+                "title": "Repeat, then recite from memory",
+                "lede": "Set the number of repeats, the pause and the recitation speed. Then recite, and the app follows you word by word.",
+                "points": [
+                    "Repeat a verse or a passage as many times as you choose",
+                    "A pause between verses, so you can recite after the reciter",
+                    "Every mistake marked in its place on the page, offline, and your voice never leaves your device",
+                    "Verses to review, and a score for every session"
+                ],
+                "note": "The memorization test is in beta.",
+                "shots": [
+                    "memorize",
+                    "recite"
+                ]
+            },
+            {
+                "id": "reflect",
+                "label": "Reflect",
+                "title": "The commentators on every verse",
+                "lede": "Tafsir, i'rab, qira'at and translations, right at the verse in front of you.",
+                "points": [
+                    "{books} of tafsir, Quran sciences, qira'at and translations of the meanings",
+                    "A word's meaning and grammar with a tap",
+                    "Read whole books with highlights and notes, and a notebook for each book",
+                    "Adhkar for the day and night, with a counter for each dhikr"
+                ],
+                "shots": [
+                    "meaning",
+                    "athkar"
+                ]
+            }
+        ]
+    },
+    "download": {
+        "title": "Download Quran Holder",
+        "subtitle": "Free, with no ads, on all your devices.",
+        "platforms": {
+            "ios": "iPhone and iPad",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "notes": {
+            "mac": "For Macs with Apple silicon or Intel",
+            "windows": "Windows 10 and later",
+            "linux": "For Ubuntu and distributions based on it"
+        },
+        "editions": "If you want one particular Mushaf, there are separate apps for Android and iPhone: {apps}. All their Mushafs are also in Quran Holder."
+    },
     "editions": {
-        "title": "Choose your Mushaf",
-        "subtitle": "Quran Holder is the main app: every Mushaf, every riwaya and the whole library in one place. The specialized editions keep to one Mushaf or riwaya, with the same library, recitations and tools.",
-        "mainLabel": "Main app",
-        "specialTitle": "Specialized editions",
-        "specialSubtitle": "Smaller apps built around one Mushaf or riwaya. Each opens on its own Mushaf and downloads only the ones listed on its card. All of them are also in Quran Holder.",
-        "layoutsTitle": "Mushafs in this app",
         "list": {
             "madina": {
                 "name": "Quran Holder",
@@ -50,151 +278,22 @@
             },
             "shamarli": {
                 "name": "Shamarly Mushaf",
-                "line": "Eight Mushafs in the Shamarly layout, including the original with qira'at notes in the margins"
+                "line": "Eight Mushafs in the Shamarly layout, including the Shamarly with qira'at notes in the margins"
             }
         }
     },
-    "story": {
-        "title": "Inside every edition",
-        "subtitle": "The same tools come with all five Mushafs.",
-        "screensNote": "",
-        "scenes": [
-            {
-                "id": "radio",
-                "title": "Quran radio, *live*",
-                "subtitle": "80+ stations: recitation, tafsir and translations",
-                "items": [
-                    "Official Quran radio stations from Egypt, Saudi Arabia, the UAE and more",
-                    "Stations for tafsir and Quran sciences, translations of the meanings, qira'at and adhkar",
-                    "Search by station or country, and keep your favorites at the top"
-                ]
-            },
-            {
-                "id": "tv",
-                "title": "The *Two Holy Mosques*, live",
-                "subtitle": "Quran TV channels, in the quality you choose",
-                "items": [
-                    "The Quran channel from Makkah and the Sunnah channel from Madinah",
-                    "Scholarly channels such as Iqraa and Huda",
-                    "Pick the stream quality, up to 1080p, to suit your connection"
-                ]
-            },
-            {
-                "id": "recite",
-                "title": "Recite, and it *corrects you*",
-                "subtitle": "A memorization test that follows you word by word (beta)",
-                "items": [
-                    "Recite from memory: the app follows each word and marks every mistake in its place on the page",
-                    "Works offline, and your voice stays on your device",
-                    "Verses to review and a score for every session"
-                ],
-                "note": "In the Quran Holder, Tajweed Mushaf and Shamarly Mushaf apps."
-            },
-            {
-                "id": "meaning",
-                "title": "The *meaning* of every verse",
-                "subtitle": "Tafsir, translation and word meanings",
-                "items": [
-                    "Tap a verse for its tafsir, or a word for its meaning and grammar",
-                    "Al-Mukhtasar, Al-Muyassar, Ibn Kathir, As-Sa'di, Al-Qurtubi and more",
-                    "Translations in English, French, German, Turkish, Indonesian, Malay, Urdu and more"
-                ]
-            },
-            {
-                "id": "tartil",
-                "title": "Listen to *200+ reciters*",
-                "subtitle": "Full surahs and playlists",
-                "items": [
-                    "Full-surah recitations in Tartil, the recitation library",
-                    "Playlists and favorite surahs",
-                    "Download surahs to listen offline",
-                    "A mini player that stays with you while you read"
-                ]
-            },
-            {
-                "id": "memorize",
-                "title": "Repeat to *memorize*",
-                "subtitle": "Set repeats, pauses and speed",
-                "items": [
-                    "Verse-by-verse recitation that highlights the verse being read",
-                    "Repeat a verse or a passage as many times as you like",
-                    "A pause between repeats, and speed control"
-                ],
-                "note": "The audio menu is in Arabic in every interface language."
-            },
-            {
-                "id": "night",
-                "title": "Easy on your eyes *at night*",
-                "subtitle": "Night mode and page colors",
-                "items": [
-                    "Night mode and several page colors",
-                    "Auto-scroll at the speed you choose",
-                    "Two pages side by side when you turn your device"
-                ]
-            },
-            {
-                "id": "tracks",
-                "title": "Several *khatmas* at once",
-                "subtitle": "Each with its own Mushaf, place and reciter",
-                "items": [
-                    "Each khatma has its own Mushaf, page, bookmarks, notes and reciter",
-                    "Search with or without diacritics, or by root",
-                    "Surah, juz and hizb indexes"
-                ]
-            },
-            {
-                "id": "athkar",
-                "title": "Your daily *adhkar*",
-                "subtitle": "Counter, beads and your own list",
-                "items": [
-                    "A counter, tasbih beads and audio",
-                    "Duas from the Quran and Sunnah",
-                    "Add your own adhkar"
-                ],
-                "note": "Adhkar texts are in Arabic."
-            },
-            {
-                "id": "share",
-                "title": "Share a verse *as an image*",
-                "subtitle": "Beautiful and ready to post",
-                "items": [
-                    "Share as an image, or as text with its tafsir",
-                    "Saved to Photos only when you choose to"
-                ]
-            }
-        ]
-    },
     "library": {
         "title": "The library",
-        "subtitle": "50+ books of tafsir, Quran sciences, qira'at and translation. Some download once, then stay on your device.",
-        "more": "and more",
-        "groups": [
-            {
-                "title": "Tafsir",
-                "items": ["Ibn Kathir", "At-Tabari", "Al-Qurtubi", "As-Sa'di", "Al-Baghawi", "Al-Muyassar", "Al-Mukhtasar", "At-Tahrir wat-Tanwir"]
-            },
-            {
-                "title": "Quran sciences",
-                "items": ["Asbab An-Nuzul (Al-Wahidi)", "I'rab Al-Quran (Ad-Da'as)", "Al-Jadwal in I'rab and Sarf", "Ad-Durr Al-Masun", "An-Nashr (Ibn Al-Jazari)", "Al-Waqf wal-Ibtida"]
-            },
-            {
-                "title": "Qira'at",
-                "items": ["Qalun from Nafi", "Warsh from Nafi", "Ibn Kathir", "Abu Amr", "Ibn Amir", "Shu'ba from Asim", "Hamza", "Al-Kisa'i"]
-            },
-            {
-                "title": "Translations",
-                "items": ["Saheeh International", "Hilali & Khan", "Pickthall", "French", "German", "Turkish", "Indonesian", "Urdu"]
-            }
-        ]
+        "text": "{books} of tafsir, qira'at, Quran sciences and translations of the meanings. Some download once, then stay on your device.",
+        "all": "All books"
     },
     "languages": {
-        "title": "In your language",
+        "title": "In 14 languages",
         "subtitle": "The app interface comes in 14 languages."
     },
     "account": {
         "title": "Sync with an optional account",
-        "subtitle": "Sign in to Wursha with Google or Apple to back up your khatmas, adhkar and Tartil playlists, and carry on from your other devices. Signing in is optional; every feature works without it.",
-        "delete": "Delete your account"
+        "subtitle": "Sign in to Wursha with Google or Apple to back up your khatmas, adhkar and Tartil playlists, and carry on where you left off on your other devices. Signing in is optional; every feature works without it."
     },
     "downloads": {
         "version": "Version",
@@ -212,46 +311,269 @@
             "linux": "Download .deb",
             "flathub": "Flathub"
         },
-        "winNote": "Windows 10 and later.",
-        "desktopNote": "On Mac, Windows or Linux? Download {app}: it has all of this app's Mushafs and features."
+        "winNote": "Windows 10 and later."
     },
     "footer": {
-        "about": "Wursha Digital Apps publishes the Quran Holder and Khair Zad Mushaf apps.",
+        "about": "The Mushaf apps are made by Wursha Digital Apps.",
         "rights": "© Wursha Digital Apps",
         "privacy": "Privacy policy",
-        "license": "License"
+        "license": "License",
+        "columns": {
+            "download": "Download",
+            "sections": "Sections",
+            "about": "About Wursha"
+        }
+    },
+    "catalogs": {
+        "breadcrumb": "Breadcrumb",
+        "search": "Search",
+        "all": "All",
+        "noResults": "No results for “{q}”.",
+        "getApp": "Read it in Quran Holder",
+        "getAppNote": {
+            "any": "Takes you to the download section on the home page, where you choose your device.",
+            "ios": "Opens Quran Holder on the App Store, where you can download it for free.",
+            "android": "Opens Quran Holder on Google Play, where you can download it for free.",
+            "mac": "Downloads the free Quran Holder installer for Mac (.dmg).",
+            "windows": "Downloads the free Quran Holder installer for Windows (.exe).",
+            "linux": "Downloads the free Quran Holder package for Ubuntu (.deb).",
+            "flathub": "Opens Quran Holder on Flathub, where you can download it for free."
+        },
+        "mushafs": {
+            "metaTitle": "Mushafs: {mushafs} with their original pages — Quran Holder",
+            "metaDescription": "{mushafs} in {riwayat}: the Madina Mushaf, the King Fahd Complex Mushafs, Shamarly, Tajweed, Khair Zad and An-Nahhas, with their original pages, in the Quran Holder app.",
+            "title": "Mushafs",
+            "lede": "{mushafs} with their original pages, in {riwayat}. Download the ones you want in Quran Holder.",
+            "other": "Other Mushafs"
+        },
+        "mushaf": {
+            "riwaya": "Riwaya of {riwaya}",
+            "facts": {
+                "pages": "pages",
+                "lines": "lines per page",
+                "size": "download size",
+                "version": "version"
+            },
+            "previews": "Page previews",
+            "previewAlt": "Page {n} of {name}",
+            "page": "Page {n}",
+            "features": "Features",
+            "unavailable": "Not available in this Mushaf",
+            "featureNames": {
+                "words": {
+                    "title": "Word selection",
+                    "text": "Tap a word for its meaning and recitation"
+                },
+                "farsh": {
+                    "title": "Farsh marks",
+                    "text": "Marks where the reciters differ, with their readings"
+                },
+                "lines": {
+                    "title": "Precise verse highlight",
+                    "text": "Highlights the verse precisely, line by line"
+                },
+                "info": {
+                    "title": "Introduction pages",
+                    "text": "The Mushaf's introduction and closing pages"
+                },
+                "hamsh": {
+                    "title": "Margin notes",
+                    "text": "Notes in the page margins"
+                },
+                "tajweed": {
+                    "title": "Tajweed colors",
+                    "text": "Tajweed rules in color on the page"
+                },
+                "colors": {
+                    "title": "Difference colors",
+                    "text": "The riwaya's differences in color"
+                }
+            },
+            "credits": "Credits",
+            "roles": {
+                "printed": "Printed by",
+                "published": "Published by",
+                "prepared": "Prepared by"
+            },
+            "info": {
+                "riwaya": "Riwaya",
+                "publisher": "Publisher",
+                "year": "Year printed",
+                "updated": "Last updated"
+            },
+            "related": "Same riwaya",
+            "series": "Same series",
+            "coverAlt": "Cover of {name}"
+        },
+        "library": {
+            "metaTitle": "Library: books of tafsir, qira'at and Quran sciences — Quran Holder",
+            "metaDescription": "{books} of tafsir, qira'at, Quran sciences and translations of the meanings, including the tafsirs of Ibn Kathir, At-Tabari, Al-Qurtubi and As-Sa'di, to read at every verse in the Quran Holder app.",
+            "title": "Library",
+            "lede": "{books} of tafsir, qira'at, Quran sciences and translations of the meanings, to read at every verse in Quran Holder.",
+            "searchHint": "Search by book title or author",
+            "categories": {
+                "tafseer": {
+                    "title": "Tafsir",
+                    "tab": "Tafsir"
+                },
+                "short": {
+                    "title": "Brief tafsirs",
+                    "tab": "Brief"
+                },
+                "qeraat": {
+                    "title": "Qira'at",
+                    "tab": "Qira'at"
+                },
+                "quranSciences": {
+                    "title": "Quran sciences",
+                    "tab": "Quran Sciences"
+                },
+                "translation": {
+                    "title": "Translations of the meanings",
+                    "tab": "Translations"
+                }
+            }
+        },
+        "book": {
+            "facts": {
+                "download": "download size",
+                "coverage": "coverage",
+                "full": "every verse",
+                "language": "language",
+                "arabic": "Arabic",
+                "rev": "revision"
+            },
+            "sample": "Sample from the book",
+            "about": "About the book",
+            "source": "Source: {source}",
+            "tags": "Subject",
+            "where": "Where it appears in the app",
+            "whereText": "On the verse page, in the “{tab}” tab.",
+            "related": "More from {category}",
+            "died": "d.",
+            "hijri": "{n} AH",
+            "coverAlt": "Cover of {title}",
+            "kb": "{n} KB",
+            "mb": "{n} MB"
+        },
+        "recitations": {
+            "metaTitle": "Recitations: whole surahs by {tartilReciters} — Quran Holder",
+            "metaDescription": "Whole-surah recitations by {tartilReciters} in {tartilRecordings} across several riwayat. Listen in the Quran Holder app, or download them to listen offline.",
+            "title": "Recitations",
+            "lede": "Whole-surah recitations by {tartilReciters} in {tartilRecordings}. Listen in Quran Holder, or download them to listen offline.",
+            "tartil": "Whole surahs",
+            "verse": "Verse by verse",
+            "verseLede": "{verseRecordings} verse by verse by {verseReciters}. Follow them on the Mushaf page in Quran Holder, and repeat them to memorize.",
+            "verseMetaTitle": "Verse-by-verse recitations: {verseRecordings} — Quran Holder",
+            "verseMetaDescription": "{verseRecordings} verse by verse by {verseReciters}, including Al-Husary, Al-Minshawi and Abdul Basit. Follow them on the Mushaf page in the Quran Holder app, and repeat them to memorize.",
+            "searchHint": "Search by reciter or riwaya",
+            "kind": "Recitation type",
+            "otherRiwayat": "Other riwayat",
+            "more": "and {n} more",
+            "wholeSurahs": "Whole surahs",
+            "verseByVerse": "Verse by verse",
+            "letter": "Letter {letter}"
+        },
+        "athkar": {
+            "metaTitle": "Adhkar: daily adhkar and duas for every occasion — Quran Holder",
+            "metaDescription": "{athkarChapters} of adhkar for the day and night and duas for every occasion, with {athkar}, each with its source and how many times to say it: morning and evening, sleep, prayer and more.",
+            "title": "Adhkar",
+            "lede": "{athkarChapters} of adhkar for the day and night and duas for every occasion, with {athkar}, each with its source and how many times to say it. Quran Holder has a counter for each dhikr.",
+            "daily": "Adhkar for the day and night",
+            "all": "All chapters",
+            "searchHint": "Search the chapters",
+            "times": {
+                "one": "once",
+                "two": "twice",
+                "few": "{n} times",
+                "many": "{n} times",
+                "hundred": "{n} times"
+            },
+            "next": "Next chapter",
+            "prev": "Previous chapter",
+            "inApp": "Quran Holder has a counter that keeps your place in each chapter, and reminds you of the adhkar at their times.",
+            "chapterDescription": "{title}: {count}, each with its source and how many times to say it, from the adhkar in the Quran Holder app."
+        },
+        "radio": {
+            "metaTitle": "Radio & TV: Quran radio stations and live broadcasts from the Two Holy Mosques — Quran Holder",
+            "metaDescription": "{stations} for the Quran and its sciences, including the official Quran radio stations of Cairo, Riyadh and more, and {channels} with live broadcasts from the Two Holy Mosques, in the Quran Holder app.",
+            "title": "Radio & TV",
+            "lede": "{stations} for the Quran and its sciences, and {channels} with live broadcasts from the Two Holy Mosques, to listen to and watch in Quran Holder.",
+            "tv": "TV",
+            "live": "Live",
+            "kinds": {
+                "official": "Official stations",
+                "knowledge": "Knowledge & tafsir",
+                "qiraat": "Qira'at",
+                "themed": "Themed recitations",
+                "athkar": "Adhkar",
+                "translation": "Translations of the meanings"
+            },
+            "tvKinds": {
+                "haramain": "The Two Holy Mosques",
+                "official": "Official",
+                "reciter": "Reciters",
+                "knowledge": "Knowledge"
+            },
+            "countries": {
+                "EG": "Egypt",
+                "SA": "Saudi Arabia",
+                "KW": "Kuwait",
+                "AE": "UAE",
+                "JO": "Jordan",
+                "MA": "Morocco",
+                "DZ": "Algeria",
+                "TN": "Tunisia",
+                "LY": "Libya",
+                "SD": "Sudan",
+                "PS": "Palestine",
+                "QA": "Qatar",
+                "OM": "Oman",
+                "BH": "Bahrain",
+                "YE": "Yemen",
+                "IQ": "Iraq",
+                "SY": "Syria",
+                "LB": "Lebanon",
+                "MR": "Mauritania",
+                "SO": "Somalia",
+                "TR": "Turkey",
+                "NG": "Nigeria",
+                "PK": "Pakistan"
+            },
+            "inApp": "Listen to them and watch them in Quran Holder."
+        }
     },
     "privacy": {
         "metaTitle": "Privacy Policy — Wursha",
-        "metaDescription": "How the Quran Holder and Khair Zad Mushaf apps handle your data: no ads, no tracking, and an optional account for syncing.",
+        "metaDescription": "How the Mushaf apps of Wursha Digital Apps handle your data: no ads, no tracking, and an optional account for syncing.",
         "title": "Privacy Policy",
-        "updated": "Last updated: 26 October 2026",
-        "intro": "This policy covers the Quran Holder and Khair Zad Mushaf apps by Wursha Digital Apps on iPhone, iPad, Android, Mac and Windows. In short: the apps work without an account, show no ads, contain no analytics or tracking, and we don't sell or share your data.",
+        "updated": "Last updated: 30 November 2026",
+        "intro": "This policy covers the Mushaf apps by Wursha Digital Apps on iPhone, iPad, Android, Mac and Windows. In short: the apps work without an account, show no ads, contain no analytics or tracking, and we don't sell or share your data.",
         "sections": [
             {
                 "title": "Data on your device",
                 "paragraphs": [
-                    "Your settings, khatmas (reading position, bookmarks and notes), athkar progress, Tartil favorites and playlists, and anything you download (recitations, books and databases) are stored only on your device. We don't receive any of it unless you use the optional account. A settings export is a file you create and keep yourself."
+                    "Your settings, khatmas (reading position, bookmarks and notes), adhkar progress, Tartil favorites and playlists, and anything you download (recitations, books and databases) are stored only on your device. We receive none of it unless you use the optional account. A settings export is a file you create and keep yourself."
                 ],
                 "items": []
             },
             {
                 "title": "The optional account",
                 "paragraphs": [
-                    "You can sign in with Google or with Apple to back up your data and sync it between your devices. Signing in is optional; every feature works without it.",
+                    "You can sign in with Google or Apple to back up your data and sync it between your devices. Signing in is optional; every feature works without it.",
                     "When you sign in, we receive an account ID, the email address your provider shares (Apple can give a private relay address instead), and your name if the provider shares it. While you are signed in, each Mushaf app syncs its own data, kept separate from the other apps:"
                 ],
                 "items": [
-                    "Khatmas: name, colour, reading position, bookmarks, notes, and the chosen reading and reciter",
-                    "Athkar: progress, favorites and the athkar you added",
+                    "Khatmas: name, color, reading position, bookmarks and notes, and the chosen reading and reciter",
+                    "Adhkar: progress, favorites and the adhkar you added",
                     "Tartil: favorite reciters and surahs, playlists and the selected reciter",
-                    "Your devices: the type of device (for example iPhone or Android), which app, when it last synced, and a random device ID"
+                    "Your devices: the type of device (for example iPhone or Android), the app, when it last synced, and a random device ID"
                 ]
             },
             {
                 "title": "Who can see account data",
                 "paragraphs": [
-                    "Account data is stored on our cloud servers and is encrypted in transit. Only you can read it through the apps. We look at it only to fix a problem you report, or when the law requires it.",
+                    "Account data is stored on our cloud servers and encrypted in transit. No one but you can read it through the apps. We look at it only to fix a problem you report to us, or when the law requires it.",
                     "We use it only to sync and restore your data. We don't sell it, share it with advertisers, or use it to build a profile of you."
                 ],
                 "items": []
@@ -260,21 +582,21 @@
                 "title": "Keeping and deleting your data",
                 "paragraphs": [
                     "Account data is kept until you delete it. Khatmas and playlists you delete are removed from our servers 90 days after you delete them.",
-                    "You can delete your account and all of its data at any time: in the app (Account, then Delete account), at https://wursha.com/delete-account, or by emailing wursha.apps@gmail.com (we reply within 30 days). Deletion is immediate and covers every Mushaf app; the copy on your device stays. If you signed in with Apple, the app's access to your Apple ID is also revoked. An emergency recovery copy, used only to repair a fault, keeps deleted data for up to 7 days; after that it is erased automatically."
+                    "You can delete your account and all of its data at any time: in the app (Account, then Delete account), at https://wursha.com/delete-account, or by emailing wursha.apps@gmail.com (we reply within 30 days). Deletion is immediate and covers every Mushaf app; the copy on your device stays. If you signed in with Apple, the app's access to your Apple account is also revoked. We keep an emergency recovery copy, used only to repair a fault, in which deleted data stays for up to 7 days before it is erased automatically."
                 ],
                 "items": []
             },
             {
                 "title": "Internet connections without an account",
                 "paragraphs": [
-                    "Some features use the internet. Streaming or downloading recitations, books and databases connects to the servers that host them, such as mp3quran.net and everyayah.com. The desktop apps check for updates. Like any website, these servers see your IP address; the apps send them nothing else about you."
+                    "Some features use the internet. Streaming or downloading recitations, and downloading books and databases, connects to the servers that host them, such as mp3quran.net and everyayah.com. The desktop apps check for updates. Like any website, these servers see your IP address; the apps send them nothing else about you."
                 ],
                 "items": []
             },
             {
                 "title": "Permissions",
                 "paragraphs": [
-                    "The apps don't ask for your location, contacts, camera or microphone. When you share a verse as an image you can save the picture to your photo library; the apps never read your photos."
+                    "The apps don't ask for your location, contacts, camera or microphone. When you share a verse as an image, you can save it to your photo library; the apps never read your photos."
                 ],
                 "items": []
             },
@@ -296,10 +618,10 @@
     },
     "license": {
         "metaTitle": "License — Wursha",
-        "metaDescription": "The terms for using the Quran Holder and Khair Zad Mushaf apps: free to install, use and share, with their content belonging to its owners.",
+        "metaDescription": "The terms for using the Mushaf apps of Wursha Digital Apps: free to install, use and share, with their content belonging to its owners.",
         "title": "License",
         "updated": "Last updated: 30 November 2026",
-        "intro": "This license covers the Quran Holder and Khair Zad Mushaf apps by Wursha Digital Apps on iPhone, iPad, Android, Mac, Windows and Linux. The apps belong to Wursha Digital Apps and are not open source, but they are free: install them, use them and share them with anyone.",
+        "intro": "This license covers the Mushaf apps by Wursha Digital Apps on iPhone, iPad, Android, Mac, Windows and Linux. The apps belong to Wursha Digital Apps and are not open source, but they are free: install them, use them and share them with anyone you like.",
         "sections": [
             {
                 "title": "What you may do",
@@ -314,28 +636,28 @@
                 "paragraphs": [],
                 "items": [
                     "Sell the apps, charge for them, or include them in a paid product.",
-                    "Modify the apps, or publish a copy under another name or with other content.",
+                    "Modify the apps, or publish a copy of them under another name or with other content.",
                     "Take the Mushaf pages, recitations, books or other content out of the apps to publish them elsewhere."
                 ]
             },
             {
                 "title": "Content in the apps",
                 "paragraphs": [
-                    "The Mushaf pages, recitations, books, tafsirs and translations belong to their publishers, reciters and authors, who allow us to offer them in the apps. The apps name them, and some set their own limits, such as a Mushaf offered on phones only. Their content may be used only through the apps."
+                    "The Mushaf pages, recitations, books, tafsirs and translations belong to their publishers, reciters and authors, who allow us to offer them in the apps. The apps name them, and some set their own conditions, such as a Mushaf offered on phones only. Their content may be used only through the apps."
                 ],
                 "items": []
             },
             {
                 "title": "App stores",
                 "paragraphs": [
-                    "If you install an app from an app store such as the App Store, Google Play or Flathub, that store's terms of use apply as well."
+                    "If you install an app from an app store such as the App Store, Google Play or Flathub, that store's terms of use apply to you as well."
                 ],
                 "items": []
             },
             {
                 "title": "No warranty",
                 "paragraphs": [
-                    "We take great care over the Quran text and everything the apps show, and we correct every error reported to us. Even so, the apps are provided as they are, without warranty of any kind, and as far as the law allows, Wursha Digital Apps is not liable for any loss from using them. If you find an error, please tell us through «Contact us directly» in the app."
+                    "We take great care over the Quran text and everything the apps show, and we correct every error reported to us. Even so, the apps are provided as they are, without warranty of any kind, and as far as the law allows, Wursha Digital Apps is not liable for any harm from using them. If you find an error, please tell us through “Contact us directly” in the app."
                 ],
                 "items": []
             },
@@ -360,7 +682,7 @@
     "notFound": {
         "metaTitle": "Page not found — Wursha",
         "title": "Page not found",
-        "text": "This page doesn't exist or has moved. The apps and everything about them are on the home page.",
+        "text": "This page doesn't exist or has moved.",
         "home": "Go to the home page"
     }
 }

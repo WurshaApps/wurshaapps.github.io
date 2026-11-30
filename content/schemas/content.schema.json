@@ -70,6 +70,7 @@
                 "radio",
                 "blog",
                 "download",
+                "language",
                 "menu",
                 "close",
                 "skip"
@@ -108,6 +109,10 @@
                     "minLength": 1
                 },
                 "download": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "language": {
                     "type": "string",
                     "minLength": 1
                 },
@@ -1077,7 +1082,8 @@
                         "metaTitle",
                         "metaDescription",
                         "title",
-                        "lede"
+                        "lede",
+                        "other"
                     ],
                     "properties": {
                         "metaTitle": {
@@ -1093,6 +1099,10 @@
                             "minLength": 1
                         },
                         "lede": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "other": {
                             "type": "string",
                             "minLength": 1
                         }
@@ -1111,6 +1121,7 @@
                         "unavailable",
                         "featureNames",
                         "credits",
+                        "roles",
                         "info",
                         "related",
                         "series",
@@ -1314,6 +1325,29 @@
                             "type": "string",
                             "minLength": 1
                         },
+                        "roles": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "printed",
+                                "published",
+                                "prepared"
+                            ],
+                            "properties": {
+                                "printed": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "published": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "prepared": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            }
+                        },
                         "info": {
                             "type": "object",
                             "additionalProperties": false,
@@ -1364,7 +1398,8 @@
                         "metaDescription",
                         "title",
                         "lede",
-                        "searchHint"
+                        "searchHint",
+                        "categories"
                     ],
                     "properties": {
                         "metaTitle": {
@@ -1386,6 +1421,109 @@
                         "searchHint": {
                             "type": "string",
                             "minLength": 1
+                        },
+                        "categories": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "tafseer",
+                                "short",
+                                "qeraat",
+                                "quranSciences",
+                                "translation"
+                            ],
+                            "properties": {
+                                "tafseer": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "tab"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "tab": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "short": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "tab"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "tab": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "qeraat": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "tab"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "tab": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "quranSciences": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "tab"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "tab": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                },
+                                "translation": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                        "title",
+                                        "tab"
+                                    ],
+                                    "properties": {
+                                        "title": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        },
+                                        "tab": {
+                                            "type": "string",
+                                            "minLength": 1
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 },
@@ -1402,6 +1540,7 @@
                         "whereText",
                         "related",
                         "died",
+                        "hijri",
                         "coverAlt",
                         "kb",
                         "mb"
@@ -1474,6 +1613,10 @@
                             "minLength": 1
                         },
                         "died": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "hijri": {
                             "type": "string",
                             "minLength": 1
                         },

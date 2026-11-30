@@ -1,7 +1,15 @@
+import type { Lang } from '../i18n/locales';
+
 /**
  * The site's copies of the apps' catalogs (`content/catalogs/*.json`, written by `scripts/fetch-catalogs.mjs` before
  * every build). Each is imported on demand, so a catalog's chunk only loads on its own pages.
+ *
+ * The files keep every translation the catalog has (`Text`); `localize.ts` turns one into the page's language with the
+ * app's own fallbacks. The types below without `Raw` are what the pages show: plain strings in one language.
  */
+
+/** A name with the catalog's translations; `ar` is always there. */
+export type Text = { ar: string } & Partial<Record<Lang, string>>;
 
 export interface Book {
     column: string;
@@ -11,8 +19,10 @@ export interface Book {
     author: string;
     death?: string;
     category: string;
+    /** A language code; none for Arabic. */
     language?: string;
     summary: string;
+    /** The source's name (in the raw file, its key). */
     source?: string;
     tags?: string[];
     coverage?: number;
@@ -91,12 +101,52 @@ export interface RadioCatalog {
     channels: { id: string; name: string; owner: string; kind: string; country?: string }[];
 }
 
-export const loadBooks = async () => (await import('@content/catalogs/books.json')).default as BooksCatalog;
-export const loadMushafs = async () => (await import('@content/catalogs/mushafs.json')).default as MushafsCatalog;
-export const loadTartil = async () => (await import('@content/catalogs/tartil.json')).default as TartilCatalog;
-export const loadVerseReciters = async () => (await import('@content/catalogs/reciters.json')).default as VerseRecitersCatalog;
-export const loadAthkar = async () => (await import('@content/catalogs/athkar.json')).default as AthkarCatalog;
-export const loadRadio = async () => (await import('@content/catalogs/radio.json')).default as RadioCatalog;
+// The files as written by fetch-catalogs.mjs.
+type Localized<T, K extends keyof T> = Omit<T, K> & { [P in K]: undefined extends T[P] ? Text | undefined : Text };
+export interface RawBooksCatalog {
+    release: string;
+    /** Category keys in the Aya page's tab order; their names are `catalogs.library.categories` in the dictionary. */
+    categories: string[];
+    sources: Record<string, Text>;
+    tags: Record<string, Text>;
+    /** `source` and `tags` are keys of `sources` and `tags`; `language` a language code. */
+    books: Book[];
+}
+export interface RawMushafsCatalog {
+    updatedAt: string;
+    /** `other` has no title: `catalogs.mushafs.other`. */
+    series: { key: string; title?: Text }[];
+    /** `credits[].role`: printed, published or prepared (`catalogs.mushaf.roles`). */
+    mushafs: (Omit<Localized<Mushaf, 'name' | 'shortName' | 'description' | 'riwaya' | 'publisher' | 'year'>, 'credits'> & {
+        credits?: { role: string; name: Text }[];
+    })[];
+}
+export interface RawTartilCatalog {
+    release: string;
+    rewayas: Record<string, Text>;
+    reciters: { id: number; name: Text; moshafs: { name: Text; rewaya: number; surahs: number }[] }[];
+}
+export interface RawVerseRecitersCatalog {
+    release: string;
+    /** `whole`: a recording of whole surahs with no title of its own. */
+    reciters: { name: Text; recordings: { title?: Text; whole?: true; rewaya: Text }[] }[];
+}
+export interface RawAthkarCatalog {
+    release: string;
+    categories: (Omit<AthkarChapter, 'title'> & { title: Text })[];
+}
+export interface RawRadioCatalog {
+    release: string;
+    stations: (Omit<RadioCatalog['stations'][number], 'name'> & { name: Text })[];
+    channels: (Omit<RadioCatalog['channels'][number], 'name' | 'owner'> & { name: Text; owner: Text })[];
+}
+
+export const loadBooks = async () => (await import('@content/catalogs/books.json')).default as unknown as RawBooksCatalog;
+export const loadMushafs = async () => (await import('@content/catalogs/mushafs.json')).default as unknown as RawMushafsCatalog;
+export const loadTartil = async () => (await import('@content/catalogs/tartil.json')).default as unknown as RawTartilCatalog;
+export const loadVerseReciters = async () => (await import('@content/catalogs/reciters.json')).default as unknown as RawVerseRecitersCatalog;
+export const loadAthkar = async () => (await import('@content/catalogs/athkar.json')).default as unknown as RawAthkarCatalog;
+export const loadRadio = async () => (await import('@content/catalogs/radio.json')).default as unknown as RawRadioCatalog;
 
 /** Arabic letters folded for search: hamza forms, alif maqsura, ta marbuta, diacritics and tatweel. */
 export function fold(text: string): string {

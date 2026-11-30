@@ -15,18 +15,37 @@
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" type="image/png" href="favicon.png" />
         <script>
-            // `/`, `/privacy` (the address in the app stores) and `/license` (the Linux metainfo) send visitors to their
-            // Arabic page before anything paints: the site is Arabic only for now (SITE_LANGS in src/app/i18n/locales.ts).
-            // Crawlers stay on the page they asked for: same HTML, whose canonical link is the Arabic page.
+            // `/`, `/privacy` (the address in the app stores) and `/license` (the Linux metainfo) send visitors to the
+            // same page in their language before anything paints: the language picker's saved choice (LANG_KEY in
+            // i18n.service.ts), else the first browser language the site has (SITE_LANGS in locales.ts), else Arabic.
+            // Crawlers stay on the page they asked for: the same HTML, whose canonical link is the Arabic page.
             // Old single-page anchors (#editions, #books…) land on the matching section of the home page.
             (function () {
                 var path = location.pathname.replace(/\/+$/, '');
                 var page = path === '/privacy' || path === '/license' ? path.slice(1) + '/' : '';
                 if (location.pathname !== '/' && !page) return;
                 if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
+                var langs = ['ar', 'en', 'az', 'bn', 'de', 'fa', 'fr', 'hi', 'id', 'ms', 'ps', 'tr', 'ur', 'uz'];
+                var alias = { in: 'id', prs: 'fa', pbt: 'ps', pbu: 'ps', zsm: 'ms' };
+                var lang = null;
+                try {
+                    lang = localStorage.getItem('wursha-lang');
+                } catch (e) {}
+                if (langs.indexOf(lang) < 0) {
+                    lang = 'ar';
+                    var tags = navigator.languages || [navigator.language || ''];
+                    for (var i = 0; i < tags.length; i++) {
+                        var sub = String(tags[i]).toLowerCase().split('-')[0];
+                        sub = alias[sub] || sub;
+                        if (langs.indexOf(sub) >= 0) {
+                            lang = sub;
+                            break;
+                        }
+                    }
+                }
                 var moved = { editions: 'download', downloads: 'download', tech: 'download', reciters: 'features', sciences: 'features', gestures: 'features', books: 'library' };
                 var hash = location.hash.slice(1);
-                location.replace('/ar/' + page + (hash ? '#' + (moved[hash] || hash) : ''));
+                location.replace('/' + lang + '/' + page + (hash ? '#' + (moved[hash] || hash) : ''));
             })();
         </script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />

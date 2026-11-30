@@ -1,15 +1,15 @@
 # Site content
 
 This directory is the **single source of truth** for wursha.com. The Angular app reads these files at
-build time and prerenders every page under `/ar/` — to change copy, edit JSON here.
+build time and prerenders every page under `/<lang>/` for the 14 site languages — to change copy, edit JSON here.
 
 ## Files
 
 | File | What it holds | Edit when… |
 |---|---|---|
 | `apps.json` | The six editions in display order: accent colour, release prefix, store/download URLs, version | New release; URL change |
-| `ar.json` | All copy of the site, which is Arabic only for now; the master | Any copy change |
-| `<lang>.json` (13 other files) | The old copy of the other languages, kept in the old shape until they come back; not built or checked | When a language is brought back |
+| `ar.json` | All copy of the site; the master | Any copy change |
+| `<lang>.json` (13 other files) | Its translations, in the same shape (en, az, bn, de, fa, fr, hi, id, ms, ps, tr, ur, uz) | With every change to `ar.json` |
 | `catalogs/*.json` | The site's copies of the apps' catalogs: `mushafs`, `books`, `tartil`, `reciters` (verse by verse), `athkar`, `radio`, and `stats` (the counts the copy uses); written by `npm run fetch-catalogs` | Never by hand; the build refreshes them |
 | `blog.json` | Blog posts (release announcements), newest first, in en and ar | Every app release |
 | `schemas/apps.schema.json` | JSON Schema for `apps.json` | Adding an app field |
@@ -20,6 +20,8 @@ build time and prerenders every page under `/ar/` — to change copy, edit JSON 
 ## Editing flow
 
 1. Edit `ar.json`. Write genuine Arabic: no translated English idioms or slogans (`specs/website-redesign.md` §5).
+   Then make the same change in the 13 other files, as natural copy in each language, with the app's own terms
+   (the app repo's `src/assets/i18n/<lang>.json`). `node scripts/check-content.mjs <lang>` checks one file.
 2. `npm run check-content` checks every language in `SITE_LANGS` against `ar.json`: same keys, no empty text, only
    known `{placeholders}` (it also runs before `npm run build`).
 3. Shape change (a field added or removed): update `schemas/content.schema.json`, the `Dict` interface in
@@ -27,21 +29,26 @@ build time and prerenders every page under `/ar/` — to change copy, edit JSON 
 
 ## Counts in the copy
 
-`{books}`, `{mushafs}`, `{tartilReciters}`, … in any text become the catalog's count with its noun in Arabic
-counting, from `counts` in `ar.json` and `catalogs/stats.json`, exact: «244 قارئاً». Use them instead
+`{books}`, `{mushafs}`, `{tartilReciters}`, … in any text become the catalog's count with its noun, from `counts` in
+the language's file and `catalogs/stats.json`, exact: «244 قارئاً». The form is picked by Arabic counting (one, two,
+few 3–10, many 11–99, hundred 100+); every language fills all five forms its own way («244 reciters»). Use them instead
 of writing a number, so the copy follows the catalogs.
 
 ## Catalogs
 
 `scripts/fetch-catalogs.mjs` runs before every build. It reads the catalogs the apps read on data.wursha.com and
-keeps only what the pages show, in Arabic. A catalog that can't be fetched or looks wrong keeps its committed copy,
+keeps only what the pages show. A name the catalog translates (Mushaf names, reciters, radio and TV, Tartil, athkar
+chapters, book tags and sources) keeps its translations, and each page shows it the way the app does (lang → en →
+ar; athkar chapters lang → ar), in `src/app/catalogs/localize.ts`. What the app shows only in Arabic (book titles,
+authors, summaries, athkar texts) stays Arabic on every page, marked `lang="ar"`. A catalog that can't be fetched or looks wrong keeps its committed copy,
 so commit `catalogs/` when it changes. The deploy workflow also runs every night, so the published pages follow the
 catalogs without a commit.
 
 ## Images
 
-`public/shots/ar/` holds clean app screens, captured from the current app in headless Chrome with the app repo's
-`wursha-store-screenshots` skill (madina, Arabic UI), and imported by `npm run import-shots -- <SHOTS_WORK>` (see the
+`public/shots/<lang>/` holds clean app screens in each site language, captured from the current app in headless
+Chrome with the app repo's `wursha-store-screenshots` skill (madina, one run per UI language; the memorization test
+is Arabic only), and imported by `npm run import-shots -- <SHOTS_WORK>` (see the
 script header for the capture commands). The site draws the iPhone around them in CSS
 (`src/app/shared/device.component.ts`): frame, status bar in the screen's own colour (`shot-colors.ts`, written by the
 script), glare, shadow and reflection. Look at every capture before importing: a clipped label, an open tip or a

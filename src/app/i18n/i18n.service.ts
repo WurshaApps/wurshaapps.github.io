@@ -7,6 +7,19 @@ import { countText, fill, loadDict, type CountKey, type Dict } from './translati
 
 const FALLBACK: Lang = 'ar';
 export const SITE_URL = 'https://wursha.com';
+/** Where the language picker saves the visitor's choice; index.html's script reads it on `/`. */
+export const LANG_KEY = 'wursha-lang';
+/** Languages written in the Arabic script: «،» as their comma. */
+const ARABIC_SCRIPT: ReadonlySet<Lang> = new Set(['ar', 'fa', 'ur', 'ps']);
+/**
+ * Fonts a language needs besides Markazi Text (Arabic and Latin): Nastaliq for Urdu, Devanagari for Hindi, Bengali for
+ * Bengali (styles.scss `:lang()` rules). Loaded only on that language's pages.
+ */
+const SCRIPT_FONTS: Partial<Record<Lang, string>> = {
+    ur: 'Noto+Nastaliq+Urdu:wght@400;600;700',
+    hi: 'Noto+Sans+Devanagari:wght@400;500;600;700',
+    bn: 'Noto+Sans+Bengali:wght@400;500;600;700',
+};
 
 /** The catalog counts (`content/catalogs/stats.json`, written by `scripts/fetch-catalogs.mjs`). */
 export const STATS = stats as Record<CountKey, number>;
@@ -57,6 +70,28 @@ export class I18nService {
         return countText(n, this.t().counts[key]);
     }
 
+    /** «آيفون وماك وويندوز», «iPhone, Mac and Windows»: a list joined the language's way. */
+    list(items: string[]): string {
+        return new Intl.ListFormat(this._lang(), { type: 'conjunction' }).format(items);
+    }
+
+    /** The list's joining words alone, for a list whose items are links: `parts[i]` comes before item `i`. */
+    listJoiners(count: number): string[] {
+        const marks = Array.from({ length: count }, (_, i) => `\uE000${i}\uE000`);
+        const text = new Intl.ListFormat(this._lang(), { type: 'conjunction' }).format(marks);
+        return text.split(/\uE000\d+\uE000/).slice(0, count);
+    }
+
+    /** «، » in Arabic-script languages, «, » in the others. */
+    comma(): string {
+        return ARABIC_SCRIPT.has(this._lang()) ? '، ' : ', ';
+    }
+
+    /** The address of the current page in another language. */
+    pathIn(lang: Lang): string {
+        return `/${lang}/${pagePath(this._page() === 'notFound' ? 'home' : this._page())}`;
+    }
+
     /** Replaces `{books}`, `{mushafs}`… with the catalog counts and `{name}` with `values.name`. */
     fill(text: string, values: Record<string, string | number> = {}): string {
         return fill(text, this.t(), STATS, values);
@@ -67,15 +102,21 @@ export class I18nService {
      * `head` gives the title and description of a page whose text is not in the dictionary (a blog post, a book).
      */
     async use(lang: Lang, page: Page = 'home', head?: (dict: Dict) => HeadText): Promise<Dict> {
+        const dict = await this.dict(lang);
+        this._dict.set(dict);
+        this._lang.set(lang);
+        this._page.set(page);
+        this.applyHead(lang, page, head?.(dict) ?? this.headText(dict, lang, page));
+        return dict;
+    }
+
+    /** The dictionary of `lang`, loaded once; for a resolver that needs words before `use`. */
+    async dict(lang: Lang): Promise<Dict> {
         let dict = this.cache.get(lang);
         if (!dict) {
             dict = await loadDict(lang);
             this.cache.set(lang, dict);
         }
-        this._dict.set(dict);
-        this._lang.set(lang);
-        this._page.set(page);
-        this.applyHead(lang, page, head?.(dict) ?? this.headText(dict, lang, page));
         return dict;
     }
 
@@ -106,6 +147,15 @@ export class I18nService {
         }
 
         const head = this.document.head;
+        head.querySelector('link[data-script-font]')?.remove();
+        const font = SCRIPT_FONTS[lang];
+        if (font) {
+            const el = this.document.createElement('link');
+            el.rel = 'stylesheet';
+            el.href = `https://fonts.googleapis.com/css2?family=${font}&display=swap`;
+            el.setAttribute('data-script-font', '');
+            head.appendChild(el);
+        }
         head.querySelectorAll('link[rel="canonical"], link[rel="alternate"][hreflang], script[type="application/ld+json"]').forEach((el) => el.remove());
         // The 404 page has no address of its own: no canonical, language links or og:url, and kept out of search.
         if (page === 'notFound') {
@@ -121,7 +171,7 @@ export class I18nService {
             head.appendChild(el);
         };
         link({ rel: 'canonical', href: `${SITE_URL}/${lang}/${path}` });
-        // Language links only between the languages the site is built in (SITE_LANGS), and only once there are two.
+        // Language links between the languages the site is built in (SITE_LANGS), once there are two.
         // Arabic is the default language: `/`, `/privacy` and `/license` canonicalise to their Arabic page, so an
         // x-default pointing at them would point at a non-canonical address, which search engines ignore.
         if (SITE_LOCALES.length > 1) {
