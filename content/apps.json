@@ -35,8 +35,8 @@
             "id": "warsh",
             "accent": "#5c3b20",
             "promoAlt": {
-                "en": "The Warsh Mushaf app: the Warsh Tajweed, colour-coded Warsh and King Fahd Complex Warsh Mushafs (Arabic)",
-                "ar": "تطبيق مصحف ورش: مصحف التجويد برواية ورش ومصحف ورش الملوّن ومصحف ورش من مجمع الملك فهد"
+                "en": "The Warsh Mushaf app: the Warsh Tajweed, Khair Zad Warsh and King Fahd Complex Warsh Mushafs (Arabic)",
+                "ar": "تطبيق مصحف ورش: مصحف التجويد برواية ورش ومصحف ورش من خير زاد ومصحف ورش من مجمع الملك فهد"
             },
             "release": "warsh",
             "urls": {

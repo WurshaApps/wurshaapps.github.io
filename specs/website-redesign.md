@@ -90,7 +90,7 @@ What we already have and should reuse:
 | W19 | Home page order (2026-11-30) | Header · hero (name, tagline, one device-aware download button, the spread and a phone) · «أقسام التطبيق» tiles linking to the catalog pages · «أبواب التطبيق» tabs · download (five platforms and the editions line) · library, languages and account cards · footer |
 | W20 | Catalog pages (2026-11-30) | Every catalog the app reads gets a list page and, where an item has enough to say, a page per item, prerendered at build time from the catalogs for search engines (§10) |
 | W21 | Genuine Arabic copy (2026-11-30) | Copy is written in Arabic, not translated: no English idioms or slogans carried over (W5's hero line is dropped). Counts come from the catalogs through `{tokens}` with Arabic counting forms |
-| W22 | No «خير زاد» (2026-11-30) | The site doesn't name Khair Zad: the legal pages and the footer say «تطبيقات المصاحف من الورشة الرقمية للتطبيقات», and `fetch-catalogs.mjs` drops the name from Mushaf names and descriptions and titles that series «مصاحف الشيخ علي بن عبدالمنعم صالح» |
+| W22 | Footer names no edition series (2026-11-30) | The footer's about line is «تطبيقات المصاحف من إنتاج الورشة الرقمية للتطبيقات», without «خير زاد»; the legal pages, the blog and the catalog keep the name |
 
 ### 3.1 Principles
 

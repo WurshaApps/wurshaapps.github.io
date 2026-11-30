@@ -515,7 +515,7 @@
                             "title": "📗 New: the Qalun & Libya Mushaf",
                             "intro": "Two Mushafs in the Qalun narration from Nafi, in one app.",
                             "items": [
-                                "The colour-coded Qalun Mushaf, with the places where Qalun differs from Hafs in color, in the Madina page order",
+                                "The Khair Zad Qalun Mushaf, with the places where Qalun differs from Hafs in color, in the Madina page order",
                                 "The Libya Mushaf (al-Jamahiriya Mushaf), downloaded inside the app"
                             ],
                             "image": {
@@ -551,13 +551,13 @@
                             "title": "🕌 Warsh: three Mushafs",
                             "intro": "Three Mushafs in the Warsh narration from Nafi, with athman (eighth) marks in the page margin of every one.",
                             "items": [
-                                "The colour-coded Warsh Mushaf, with the places where Warsh differs from Hafs in color",
+                                "The Khair Zad Warsh Mushaf, with the places where Warsh differs from Hafs in color",
                                 "The King Fahd Complex Warsh Mushaf, Uthman Taha's script, 604 pages, downloaded inside the app",
                                 "The Warsh Tajweed Mushaf from Dar Al-Maarifah"
                             ],
                             "image": {
                                 "src": "blog/v37/04-warsh.webp",
-                                "alt": "The Warsh Mushaf app: the Warsh Tajweed, colour-coded Warsh and King Fahd Complex Warsh Mushafs (Arabic)"
+                                "alt": "The Warsh Mushaf app: the Warsh Tajweed, Khair Zad Warsh and King Fahd Complex Warsh Mushafs (Arabic)"
                             }
                         },
                         {
@@ -593,7 +593,7 @@
                             "title": "📗 جديد: مصحف قالون وليبيا",
                             "intro": "مصحفان برواية قالون عن نافع في تطبيق واحد.",
                             "items": [
-                                "مصحف قالون الملوّن، تظهر فيه مواضع الخلاف عن رواية حفص بالألوان، على ترتيب مصحف المدينة",
+                                "مصحف قالون من «خير زاد»، تظهر فيه مواضع الخلاف عن رواية حفص بالألوان، على ترتيب مصحف المدينة",
                                 "مصحف ليبيا (مصحف الجماهيرية)، تنزّله من داخل التطبيق"
                             ],
                             "image": {
@@ -629,13 +629,13 @@
                             "title": "🕌 ورش: ثلاثة مصاحف",
                             "intro": "ثلاثة مصاحف برواية ورش عن نافع، مع علامات الأثمان في هامش الصفحة لكل المصاحف.",
                             "items": [
-                                "مصحف ورش الملوّن، تظهر فيه مواضع خلاف ورش عن حفص بالألوان",
+                                "مصحف ورش من «خير زاد»، تظهر فيه مواضع خلاف ورش عن حفص بالألوان",
                                 "مصحف ورش من مجمع الملك فهد، بخط عثمان طه، في 604 صفحات، يُنزَّل من داخل التطبيق",
                                 "مصحف التجويد برواية ورش من إصدار دار المعرفة"
                             ],
                             "image": {
                                 "src": "blog/v37/04-warsh.webp",
-                                "alt": "تطبيق مصحف ورش: مصحف التجويد برواية ورش ومصحف ورش الملوّن ومصحف ورش من مجمع الملك فهد"
+                                "alt": "تطبيق مصحف ورش: مصحف التجويد برواية ورش ومصحف ورش من خير زاد ومصحف ورش من مجمع الملك فهد"
                             }
                         },
                         {
