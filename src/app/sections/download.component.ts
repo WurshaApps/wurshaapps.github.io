@@ -61,7 +61,9 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
                         </li>
                     }
                 </ul>
-                <p class="muted">{{ editionsText().tail }}</p>
+                @if (editionsText().tail) {
+                    <p class="muted">{{ editionsText().tail }}</p>
+                }
             </div>
         </section>
     `,
@@ -78,6 +80,7 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
         .target b { font-size: 22px; line-height: 1.2; }
         .target .muted { font-size: 16px; line-height: 1.3; }
         .editions { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 18px; }
+        .editions > p:first-child { max-width: 72ch; color: var(--ink); }
         .editions ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
         .edition { display: flex; align-items: center; gap: 12px; height: 100%; padding: 12px 14px; }
         .edition img { flex-shrink: 0; width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 4px 10px rgb(13 72 74 / 0.18); }

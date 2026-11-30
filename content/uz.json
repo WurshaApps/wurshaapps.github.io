@@ -256,7 +256,7 @@
             "windows": "Windows 10 va undan yuqori",
             "linux": "Ubuntu va unga asoslangan tizimlar uchun"
         },
-        "editions": "Muayyan bir Mushafni istaganlar uchun Android va iPhone’da alohida ilovalar ham bor: {apps}. Ularning barcha Mushaflari Hamil Al-Quran ilovasida ham bor.",
+        "editions": "Hamil Al-Quran barcha Mushaflarni jamlagan asosiy ilova. Muayyan bir Mushafni alohida ilovada istaganlar uchun uning Android va iPhone’dagi maxsus versiyalari ham bor: {apps}.",
         "qr": "Ilovani yuklab olish uchun telefon kamerasi bilan skanerlang"
     },
     "editions": {

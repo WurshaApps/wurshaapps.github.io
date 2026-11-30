@@ -256,7 +256,7 @@
             "windows": "Ab Windows 10",
             "linux": "Für Ubuntu und darauf basierende Systeme"
         },
-        "editions": "Wer einen bestimmten Mushaf möchte, findet für Android und iPhone eigene Apps: {apps}. Alle ihre Mushafe sind auch in Quran Holder enthalten.",
+        "editions": "Quran Holder ist die Haupt-App mit allen Mushafen. Wer einen bestimmten Mushaf in einer eigenen App möchte, findet für Android und iPhone spezielle Ausgaben davon: {apps}.",
         "qr": "Mit der Handykamera scannen, um die App zu laden"
     },
     "editions": {
