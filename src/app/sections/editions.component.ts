@@ -93,7 +93,7 @@ import { APPS, badge, layoutNames, storeUrl } from '../shared/catalog';
                                 }
                             </div>
                             @if (!isMain) {
-                                <!-- Only the main app has desktop builds: point Mac and Windows users to it. -->
+                                <!-- Only the main app has desktop builds: point Mac, Windows and Linux users to it. -->
                                 @let note = d.desktopNote.split('{app}');
                                 <p class="desktop-note">{{ note[0] }}<a href="#main-app">{{ t.list.madina.name }}</a>{{ note[1] }}</p>
                             }

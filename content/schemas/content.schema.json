@@ -556,7 +556,7 @@
                 "desktopNote": {
                     "type": "string",
                     "pattern": "\\{app\\}",
-                    "description": "Under the store badges of each specialized edition: Mac and Windows users get the main app. `{app}` becomes the main app's name (editions.list.madina.name), linked to its row."
+                    "description": "Under the store badges of each specialized edition: Mac, Windows and Linux users get the main app. `{app}` becomes the main app's name (editions.list.madina.name), linked to its row."
                 }
             },
             "description": "Download labels: store badge alt text (links.ios/android), the Mac/Windows/Linux buttons on the hero and the main app's row (links.mac/windows over columns.mac/windows, winNote as the Windows tooltip; links.flathub over columns.linux, links.linux over columns.ubuntu), desktopNote under the specialized editions' badges, and the blog's version label."

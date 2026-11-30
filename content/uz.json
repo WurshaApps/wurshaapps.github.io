@@ -213,7 +213,7 @@
             "flathub": "Flathub"
         },
         "winNote": "Windows 10 va undan keyingi versiyalar.",
-        "desktopNote": "Mac yoki Windowsdami? {app} ni yuklab oling: bu ilovaning barcha Mushaflari va imkoniyatlari unda bor."
+        "desktopNote": "Mac, Windows yoki Linuxdami? {app} ni yuklab oling: bu ilovaning barcha Mushaflari va imkoniyatlari unda bor."
     },
     "footer": {
         "about": "Wursha Digital Apps Quran Holder va Khair Zad Mushaf ilovalarini nashr etadi.",
