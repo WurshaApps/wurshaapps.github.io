@@ -331,7 +331,6 @@
         "all": "Semua",
         "noResults": "Tidak ada hasil untuk “{q}”.",
         "getApp": "Baca di Quran Holder",
-        "getAppNote": "Membawa Anda ke bagian unduhan di beranda untuk memilih perangkat Anda.",
         "mushafs": {
             "metaTitle": "Mushaf: {mushafs} dengan halaman aslinya — Quran Holder",
             "metaDescription": "{mushafs} dalam {riwayat}: Mushaf Madinah, mushaf Kompleks Raja Fahd, Syamarli, Tajwid, Khair Zad, dan An-Nahhas, dengan halaman aslinya, di aplikasi Quran Holder.",

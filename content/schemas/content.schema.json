@@ -1007,7 +1007,6 @@
                 "all",
                 "noResults",
                 "getApp",
-                "getAppNote",
                 "mushafs",
                 "mushaf",
                 "library",
@@ -1034,10 +1033,6 @@
                     "minLength": 1
                 },
                 "getApp": {
-                    "type": "string",
-                    "minLength": 1
-                },
-                "getAppNote": {
                     "type": "string",
                     "minLength": 1
                 },

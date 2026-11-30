@@ -331,7 +331,6 @@
         "all": "Tümü",
         "noResults": "“{q}” için sonuç yok.",
         "getApp": "Kur'an Hafızı'nda okuyun",
-        "getAppNote": "Cihazınızı seçmeniz için ana sayfadaki indirme bölümüne gider.",
         "mushafs": {
             "metaTitle": "Mushaflar: asıl sayfalarıyla {mushafs} — Kur'an Hafızı",
             "metaDescription": "{riwayat}te {mushafs}: Medine Mushafı, Kral Fahd Kompleksi Mushafları, Şemerli, Tecvidli, Khair Zad ve Nahhas Mushafları, asıl sayfalarıyla Kur'an Hafızı uygulamasında.",

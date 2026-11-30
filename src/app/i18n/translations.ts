@@ -129,8 +129,6 @@ export interface Dict {
         all: string;
         noResults: string;
         getApp: string;
-        /** Under the download button: it opens the home page's download section. */
-        getAppNote: string;
         /** `other`: the series of the Mushafs that belong to none. */
         mushafs: ListPage & { other: string };
         mushaf: {

@@ -331,7 +331,6 @@
         "all": "Barchasi",
         "noResults": "«{q}» boʻyicha natija yoʻq.",
         "getApp": "Hamil Al-Quran ilovasida oʻqing",
-        "getAppNote": "Qurilmangizni tanlashingiz uchun bosh sahifadagi yuklab olish boʻlimiga oʻtadi.",
         "mushafs": {
             "metaTitle": "Mushaflar: asl sahifalari bilan {mushafs} — Hamil Al-Quran",
             "metaDescription": "{riwayat}da {mushafs}: Madina Mushafi, Qirol Fahd majmuasi Mushaflari, Shamarli, Tajvid, Khair Zad va Nahhos Mushaflari, asl sahifalari bilan Hamil Al-Quran ilovasida.",

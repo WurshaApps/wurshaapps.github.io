@@ -15,7 +15,7 @@ import { POSTS, formatDate, postText } from './posts';
         <div class="wrap blog">
             <h1>{{ t.blog.title }}</h1>
             <p class="lede">{{ t.blog.subtitle }}</p>
-            <app-get-app class="cta" [label]="t.hero.cta" />
+            <app-get-app class="cta" [label]="t.download.title" />
             <ol>
                 @for (item of items(); track item.post.slug) {
                     @let link = ['/', i18n.lang(), 'blog', item.post.slug];

@@ -331,7 +331,6 @@
         "all": "Tout",
         "noResults": "Aucun résultat pour « {q} ».",
         "getApp": "À lire dans Quran Holder",
-        "getAppNote": "Vous amène à la section de téléchargement de la page d'accueil pour choisir votre appareil.",
         "mushafs": {
             "metaTitle": "Les Mushafs : {mushafs} avec leurs pages originales — Quran Holder",
             "metaDescription": "{mushafs} en {riwayat} : le Mushaf de Médine, les Mushafs du Complexe du Roi Fahd, Shamarly, Tajwid, Khair Zad et Al-Nahas, avec leurs pages originales, dans l'application Quran Holder.",

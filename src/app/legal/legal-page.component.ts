@@ -56,7 +56,7 @@ const LINKABLE = /(https?:\/\/[^\s،,)]+[^\s،,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)
                     }
                 </section>
             }
-            <app-get-app class="cta" [label]="i18n.t().hero.cta" />
+            <app-get-app class="cta" [label]="i18n.t().download.title" />
         </div>
         </app-layout>
     `,

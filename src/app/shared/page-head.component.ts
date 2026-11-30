@@ -24,7 +24,7 @@ import { GetAppComponent } from './get-app.component';
                         <a class="more" [routerLink]="m.link">{{ m.text }}&nbsp;{{ i18n.dir() === 'rtl' ? '←' : '→' }}</a>
                     }
                 </p>
-                <app-get-app class="cta" [label]="i18n.t().hero.cta" />
+                <app-get-app class="cta" [label]="i18n.t().download.title" />
                 <ng-content />
             </div>
         </section>
