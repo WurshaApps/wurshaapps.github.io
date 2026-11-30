@@ -15,7 +15,7 @@
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" type="image/png" href="favicon.png" />
         <script>
-            // `/` sends visitors to their language page before anything paints: the saved choice from the
+            // `/` sends visitors (not crawlers) to their language page before anything paints: the saved choice from the
             // language picker, else the first supported browser language, else Arabic. A simplified copy of
             // I18nService.detect() / detectLangFromUserAgent() in src/app/i18n/ (no region fallback).
             // Old single-page anchors (#books, #reciters…) land on the matching new section.
@@ -25,6 +25,9 @@
                 var path = location.pathname.replace(/\/+$/, '');
                 var page = path === '/privacy' || path === '/license' ? path.slice(1) + '/' : '';
                 if (location.pathname !== '/' && !page) return;
+                // Crawlers stay on the Arabic page they asked for: it is what `/` canonicalises to, and a redirect
+                // by the crawler's own language (English for Googlebot) would contradict that. Same HTML, no redirect.
+                if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) return;
                 var langs = ['ar', 'en', 'az', 'bn', 'de', 'fa', 'fr', 'hi', 'id', 'ms', 'ps', 'tr', 'ur', 'uz'];
                 var alias = { in: 'id', prs: 'fa', pbt: 'ps', pbu: 'ps', zsm: 'ms' };
                 var lang = null;

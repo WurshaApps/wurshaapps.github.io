@@ -129,9 +129,9 @@ export class I18nService {
         };
         link({ rel: 'canonical', href: `${SITE_URL}/${lang}/${path}` });
         for (const l of LOCALES) link({ rel: 'alternate', hreflang: l.code, href: `${SITE_URL}/${l.code}/${path}` });
-        // `/`, `/privacy` and `/license` pick the visitor's language; the blog has no such page, so its default is Arabic like `/`.
-        const xDefault = page === 'home' || page === 'privacy' || page === 'license' ? path : `ar/${path}`;
-        link({ rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/${xDefault}` });
+        // Arabic is the default language: `/`, `/privacy` and `/license` canonicalise to their Arabic page, so an
+        // x-default pointing at them would point at a non-canonical address, which search engines ignore.
+        link({ rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/ar/${path}` });
 
         if (ld) {
             const script = this.document.createElement('script');
