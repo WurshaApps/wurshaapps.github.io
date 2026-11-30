@@ -39,7 +39,7 @@ import { POSTS, formatDate, postText } from './posts';
         .blog { max-width: 820px; padding-block: 56px 0; }
         h1 { font-size: clamp(42px, 6vw, 56px); }
         .lede { margin-top: 8px; color: var(--ink-muted); font-size: 21px; }
-        .cta { max-width: 360px; margin-top: 24px; }
+        .cta { width: fit-content; margin-top: 24px; }
         ol { display: grid; gap: 0; margin: 40px 0 0; padding: 0; list-style: none; }
         li { padding: 28px 0; border-top: 1px solid var(--line); }
         .meta { color: var(--ink-muted); font-size: 17px; }
