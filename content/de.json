@@ -146,7 +146,6 @@
     },
     "sections": {
         "title": "Die Bereiche der App",
-        "subtitle": "Fang dort an, wo es dich hinzieht.",
         "tiles": {
             "read": {
                 "title": "Lesen",
@@ -176,7 +175,6 @@
     },
     "features": {
         "title": "Was die App bietet",
-        "subtitle": "Für jeden Bereich die passenden Werkzeuge.",
         "tabs": [
             {
                 "id": "read",

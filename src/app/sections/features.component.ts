@@ -33,7 +33,6 @@ const SHOT_ALTS: Record<SceneId, string> = {
             <div class="top">
                 <div class="section-head">
                     <h2 id="features-title">{{ t.title }}</h2>
-                    <p>{{ t.subtitle }}</p>
                 </div>
                 <div class="tabs" role="tablist" [attr.aria-label]="t.title">
                     @for (tab of t.tabs; track tab.id) {

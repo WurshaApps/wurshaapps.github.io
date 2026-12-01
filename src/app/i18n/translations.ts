@@ -92,10 +92,9 @@ export interface Dict {
         /** Announcement above the headline, linking to the newest blog post. */
         news: { label: string; text: string };
     };
-    sections: { title: string; subtitle: string; tiles: Record<SectionId, { title: string; text: string }> };
+    sections: { title: string; tiles: Record<SectionId, { title: string; text: string }> };
     features: {
         title: string;
-        subtitle: string;
         tabs: { id: SectionId; label: string; title: string; points: string[]; note?: string; shots: SceneId[] }[];
     };
     download: {

@@ -146,7 +146,6 @@
     },
     "sections": {
         "title": "Tətbiqin bölmələri",
-        "subtitle": "Sizi maraqlandıran bölmədən başlayın.",
         "tiles": {
             "read": {
                 "title": "Oxuma",
@@ -176,7 +175,6 @@
     },
     "features": {
         "title": "Tətbiqdə nələr var",
-        "subtitle": "Hər bölmədə sizə kömək edəcək alətlər.",
         "tabs": [
             {
                 "id": "read",

@@ -146,7 +146,6 @@
     },
     "sections": {
         "title": "Kandungan aplikasi",
-        "subtitle": "Mulakan dari bahagian yang anda perlukan.",
         "tiles": {
             "read": {
                 "title": "Membaca",
@@ -176,7 +175,6 @@
     },
     "features": {
         "title": "Ciri-ciri aplikasi",
-        "subtitle": "Setiap bahagian lengkap dengan apa yang anda perlukan.",
         "tabs": [
             {
                 "id": "read",

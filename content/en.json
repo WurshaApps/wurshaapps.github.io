@@ -146,7 +146,6 @@
     },
     "sections": {
         "title": "Inside the app",
-        "subtitle": "Start with what matters to you.",
         "tiles": {
             "read": {
                 "title": "Read",
@@ -176,7 +175,6 @@
     },
     "features": {
         "title": "What the app offers",
-        "subtitle": "Each part comes with the tools to help you along.",
         "tabs": [
             {
                 "id": "read",
