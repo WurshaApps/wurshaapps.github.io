@@ -24,7 +24,6 @@ const TILES: { id: SectionId; icon: IconName; link: string[]; fragment?: string 
         <section id="sections" class="wrap block" aria-labelledby="sections-title">
             <div class="section-head" appReveal>
                 <h2 id="sections-title">{{ t.title }}</h2>
-                <p>{{ t.subtitle }}</p>
             </div>
             <div class="grid">
                 @for (tile of tiles; track tile.id; let i = $index) {

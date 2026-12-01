@@ -146,7 +146,6 @@
     },
     "sections": {
         "title": "Les rubriques de l'application",
-        "subtitle": "Commencez par celle qui vous intéresse.",
         "tiles": {
             "read": {
                 "title": "Lecture",
@@ -176,7 +175,6 @@
     },
     "features": {
         "title": "Ce que propose l'application",
-        "subtitle": "Dans chaque partie, des outils pour vous accompagner.",
         "tabs": [
             {
                 "id": "read",

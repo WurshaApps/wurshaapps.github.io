@@ -146,7 +146,6 @@
     },
     "sections": {
         "title": "Uygulamanın bölümleri",
-        "subtitle": "İlgilendiğiniz bölümden başlayın.",
         "tiles": {
             "read": {
                 "title": "Okuma",
@@ -176,7 +175,6 @@
     },
     "features": {
         "title": "Uygulamada neler var",
-        "subtitle": "Her bölümde size yardımcı olacak araçlar.",
         "tabs": [
             {
                 "id": "read",

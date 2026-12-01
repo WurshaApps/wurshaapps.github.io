@@ -146,7 +146,6 @@
     },
     "sections": {
         "title": "Ilova boʻlimlari",
-        "subtitle": "Oʻzingizga kerakli boʻlimdan boshlang.",
         "tiles": {
             "read": {
                 "title": "Oʻqish",
@@ -176,7 +175,6 @@
     },
     "features": {
         "title": "Ilovada nimalar bor",
-        "subtitle": "Har bir boʻlimda sizga yordam beradigan vositalar.",
         "tabs": [
             {
                 "id": "read",
