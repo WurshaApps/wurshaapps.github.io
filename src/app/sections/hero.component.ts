@@ -9,7 +9,8 @@ import { IconComponent } from '../shared/icon.component';
 import { TiltDirective } from '../shared/motion';
 
 /**
- * The main app's name is the page's headline, `hero.title` the line under it. One primary button: the visitor's
+ * The main app's name is the page's headline, `hero.title` the line under it, then the subtitle and the gold
+ * «مجاني وبدون إعلانات» badge (`hero.free`). One primary button: the visitor's
  * store once the device is known (`DeviceService`), the download section before; the other platforms are one line
  * under it. The Mushaf spread floats as an open book in 3D, with the tafsir screen on a phone turned towards it;
  * both follow the pointer (`appTilt`) and enter with a short animation.
@@ -32,6 +33,7 @@ import { TiltDirective } from '../shared/motion';
                     <p class="tagline"><app-hl [text]="t.title" /></p>
                     <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
                     <p class="sub">{{ i18n.fill(t.subtitle) }}</p>
+                    <p class="free"><app-icon name="check" [size]="20" [stroke]="2.5" />{{ t.free }}</p>
                     <div class="actions">
                         @let d = primary();
                         @if (d.url) {
@@ -84,6 +86,7 @@ import { TiltDirective } from '../shared/motion';
         .rule i:last-child { background: linear-gradient(to right, var(--gold), transparent); }
         .rule b { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
         .sub { max-width: 460px; color: var(--cream-muted); font-size: clamp(19px, 2vw, 22px); line-height: 1.6; }
+        .free { align-self: flex-start; display: flex; align-items: center; gap: 8px; padding-block: 6px; padding-inline: 12px 16px; border: 1px solid rgb(223 161 49 / 0.55); border-radius: 999px; background: rgb(223 161 49 / 0.12); color: var(--gold-bright); font-size: 19px; font-weight: 700; line-height: 1.3; }
         .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 8px; }
         .primary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 28px; border-radius: 999px; background: var(--cream); color: var(--brand-deep); text-decoration: none; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
         .primary:hover { background: #fff; color: var(--brand-deep); }
@@ -99,7 +102,8 @@ import { TiltDirective } from '../shared/motion';
         .text > :nth-child(3) { animation-delay: 0.16s; }
         .text > :nth-child(4) { animation-delay: 0.22s; }
         .text > :nth-child(5) { animation-delay: 0.28s; }
-        .text > :nth-child(6) { animation-delay: 0.36s; }
+        .text > :nth-child(6) { animation-delay: 0.32s; }
+        .text > :nth-child(7) { animation-delay: 0.38s; }
         .primary { position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s; }
         .primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgb(0 0 0 / 0.32); }
         .primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.7) 50%, transparent 65%) no-repeat; background-size: 200% 100%; animation: sheen 3.2s ease-in-out 1.4s infinite; pointer-events: none; }

@@ -11,7 +11,7 @@ checked by `npm run check-content` against `schemas/content.schema.json` and the
 | `brand` | `header`, `footer` | Logo text «ورشة» |
 | `nav` | `header`, `footer`, `layout` | Header and footer links, the mobile menu's open/close labels, the skip link |
 | `counts` | `fill()` / `countText()` | Arabic counting forms of each catalog count |
-| `hero` | `hero`, `header`, `get-app`, `blog/post` | Tagline, subtitle, the device-aware download button, the platforms line, image alt texts, release announcement |
+| `hero` | `hero`, `header`, `get-app`, `blog/post` | Tagline, subtitle, the free and no-ads badge, the device-aware download button, the platforms line, image alt texts, release announcement |
 | `sections` | `tiles` | «أقسام التطبيق»: one tile per part of the app, linking to its catalog page |
 | `features` | `features` | «أبواب التطبيق»: ARIA tabs with points and screens |
 | `download` | `download` | The download section: five platform cards, the specialized editions' line |
@@ -35,7 +35,7 @@ meta:      { title, description }
 brand:     string
 nav:       { label, home, mushafs, library, recitations, athkar, radio, blog, download, menu, close, skip }
 counts:    { [mushafs|riwayat|books|tartilReciters|tartilRecordings|verseReciters|verseRecordings|athkarChapters|athkar|stations|channels]: CountForms }
-hero:      { title, subtitle, cta, more, imageAlt, phoneAlt, news: { label, text },
+hero:      { title, subtitle, free, cta, more, imageAlt, phoneAlt, news: { label, text },
              download: { [any|ios|android|mac|windows|linux]: { title, sub } } }
 sections:  { title, subtitle, tiles: { [read|listen|memorize|reflect|athkar|radio]: { title, text } } }
 features:  { title, subtitle, tabs: [{ id, label, title, lede, points: string[], shots: string[], note? }] }

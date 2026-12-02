@@ -108,7 +108,8 @@
     },
     "hero": {
         "title": "Den Koran im eigenen Mushaf lesen, *mit den Worten der Gelehrten verstehen*",
-        "subtitle": "Hier findest du {mushafs} mit ihren Originalseiten, {books} zu Tafsir, Qira'at, Koranwissenschaften und Übersetzung und Rezitationen von {tartilReciters}. Kostenlos und ohne Werbung.",
+        "subtitle": "Hier findest du {mushafs} mit ihren Originalseiten, {books} zu Tafsir, Qira'at, Koranwissenschaften und Übersetzung und Rezitationen von {tartilReciters}.",
+        "free": "Kostenlos und ohne Werbung",
         "cta": "App herunterladen",
         "download": {
             "any": {

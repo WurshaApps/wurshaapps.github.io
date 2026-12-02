@@ -108,7 +108,8 @@
     },
     "hero": {
         "title": "Mushafingizda oʻqing, *olimlar soʻzlari bilan tadabbur qiling*",
-        "subtitle": "Asl sahifalari bilan {mushafs}; tafsir, qiroat, Qurʼon ilmlari va tarjima boʻyicha {books}; {tartilReciters} tilovatlari, hammasi bir joyda. Bepul va reklamasiz.",
+        "subtitle": "Asl sahifalari bilan {mushafs}; tafsir, qiroat, Qurʼon ilmlari va tarjima boʻyicha {books}; {tartilReciters} tilovatlari, hammasi bir joyda.",
+        "free": "Bepul va reklamasiz",
         "cta": "Ilovani yuklab olish",
         "download": {
             "any": {

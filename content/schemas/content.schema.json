@@ -188,12 +188,13 @@
             }
         },
         "hero": {
-            "description": "Tagline under the app name, subtitle, the primary download button per device (`download`), the platforms line (`more`, with {platforms}), image alt texts, the release announcement.",
+            "description": "Tagline under the app name, subtitle, the free and no-ads badge (`free`), the primary download button per device (`download`), the platforms line (`more`, with {platforms}), image alt texts, the release announcement.",
             "type": "object",
             "additionalProperties": false,
             "required": [
                 "title",
                 "subtitle",
+                "free",
                 "cta",
                 "download",
                 "more",
@@ -207,6 +208,10 @@
                     "minLength": 1
                 },
                 "subtitle": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "free": {
                     "type": "string",
                     "minLength": 1
                 },

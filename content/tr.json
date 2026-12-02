@@ -108,7 +108,8 @@
     },
     "hero": {
         "title": "Mushafınızda okuyun, *âlimlerin sözleriyle tedebbür edin*",
-        "subtitle": "Asıl sayfalarıyla {mushafs}; tefsir, kıraat, Kur'an ilimleri ve mealde {books}; {tartilReciters}den tilavetler bir arada. Ücretsiz ve reklamsız.",
+        "subtitle": "Asıl sayfalarıyla {mushafs}; tefsir, kıraat, Kur'an ilimleri ve mealde {books}; {tartilReciters}den tilavetler bir arada.",
+        "free": "Ücretsiz ve reklamsız",
         "cta": "Uygulamayı indir",
         "download": {
             "any": {

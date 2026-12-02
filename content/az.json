@@ -108,7 +108,8 @@
     },
     "hero": {
         "title": "Mushafınızda oxuyun, *alimlərin sözləri ilə təfəkkür edin*",
-        "subtitle": "Orijinal səhifələri ilə {mushafs}; təfsir, qiraət, Quran elmləri və tərcümə üzrə {books}; {tartilReciters}dən tilavətlər bir yerdə. Pulsuz və reklamsız.",
+        "subtitle": "Orijinal səhifələri ilə {mushafs}; təfsir, qiraət, Quran elmləri və tərcümə üzrə {books}; {tartilReciters}dən tilavətlər bir yerdə.",
+        "free": "Pulsuz və reklamsız",
         "cta": "Tətbiqi yüklə",
         "download": {
             "any": {

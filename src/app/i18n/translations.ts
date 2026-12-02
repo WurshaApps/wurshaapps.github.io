@@ -81,6 +81,8 @@ export interface Dict {
     hero: {
         title: string;
         subtitle: string;
+        /** «مجاني وبدون إعلانات»: the badge under the subtitle. */
+        free: string;
         /** The blog posts' download button. */
         cta: string;
         /** The primary button: `any` before the device is known, then the device's line and the line under it. */

@@ -108,7 +108,8 @@
     },
     "hero": {
         "title": "Recite from your Mushaf, *reflect with the words of the scholars*",
-        "subtitle": "{mushafs} with their original pages, {books} of tafsir, qira'at, Quran sciences and translation, and recitations by {tartilReciters}, all in one app. Free, with no ads.",
+        "subtitle": "{mushafs} with their original pages, {books} of tafsir, qira'at, Quran sciences and translation, and recitations by {tartilReciters}, all in one app.",
+        "free": "Free, with no ads",
         "cta": "Download the app",
         "download": {
             "any": {

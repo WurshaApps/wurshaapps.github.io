@@ -108,7 +108,8 @@
     },
     "hero": {
         "title": "Baca dengan tartil di Mushaf Anda, *renungkan bersama penjelasan ulama*",
-        "subtitle": "{mushafs} dengan halaman aslinya, {books} tafsir, qiraat, ilmu Al-Qur'an, dan terjemahan, serta murattal {tartilReciters}, dalam satu aplikasi. Gratis dan tanpa iklan.",
+        "subtitle": "{mushafs} dengan halaman aslinya, {books} tafsir, qiraat, ilmu Al-Qur'an, dan terjemahan, serta murattal {tartilReciters}, dalam satu aplikasi.",
+        "free": "Gratis dan tanpa iklan",
         "cta": "Unduh aplikasi",
         "download": {
             "any": {

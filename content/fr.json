@@ -108,7 +108,8 @@
     },
     "hero": {
         "title": "Le Coran dans votre Mushaf, *éclairé par les paroles des savants*",
-        "subtitle": "Vous y trouverez {mushafs} avec leurs pages originales, {books} de tafsir, de qira'at, de sciences du Coran et de traduction, et les récitations de {tartilReciters}. Gratuit et sans publicité.",
+        "subtitle": "Vous y trouverez {mushafs} avec leurs pages originales, {books} de tafsir, de qira'at, de sciences du Coran et de traduction, et les récitations de {tartilReciters}.",
+        "free": "Gratuit et sans publicité",
         "cta": "Télécharger l'application",
         "download": {
             "any": {
