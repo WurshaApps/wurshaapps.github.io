@@ -70,7 +70,7 @@ export function postLd(dict: Dict, post: Post, text: PostText, textLang: Lang, u
         url,
         mainEntityOfPage: url,
         ...(text.image ? { image: `${SITE_URL}/${text.image.src}` } : {}),
-        author: organization(dict),
+        author: text.author ? { '@type': 'Person', name: text.author.name, worksFor: { '@id': ORG_ID } } : organization(dict),
         publisher: organization(dict),
     };
 }

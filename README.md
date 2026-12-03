@@ -24,7 +24,7 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
   `specs/linux-desktop.md`): never move it. Change `license.updated` with every edit.
 - The blog is `/<lang>/blog/` (`src/app/blog/`): one announcement per app release, linked from the header and
   footer. Posts are in `content/blog.json`, in English and Arabic (from the app repo's `CHANGELOG.md` and the
-  store's What's New); other languages show the English text with a note. Add a post at the top for every release. Posts may
+  store's What's New); other languages show the English text with a note. Add a post at the top for every release. A post's optional `author` (name, role) shows a byline with the date under the title and makes the author a `Person` in its JSON-LD; every post has one. Posts may
   show images (`public/blog/<slug>/`), e.g. the release's promo cards.
 - `/delete-account` (`public/delete-account/index.html`) forwards to the account-deletion page on the sign-in
   domain (app repo, `firebase-cloud/hosting/`), keeping `?lang=` and `#`. It is the address in the privacy policy

@@ -2,12 +2,161 @@
     "$schema": "./schemas/blog.schema.json",
     "posts": [
         {
+            "slug": "v39-1",
+            "version": "39.1.0",
+            "date": "2026-12-03",
+            "text": {
+                "en": {
+                    "title": "Version 39.1, a new website, and Quran Holder on Linux",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
+                    "summary": "Three pieces of good news: Quran Holder 39.1 with two full-screen pages in landscape, a speed button in the mini player and new recitation-test options; a redesigned wursha.com where you can browse everything in the app; and, for the first time, Quran Holder on Linux. The update is also out for the Shamarly, Tajweed, Warsh and Qalon apps.",
+                    "image": {
+                        "src": "blog/v39-1/00-cover.webp",
+                        "alt": "Three pieces of good news from Quran Holder: version 39.1, a new look for wursha.com, and Quran Holder on Linux (Arabic)"
+                    },
+                    "sections": [
+                        {
+                            "title": "🆕 What's new",
+                            "intro": "Thank you to everyone who wrote to us: much of this version came from your messages.",
+                            "items": [
+                                "Two pages that fill the screen in landscape",
+                                "A playback speed button in the mini player",
+                                "The khatma's name in the reader bar",
+                                "A switch in the display options to control page zoom",
+                                "New options in the recitation test, and better accuracy (Madina, Shamarly and Tajweed)",
+                                "A “Qira'at” button that shows the qira'at notes (Madina and Shamarly)",
+                                "The border of the Warsh Mushafs marks all eight eighths of each hizb"
+                            ],
+                            "image": {
+                                "src": "blog/v39-1/01-update.webp",
+                                "alt": "New in version 39.1: two pages that fill the screen in landscape on a tablet, with the speed button, khatma name, page zoom, recitation test, qira'at button and Warsh eighths (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "⚙️ Improvements",
+                            "items": [
+                                "Better colors in night mode",
+                                "Faster, more reliable Mushaf downloads",
+                                "Less battery use and less heat",
+                                "Better athkar texts and updated radio stations",
+                                "General improvements and fixes"
+                            ]
+                        },
+                        {
+                            "title": "🌐 A new look for wursha.com",
+                            "intro": "We redesigned the website to show what the app offers. You can now browse every Mushaf, book, radio and TV station and athkar chapter in the app.",
+                            "items": [],
+                            "image": {
+                                "src": "blog/v39-1/02-site.webp",
+                                "alt": "The new wursha.com home page, with 40 Mushafs, 16 riwayas, 149 books, 250 reciters and 85 radio stations (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "💻 Quran Holder on Linux",
+                            "intro": "For the first time the app runs on Linux (Ubuntu and the distributions based on it), with all the Mushafs in one app: Madina, Shamarly, Tajweed, Warsh, Qalon and more.",
+                            "items": [],
+                            "image": {
+                                "src": "blog/v39-1/03-linux.webp",
+                                "alt": "Quran Holder on Linux: a Mushaf page next to its tafsir, and the Madina, Shamarly, Tajweed, Warsh and Qalon Mushafs in one app (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "🤍 About Quran Holder",
+                            "intro": "A complete Mushaf app with you since 2018: the Madina Mushaf, the Shamarly Mushaf, the color-coded Tajweed Mushaf, and Mushafs in the Warsh and Qalon riwayas (including the Libya Mushaf), al-Susi, al-Duri and more. Add 149 books of tafsir, Quran sciences, qira'at and translations, hundreds of recitations, khatmas with their bookmarks and notes, Hisn al-Muslim and supplications from the Quran and Sunnah, Quran radio and TV, and the memorization test by recitation.",
+                            "items": [
+                                "Completely free",
+                                "No ads",
+                                "Works offline",
+                                "On iPhone, iPad, Android, Mac, Windows and Linux"
+                            ]
+                        }
+                    ]
+                },
+                "ar": {
+                    "title": "الإصدار 39.1، وموقع جديد، وحامل القرآن على لينكس",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
+                    "summary": "ثلاث بشريات: الإصدار 39.1 من حامل القرآن بصفحتين تملآن الشاشة في الوضع الأفقي وزرّ للسرعة في المشغّل المصغّر وخيارات جديدة في التسميع، وموقع ورشة بتصميم جديد تتصفحون فيه كل ما في التطبيق، ولأول مرة نسخة لأجهزة لينكس. والتحديث متاح أيضًا في مصاحفنا المتخصصة: الشمرلي، والتجويد، وورش، وقالون.",
+                    "image": {
+                        "src": "blog/v39-1/00-cover.webp",
+                        "alt": "ثلاث بشريات من حامل القرآن: الإصدار 39.1، وموقع ورشة بحلّة جديدة، وحامل القرآن على لينكس"
+                    },
+                    "sections": [
+                        {
+                            "title": "🆕 الجديد",
+                            "intro": "شكرًا لكل من راسلنا بملاحظاته، فكثير مما في هذا الإصدار جاء من رسائلكم.",
+                            "items": [
+                                "عرض صفحتين تملآن الشاشة في الوضع الأفقي",
+                                "زرّ لتغيير سرعة التلاوة في المشغّل المصغّر",
+                                "اسم الختمة يظهر في شريط القارئ",
+                                "مفتاح في خيارات العرض للتحكم في تكبير الصفحة",
+                                "خيارات جديدة في التسميع مع تحسين دقته (المدينة والشمرلي والتجويد)",
+                                "زرّ «القراءات» لعرض حواشي القراءات (المدينة والشمرلي)",
+                                "إطار مصاحف ورش يعلّم الأثمان الثمانية كلها"
+                            ],
+                            "image": {
+                                "src": "blog/v39-1/01-update.webp",
+                                "alt": "جديد الإصدار 39.1: صفحتان تملآن الشاشة في العرض الأفقي على التابلت، مع زرّ السرعة واسم الختمة وتكبير الصفحة والتسميع وزرّ «القراءات» وأثمان ورش"
+                            }
+                        },
+                        {
+                            "title": "⚙️ التحسينات",
+                            "items": [
+                                "ألوان أجمل في الوضع الليلي",
+                                "تنزيل أسرع وأوثق للمصاحف",
+                                "استهلاك أقل للبطارية وحرارة أقل",
+                                "تحسين نصوص الأدعية وتحديث محطات الإذاعة",
+                                "تحسينات وإصلاحات عامة"
+                            ]
+                        },
+                        {
+                            "title": "🌐 موقع ورشة بحلّة جديدة",
+                            "intro": "أعدنا تصميم الموقع ليبرز خصائص التطبيق، وصار بإمكانكم أن تتصفحوا فيه كل ما يضمّه التطبيق من مصاحف وكتب ومحطات راديو وتلفزيون وأذكار.",
+                            "items": [],
+                            "image": {
+                                "src": "blog/v39-1/02-site.webp",
+                                "alt": "الصفحة الرئيسية الجديدة لموقع ورشة، مع 40 مصحفًا و16 رواية و149 كتابًا و250 قارئًا و85 إذاعة"
+                            }
+                        },
+                        {
+                            "title": "💻 حامل القرآن على لينكس",
+                            "intro": "لأول مرة يعمل التطبيق على لينكس (Ubuntu والتوزيعات المبنية عليه)، ويضمّ في تطبيق واحد كل المصاحف: المدينة، والشمرلي، والتجويد، وورش، وقالون، وغيرها.",
+                            "items": [],
+                            "image": {
+                                "src": "blog/v39-1/03-linux.webp",
+                                "alt": "حامل القرآن على لينكس: صفحة المصحف بجانب تفسيرها، ومصاحف المدينة والشمرلي والتجويد وورش وقالون في تطبيق واحد"
+                            }
+                        },
+                        {
+                            "title": "🤍 عن حامل القرآن",
+                            "intro": "مصحف شامل يرافقكم منذ 2018: مصحف المدينة، والشمرلي، والتجويد الملوّن، ومصاحف بروايات ورش وقالون (منها مصحف ليبيا) والسوسي والدوري وغيرها. ومعه 149 كتابًا في التفسير وعلوم القرآن والقراءات والترجمات، ومئات التلاوات، وختمات بعلاماتها وملاحظاتها، وحصن المسلم والأدعية من الكتاب والسنة، وراديو وتلفزيون القرآن، واختبار الحفظ بالتسميع.",
+                            "items": [
+                                "مجاني تمامًا",
+                                "بلا إعلانات",
+                                "يعمل دون إنترنت",
+                                "على آيفون وآيباد وأندرويد وماك وويندوز ولينكس"
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
             "slug": "v39",
             "version": "39.0.0",
             "date": "2026-11-28",
             "text": {
                 "en": {
                     "title": "A new design… and a deeper journey with books",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
                     "summary": "Quran Holder 39 brings a book reader with highlights, notes and a notebook for each book, Quran search by root, new covers for books and Mushafs, a bottom bar you arrange yourself, and a new design and icon. Still free, with no ads, and offline.",
                     "image": {
                         "src": "blog/v39/00-cover.webp",
@@ -102,6 +251,10 @@
                 },
                 "ar": {
                     "title": "تصميم جديد… ورحلة أعمق مع الكتب",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
                     "summary": "حامل القرآن 39: قارئ للكتب بالتظليل والملاحظات ودفتر لكل كتاب، والبحث في القرآن بالجذر، وأغلفة جديدة للكتب والمصاحف، وشريط ترتّبه بنفسك، وتصميم جديد وأيقونة جديدة. وما زال مجانيًا، بلا إعلانات، ويعمل دون إنترنت.",
                     "image": {
                         "src": "blog/v39/00-cover.webp",
@@ -203,6 +356,10 @@
             "text": {
                 "en": {
                     "title": "Memorization test: recite, and Quran Holder follows you word by word",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
                     "summary": "Recite from memory starting at any verse. Quran Holder finds your place, follows you word by word and shows each mistake as you make it, then gives you a result and tracks your progress. It runs on your device, offline. Beta.",
                     "image": {
                         "src": "blog/recite-test/00-cover.webp",
@@ -274,6 +431,10 @@
                 },
                 "ar": {
                     "title": "اختبار الحفظ: سمِّع، وحامل القرآن يتابعك كلمةً كلمة",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
                     "summary": "سمِّع حفظك من أي آية، ويتعرّف حامل القرآن على موضعك ويتابعك كلمةً كلمة، ويُظهر الخطأ فورًا، ثم يعطيك نتيجتك ويتابع تقدّمك. يعمل على جهازك ودون إنترنت. ميزة تجريبية.",
                     "image": {
                         "src": "blog/recite-test/00-cover.webp",
@@ -352,6 +513,10 @@
             "text": {
                 "en": {
                     "title": "Listen, watch, and recite your memorization",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
                     "summary": "Quran Holder 38 brings Quran radio with 86 live stations, Quran TV live from the Two Holy Mosques, and a memorization test that follows your recitation word by word, offline. Plus a redesigned side menu, new verse-image designs and a sleep timer.",
                     "image": {
                         "src": "blog/v38/00-cover.webp",
@@ -421,6 +586,10 @@
                 },
                 "ar": {
                     "title": "اسمع، شاهد، وسمِّع حفظك",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
                     "summary": "في الإصدار 38 من حامل القرآن: راديو القرآن بـ 86 إذاعة مباشرة، وتلفزيون القرآن من الحرمين الشريفين مباشرةً، واختبار الحفظ الذي يتابع تسميعك كلمةً كلمة دون إنترنت. ومعها قائمة جانبية جديدة وتصميمات جديدة لمشاركة الآيات ومؤقّت الإيقاف.",
                     "image": {
                         "src": "blog/v38/00-cover.webp",
@@ -497,6 +666,10 @@
             "text": {
                 "en": {
                     "title": "Choose the Mushaf for each khatma",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
                     "summary": "Pick a Mushaf layout for each khatma and download more from inside the app: 25+ Mushafs in the Madina app, two in Qalun & Libya, seven in the Shamarly layout, Tajweed in Warsh, three Warsh Mushafs. Plus a Books page, a new Book window and more reciters.",
                     "image": {
                         "src": "blog/v37/00-cover.webp",
@@ -575,6 +748,10 @@
                 },
                 "ar": {
                     "title": "اختر المصحف لكل ختمة",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
                     "summary": "اختر شكل المصحف لكل ختمة ونزّل مصاحف أخرى من داخل التطبيق: أكثر من 25 مصحفاً في حامل القرآن، ومصحفان في قالون وليبيا، وسبعة بتخطيط الشمرلي، والتجويد برواية ورش، وثلاثة مصاحف برواية ورش. ومعها صفحة الكتب ونافذة كتاب جديدة وقرّاء أكثر.",
                     "image": {
                         "src": "blog/v37/00-cover.webp",
@@ -660,6 +837,10 @@
             "text": {
                 "en": {
                     "title": "Your khatmas on all your devices, and recitation that doesn't stop",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
                     "summary": "An optional account saves your khatmas and syncs them between your devices, recitation keeps playing when the screen is locked, and adhkar, Tartil, khatmas and search are better.",
                     "image": {
                         "src": "blog/v36/00-cover.webp",
@@ -747,6 +928,10 @@
                 },
                 "ar": {
                     "title": "ختماتك معك على كل أجهزتك، والتلاوة لا تتوقف",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
                     "summary": "حساب اختياري يحفظ ختماتك ويزامنها بين أجهزتك، وتلاوة تستمر مع قفل الشاشة، وتحسينات في الأذكار والترتيل والختمات والبحث.",
                     "image": {
                         "src": "blog/v36/00-cover.webp",
@@ -841,6 +1026,10 @@
             "text": {
                 "en": {
                     "title": "Edge taps and swipes you choose to turn on",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
                     "summary": "Hiding the bars by tapping the page edges and swiping from the middle of the page are now settings you turn on, plus fixes for the clock bar on iOS and the system bars on Android.",
                     "sections": [
                         {
@@ -865,6 +1054,10 @@
                 },
                 "ar": {
                     "title": "النقر على الحواف والسحب خيارات تفعّلها بنفسك",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
                     "summary": "إخفاء الأشرطة بالنقر على حواف الصفحة والسحب من وسطها أصبحا خيارين تفعّلهما من الإعدادات، مع إصلاح شريط الساعة على iOS وأشرطة النظام على Android.",
                     "sections": [
                         {
@@ -896,6 +1089,10 @@
             "text": {
                 "en": {
                     "title": "A clearer first start after updating",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
                     "summary": "A progress screen while the app sets up its data after an install or update, and the app now repairs that data on its own if the setup was interrupted.",
                     "sections": [
                         {
@@ -917,6 +1114,10 @@
                 },
                 "ar": {
                     "title": "بداية أوضح بعد التحديث",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
                     "summary": "شاشة تعرض التقدّم أثناء تجهيز البيانات بعد التثبيت أو التحديث، ويصلح التطبيق بياناته بنفسه إن انقطع التجهيز.",
                     "sections": [
                         {
@@ -945,6 +1146,10 @@
             "text": {
                 "en": {
                     "title": "Screen orientation fixes, and more of the app in your language",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
                     "summary": "The portrait/landscape lock works again on iPhone and iPad, and verse details, back buttons and the adhkar now follow the app's language.",
                     "sections": [
                         {
@@ -961,6 +1166,10 @@
                 },
                 "ar": {
                     "title": "إصلاح اتجاه الشاشة، والمزيد من التطبيق بلغتك",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
                     "summary": "عاد تثبيت الاتجاه الطولي والعرضي يعمل على iPhone وiPad، وأصبحت تفاصيل الآية وأزرار الرجوع والأذكار بلغة التطبيق.",
                     "sections": [
                         {
@@ -984,6 +1193,10 @@
             "text": {
                 "en": {
                     "title": "Tartil, your own adhkar list, and book sections",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
                     "summary": "Tartil brings whole-surah recitations with playlists and downloads, you can build your own list of adhkar, and the verse screen sorts its books into sections.",
                     "sections": [
                         {
@@ -1044,6 +1257,10 @@
                 },
                 "ar": {
                     "title": "الترتيل، وقائمة أذكارك، وأقسام الكتب",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
                     "summary": "الترتيل يجمع تلاوات السور كاملة مع قوائم تشغيل وتنزيل، ويمكنك إنشاء قائمة أذكارك الخاصة، وتُرتَّب الكتب في شاشة الآية في أقسام.",
                     "sections": [
                         {
@@ -1111,6 +1328,10 @@
             "text": {
                 "en": {
                     "title": "Adhkar, verse images, and notes on single words",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
                     "summary": "A Hisn al-Muslim reader with a dhikr counter and audio, verses you can share as images, and bookmarks and notes on single words.",
                     "sections": [
                         {
@@ -1169,6 +1390,10 @@
                 },
                 "ar": {
                     "title": "الأذكار، ومشاركة الآيات كصور، والملاحظات على الكلمات",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
                     "summary": "قارئ حصن المسلم مع عدّاد للأذكار وتشغيل صوتي، ومشاركة الآيات كصور، وإشارات وملاحظات على الكلمات المفردة.",
                     "sections": [
                         {

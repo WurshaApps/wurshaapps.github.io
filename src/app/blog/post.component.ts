@@ -23,8 +23,10 @@ import { findPost, formatDate, postText } from './posts';
                 <a [routerLink]="['/', i18n.lang(), 'blog']">{{ t.blog.all }}</a>
             </p>
             <p class="meta">
-                {{ t.downloads.version }} {{ p.post.version }} ·
-                <time [attr.datetime]="p.post.date">{{ p.date }}</time>
+                {{ t.downloads.version }} {{ p.post.version }}
+                @if (!p.text.author) {
+                    · <time [attr.datetime]="p.post.date">{{ p.date }}</time>
+                }
             </p>
             @if (p.fallback) {
                 <p class="note">
@@ -34,6 +36,20 @@ import { findPost, formatDate, postText } from './posts';
             }
             <article [attr.lang]="p.fallback ? p.lang : null" [attr.dir]="p.fallback ? 'ltr' : null">
                 <h1>{{ p.text.title }}</h1>
+                @if (p.text.author; as author) {
+                    <div class="byline">
+                        <span class="avatar" aria-hidden="true">{{ author.name.charAt(0) }}</span>
+                        <span class="who">
+                            <span class="name">{{ author.name }}</span>
+                            <span class="sub">
+                                @if (author.role) {
+                                    {{ author.role }} ·
+                                }
+                                <time [attr.datetime]="p.post.date">{{ p.date }}</time>
+                            </span>
+                        </span>
+                    </div>
+                }
                 <p class="summary">{{ p.text.summary }}</p>
                 @if (p.text.image; as image) {
                     <img class="shot" [src]="image.src" [alt]="image.alt" width="1080" height="1350" />
@@ -67,6 +83,11 @@ import { findPost, formatDate, postText } from './posts';
                 .meta { margin-bottom: 8px; color: var(--ink-muted); font-size: 17px; }
         .note { margin: 0 0 20px; }
                 h1 { margin-bottom: 12px; font-size: clamp(36px, 5vw, 48px); }
+        .byline { display: flex; align-items: center; gap: 12px; margin: 4px 0 20px; }
+        .avatar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-size: 22px; font-weight: 700; }
+        .who { display: grid; line-height: 1.3; }
+        .name { font-size: 19px; font-weight: 700; }
+        .sub { color: var(--ink-muted); font-size: 16px; }
         .summary { font-size: 22px; }
         section { margin-top: 36px; }
         h2 { margin-bottom: 12px; font-size: 28px; }

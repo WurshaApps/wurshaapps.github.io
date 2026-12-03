@@ -118,6 +118,16 @@
                             }
                         }
                     }
+                },
+                "author": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["name"],
+                    "description": "Byline under the title, with the date; posts without it are by the studio",
+                    "properties": {
+                        "name": { "type": "string", "minLength": 1 },
+                        "role": { "type": "string", "minLength": 1, "description": "Shown after the name, e.g. the studio" }
+                    }
                 }
             }
         },

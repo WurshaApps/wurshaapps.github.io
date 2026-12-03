@@ -8,6 +8,8 @@ export interface PostText {
     /** Shown under the summary. */
     image?: PostImage;
     sections: { title: string; intro?: string; items: string[]; image?: PostImage }[];
+    /** Byline under the title, with the date. Without it the post is by the studio and shows no byline. */
+    author?: { name: string; role?: string };
 }
 
 /** A 4:5 picture (1080x1350) under `public/`, e.g. `blog/v36/01-account-sync.webp`. */
