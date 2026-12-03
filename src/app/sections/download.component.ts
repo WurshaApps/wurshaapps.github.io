@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RevealDirective } from '../shared/motion';
 import { I18nService } from '../i18n/i18n.service';
 import type { EditionId } from '../i18n/translations';
-import { APPS } from '../shared/catalog';
+import { APPS, APP_VERSION } from '../shared/catalog';
 import { DEVICE_PLATFORMS, PLATFORM_ICONS, downloadUrl, type DevicePlatform } from '../shared/download';
 import { IconComponent } from '../shared/icon.component';
 
@@ -19,6 +19,7 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
  * «تنزيل حامل القرآن»: the main app for every platform, then the specialized editions in one line (the front page
  * is about the main app only; specs/website-redesign.md §2), each a card with its icon. On wider screens a QR code of wursha.com/madina (which
  * opens Google Play or the App Store by device; public/madina/) sits beside the heading, for scanning with a phone.
+ * The main app's version (`content/apps.json`) is a small label under the subtitle.
  */
 @Component({
     selector: 'app-download',
@@ -32,6 +33,7 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
                 <div class="section-head" appReveal>
                     <h2 id="download-title">{{ t.download.title }}</h2>
                     <p>{{ t.download.subtitle }}</p>
+                    <p class="version">{{ t.downloads.version }} <bdi dir="ltr">{{ version }}</bdi></p>
                 </div>
                 <figure class="qr">
                     <img src="qr/madina.svg" alt="wursha.com/madina" width="104" height="104" loading="lazy" />
@@ -71,6 +73,7 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
         .block { display: flex; flex-direction: column; gap: 28px; padding-block: 64px 24px; }
         .head { display: flex; align-items: center; gap: 20px; }
         .head img { flex-shrink: 0; width: 80px; height: 80px; border-radius: 20px; box-shadow: 0 8px 20px rgb(13 72 74 / 0.25); }
+        .version { align-self: flex-start; margin-top: 4px; padding: 2px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--on-brand-soft); font-size: 16px; font-weight: 700; }
         .qr { display: flex; flex-shrink: 0; align-items: center; gap: 14px; max-width: 300px; margin: 0 0 0 0; margin-inline-start: auto; padding: 12px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-card); }
         .qr img { flex-shrink: 0; width: 104px; height: 104px; padding: 8px; border-radius: 10px; background: #fff; }
         .qr figcaption { color: var(--ink-muted); font-size: 16px; line-height: 1.4; }
@@ -99,6 +102,8 @@ export class DownloadComponent {
     readonly platforms = DEVICE_PLATFORMS;
     readonly icons = PLATFORM_ICONS;
     readonly lines = STORE_LINES;
+    /** «الإصدار 39.1.0» under the subtitle: the main app's newest release. */
+    readonly version = APP_VERSION;
 
     url(p: DevicePlatform) {
         return downloadUrl(p, this.i18n.lang());

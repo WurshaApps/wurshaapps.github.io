@@ -14,6 +14,9 @@ export interface App {
 /** Editions in display order, from `content/apps.json`. */
 export const APPS = catalog.apps as App[];
 
+/** The main app's newest release (`content/apps.json` `version`, written by scripts/update-links.mjs). */
+export const APP_VERSION = catalog.version;
+
 /**
  * App Store Connect provider token (the `pt` value in a link from App Analytics' campaign link generator),
  * the same for every app on the account. Apple only counts a campaign link that carries both `pt` and `ct`.
