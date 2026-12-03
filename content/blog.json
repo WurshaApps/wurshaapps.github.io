@@ -7,7 +7,7 @@
             "date": "2026-12-03",
             "text": {
                 "en": {
-                    "title": "Version 39.1, a new website, and Quran Holder on Linux",
+                    "title": "Version 39.1, a new website, and Quran Holder on Windows, Mac and Linux",
                     "author": {
                         "name": "Muhamad Assar",
                         "role": "Wursha Digital Apps"
@@ -76,7 +76,7 @@
                     ]
                 },
                 "ar": {
-                    "title": "الإصدار 39.1، وموقع جديد، وحامل القرآن على لينكس",
+                    "title": "الإصدار 39.1، وموقع جديد، وحامل القرآن على ويندوز وماك ولينكس",
                     "author": {
                         "name": "محمد عصر",
                         "role": "الورشة الرقمية للتطبيقات"
