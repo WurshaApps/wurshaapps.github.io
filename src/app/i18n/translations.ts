@@ -85,7 +85,7 @@ export interface Dict {
         free: string;
         /** The blog posts' download button. */
         cta: string;
-        /** The primary button: `any` before the device is known, then the device's line and the line under it. */
+        /** `any` is the hero button (a link to the download section); the platforms are the header's store button for a known device. */
         download: Record<'any' | 'ios' | 'android' | 'mac' | 'windows' | 'linux', { title: string; sub: string }>;
         /** «ومتوفر ل{platforms}»: the other platforms, from `download.platforms`. */
         more: string;

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { POSTS } from '../blog/posts';
 import { I18nService } from '../i18n/i18n.service';
-import { DEVICE_PLATFORMS, DeviceService, PLATFORM_ICONS, downloadUrl } from '../shared/download';
+import { DEVICE_PLATFORMS } from '../shared/download';
 import { HlComponent } from '../shared/hl.component';
 import { DeviceComponent } from '../shared/device.component';
 import { IconComponent } from '../shared/icon.component';
@@ -10,9 +10,8 @@ import { TiltDirective } from '../shared/motion';
 
 /**
  * The main app's name is the page's headline, `hero.title` the line under it, then the subtitle and the gold
- * «مجاني وبدون إعلانات» badge (`hero.free`). One primary button: the visitor's
- * store once the device is known (`DeviceService`), the download section before; the other platforms are one line
- * under it. The Mushaf spread floats as an open book in 3D, with the tafsir screen on a phone turned towards it;
+ * «مجاني وبدون إعلانات» badge (`hero.free`). One primary button, a link to the download section where the visitor
+ * picks their device, and the platforms as one line under it. The Mushaf spread floats as an open book in 3D, with the tafsir screen on a phone turned towards it;
  * both follow the pointer (`appTilt`) and enter with a short animation.
  */
 @Component({
@@ -35,18 +34,10 @@ import { TiltDirective } from '../shared/motion';
                     <p class="sub">{{ i18n.fill(t.subtitle) }}</p>
                     <p class="free"><app-icon name="check" [size]="20" [stroke]="2.5" />{{ t.free }}</p>
                     <div class="actions">
-                        @let d = primary();
-                        @if (d.url) {
-                            <a class="primary" [href]="d.url" rel="noopener">
-                                <app-icon [name]="d.icon" [size]="26" />
-                                <span class="label"><b>{{ d.title }}</b><small>{{ d.sub }}</small></span>
-                            </a>
-                        } @else {
-                            <a class="primary" [routerLink]="[]" fragment="download">
-                                <app-icon name="download" [size]="26" [stroke]="2" />
-                                <span class="label"><b>{{ d.title }}</b><small>{{ d.sub }}</small></span>
-                            </a>
-                        }
+                        <a class="primary" [routerLink]="[]" fragment="download">
+                            <app-icon name="download" [size]="26" [stroke]="2" />
+                            <span class="label"><b>{{ t.download.any.title }}</b><small>{{ t.download.any.sub }}</small></span>
+                        </a>
                         <a class="more" [routerLink]="[]" fragment="download">{{ more() }}</a>
                     </div>
                 </div>
@@ -133,22 +124,13 @@ import { TiltDirective } from '../shared/motion';
 })
 export class HeroComponent {
     readonly i18n = inject(I18nService);
-    private readonly device = inject(DeviceService);
     /** The announcement (`hero.news`) links to the newest post. */
     readonly latest = POSTS[0];
 
-    readonly primary = computed(() => {
-        const t = this.i18n.t().hero.download;
-        const platform = this.device.platform();
-        const url = platform ? downloadUrl(platform, this.i18n.lang()) : undefined;
-        return platform && url ? { ...t[platform], url, icon: PLATFORM_ICONS[platform] } : { ...t.any, url: undefined, icon: PLATFORM_ICONS.ios };
-    });
-
-    /** «ومتوفر لأندرويد وماك وويندوز ولينكس»: every platform but the visitor's. */
+    /** «ومتوفر لآيفون وأندرويد وماك وويندوز ولينكس»: every platform. */
     readonly more = computed(() => {
         const t = this.i18n.t();
-        const platform = this.device.platform();
-        const names = DEVICE_PLATFORMS.filter((p) => p !== platform).map((p) => t.download.platforms[p]);
+        const names = DEVICE_PLATFORMS.map((p) => t.download.platforms[p]);
         return this.i18n.fill(t.hero.more, { platforms: this.i18n.list(names) });
     });
 }
