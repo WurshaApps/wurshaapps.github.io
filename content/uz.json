@@ -258,6 +258,7 @@
             "windows": "Windows 10 va undan yuqori",
             "linux": "Ubuntu va unga asoslangan tizimlar uchun"
         },
+        "exeInstead": "Yoki uning o‘rniga .exe yuklab oling",
         "editions": "Hamil Al-Quran barcha Mushaflarni jamlagan asosiy ilova. Muayyan bir Mushafni alohida ilovada istaganlar uchun uning Android va iPhone’dagi maxsus versiyalari ham bor: {apps}.",
         "qr": "Ilovani yuklab olish uchun telefon kamerasi bilan skanerlang"
     },

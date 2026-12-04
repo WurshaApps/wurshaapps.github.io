@@ -608,6 +608,7 @@
                 "subtitle",
                 "platforms",
                 "notes",
+                "exeInstead",
                 "editions",
                 "qr"
             ],
@@ -675,6 +676,11 @@
                             "minLength": 1
                         }
                     }
+                },
+                "exeInstead": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Link under the Windows card when the card opens the Microsoft Store: the Setup.exe, offered as the other way."
                 },
                 "editions": {
                     "type": "string",

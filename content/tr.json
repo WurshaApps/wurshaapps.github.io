@@ -258,6 +258,7 @@
             "windows": "Windows 10 ve üzeri",
             "linux": "Ubuntu ve ona dayalı dağıtımlar için"
         },
+        "exeInstead": "Ya da bunun yerine .exe indirin",
         "editions": "Kur'an Hafızı, bütün Mushafları içeren ana uygulamadır. Belirli bir Mushafı ayrı bir uygulamada isteyenler için Android ve iPhone'da onun özel sürümleri de var: {apps}.",
         "qr": "Uygulamayı indirmek için telefonunuzun kamerasıyla tarayın"
     },

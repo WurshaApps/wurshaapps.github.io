@@ -258,6 +258,7 @@
             "windows": "Windows 10 dan ke atas",
             "linux": "Untuk Ubuntu dan sistem berasaskannya"
         },
+        "exeInstead": "Atau muat turun .exe sebagai ganti",
         "editions": "Quran Holder ialah aplikasi utama yang memuatkan semua mushaf. Jika anda mahukan satu mushaf tertentu dalam aplikasi tersendiri, ada edisi khas daripadanya untuk Android dan iPhone: {apps}.",
         "qr": "Imbas dengan kamera telefon untuk memuat turun aplikasi"
     },

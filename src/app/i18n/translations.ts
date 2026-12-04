@@ -104,6 +104,8 @@ export interface Dict {
         subtitle: string;
         platforms: Record<'ios' | 'android' | 'mac' | 'windows' | 'linux', string>;
         notes: Record<'mac' | 'windows' | 'linux', string>;
+        /** Under the Windows card when it opens the Microsoft Store: the Setup.exe as the other way. */
+        exeInstead: string;
         /** Around the specialized editions: the text before `{apps}` leads into their icon cards, the text after follows them. */
         editions: string;
         /** Beside the QR code of wursha.com/madina (wide screens only). */

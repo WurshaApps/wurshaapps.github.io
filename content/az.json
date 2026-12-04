@@ -258,6 +258,7 @@
             "windows": "Windows 10 və daha yeni",
             "linux": "Ubuntu və onun əsasında qurulan sistemlər üçün"
         },
+        "exeInstead": "Və ya bunun əvəzinə .exe yükləyin",
         "editions": "Quran Hafizi bütün Mushafları bir yerdə toplayan əsas tətbiqdir. Müəyyən bir Mushafı ayrıca tətbiqdə istəyənlər üçün onun Android və iPhone üçün xüsusi versiyaları var: {apps}.",
         "qr": "Tətbiqi yükləmək üçün telefonunuzun kamerası ilə skan edin"
     },

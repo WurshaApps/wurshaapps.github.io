@@ -258,6 +258,7 @@
             "windows": "Windows 10 and later",
             "linux": "For Ubuntu and distributions based on it"
         },
+        "exeInstead": "Or download the .exe instead",
         "editions": "Quran Holder is the complete app, with every Mushaf. If you want a particular Mushaf in an app of its own, there are specialized editions of it for Android and iPhone: {apps}.",
         "qr": "Scan with your phone's camera to get the app"
     },

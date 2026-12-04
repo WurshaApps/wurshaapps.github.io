@@ -51,7 +51,7 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
                                 <span class="muted">{{ lines[p](t) }}</span>
                             </a>
                             @if (altUrl(p); as alt) {
-                                <a class="alt" [href]="alt" rel="noopener">{{ p === 'windows' ? t.downloads.links.windows : t.downloads.links.linux }}</a>
+                                <a class="alt" [href]="alt" rel="noopener">{{ p === 'windows' ? t.download.exeInstead : t.downloads.links.linux }}</a>
                             }
                         </div>
                     }

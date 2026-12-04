@@ -39,7 +39,7 @@ hero:      { title, subtitle, free, cta, more, imageAlt, phoneAlt, news: { label
              download: { [any|ios|android|mac|windows|linux]: { title, sub } } }
 sections:  { title, subtitle, tiles: { [read|listen|memorize|reflect|athkar|radio]: { title, text } } }
 features:  { title, subtitle, tabs: [{ id, label, title, lede, points: string[], shots: string[], note? }] }
-download:  { title, subtitle, platforms: { ios, android, mac, windows, linux }, notes: { mac, windows, linux }, editions }
+download:  { title, subtitle, platforms: { ios, android, mac, windows, linux }, notes: { mac, windows, linux }, exeInstead, editions, qr }
 editions:  { list: { [madina|tajweed|warsh|qalon|shamarli]: { name, line } } }
 library:   { title, text, all }
 languages: { title, subtitle }
