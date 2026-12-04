@@ -312,7 +312,8 @@
             "mac": ".dmg ডাউনলোড করুন",
             "windows": ".exe ডাউনলোড করুন",
             "linux": ".deb ডাউনলোড করুন",
-            "flathub": "Flathub"
+            "flathub": "Flathub",
+            "msstore": "Microsoft Store"
         },
         "winNote": "Windows 10 ও পরবর্তী সংস্করণ।"
     },

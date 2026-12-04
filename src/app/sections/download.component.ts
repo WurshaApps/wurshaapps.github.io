@@ -3,15 +3,15 @@ import { RevealDirective } from '../shared/motion';
 import { I18nService } from '../i18n/i18n.service';
 import type { EditionId } from '../i18n/translations';
 import { APPS, APP_VERSION } from '../shared/catalog';
-import { DEVICE_PLATFORMS, PLATFORM_ICONS, downloadUrl, type DevicePlatform } from '../shared/download';
+import { DEVICE_PLATFORMS, MAIN_APP, PLATFORM_ICONS, altDownloadUrl, downloadUrl, type DevicePlatform } from '../shared/download';
 import { IconComponent } from '../shared/icon.component';
 
-/** The store or file under each platform's name. */
+/** The store or file under each platform's name; Windows names the Microsoft Store when its card opens it. */
 const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => string> = {
     ios: (t) => t.downloads.links.ios,
     android: (t) => t.downloads.links.android,
     mac: (t) => t.download.notes.mac,
-    windows: (t) => t.download.notes.windows,
+    windows: (t) => (MAIN_APP.urls.msstore ? t.downloads.links.msstore : t.download.notes.windows),
     linux: (t) => t.download.notes.linux,
 };
 
@@ -19,7 +19,8 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
  * «تنزيل حامل القرآن»: the main app for every platform, then the specialized editions in one line (the front page
  * is about the main app only; specs/website-redesign.md §2), each a card with its icon. On wider screens a QR code of wursha.com/madina (which
  * opens Google Play or the App Store by device; public/madina/) sits beside the heading, for scanning with a phone.
- * The main app's version (`content/apps.json`) is a small label under the subtitle.
+ * The main app's version (`content/apps.json`) is a small label under the subtitle. A platform whose card opens a
+ * store and that also has a file (Windows: Microsoft Store and the Setup.exe) offers the file as a small link under it.
  */
 @Component({
     selector: 'app-download',
@@ -43,11 +44,16 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
             <div class="grid">
                 @for (p of platforms; track p; let i = $index) {
                     @if (url(p); as href) {
-                        <a class="card target" [appReveal]="i" [href]="href" rel="noopener">
-                            <span class="ic"><app-icon [name]="icons[p]" [size]="30" /></span>
-                            <b>{{ t.download.platforms[p] }}</b>
-                            <span class="muted">{{ lines[p](t) }}</span>
-                        </a>
+                        <div class="cell" [appReveal]="i">
+                            <a class="card target" [href]="href" rel="noopener">
+                                <span class="ic"><app-icon [name]="icons[p]" [size]="30" /></span>
+                                <b>{{ t.download.platforms[p] }}</b>
+                                <span class="muted">{{ lines[p](t) }}</span>
+                            </a>
+                            @if (altUrl(p); as alt) {
+                                <a class="alt" [href]="alt" rel="noopener">{{ p === 'windows' ? t.downloads.links.windows : t.downloads.links.linux }}</a>
+                            }
+                        </div>
                     }
                 }
             </div>
@@ -78,6 +84,9 @@ const STORE_LINES: Record<DevicePlatform, (t: ReturnType<I18nService['t']>) => s
         .qr img { flex-shrink: 0; width: 104px; height: 104px; padding: 8px; border-radius: 10px; background: #fff; }
         .qr figcaption { color: var(--ink-muted); font-size: 16px; line-height: 1.4; }
         .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+        .cell { display: flex; flex-direction: column; gap: 8px; }
+        .alt { align-self: center; padding: 2px 8px; color: var(--ink-muted); font-size: 16px; text-decoration: underline; text-underline-offset: 3px; }
+        .alt:hover { color: var(--ink); }
         .target { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 150px; padding: 22px 18px; text-align: center; }
         .ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--brand-soft); color: var(--on-brand-soft); }
         .target b { font-size: 22px; line-height: 1.2; }
@@ -107,6 +116,10 @@ export class DownloadComponent {
 
     url(p: DevicePlatform) {
         return downloadUrl(p, this.i18n.lang());
+    }
+
+    altUrl(p: DevicePlatform) {
+        return altDownloadUrl(p, this.i18n.lang());
     }
 
     /** The specialized editions, each linked to its short link (`/tjwid`…, public/<release>/), which opens its store. */

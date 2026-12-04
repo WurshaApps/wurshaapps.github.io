@@ -66,6 +66,10 @@ shown by the current pages: the download buttons are drawn in CSS (`src/app/shar
 `npm run update-links` fetches the newest Mac/Windows downloads and, once a release has one, the Linux .deb
 (`urls.linux`) from `WurshaApps/QuranHolder_Releases` into `apps.json` (editions without a `release` prefix are
 skipped). `urls.flathub` (`https://flathub.org/apps/com.wursha.QuranHolder`) is set by hand once the app is listed.
+`urls.msstore` (`https://apps.microsoft.com/detail/9NNXRT01058Z`) is set by hand and kept by `update-links`. While it
+is there, the Windows card and the header's Windows button open the Microsoft Store, and the Setup.exe (`urls.windows`)
+is the «تنزيل ‎.exe» link under the card (`altDownloadUrl` in `src/app/shared/download.ts`). Flathub and the .deb work
+the same way on Linux.
 
 Announce each release on the blog: add a post at the top of `blog.json` with a new `slug` (`v35-1-2`, no
 dots), the `version`, the release `date` and `en` + `ar` text. The Arabic follows the app repo's

@@ -312,7 +312,8 @@
             "mac": "دانلود ‎.dmg",
             "windows": "دانلود ‎.exe",
             "linux": "دانلود ‎.deb",
-            "flathub": "Flathub"
+            "flathub": "Flathub",
+            "msstore": "Microsoft Store"
         },
         "winNote": "ویندوز 10 و بالاتر."
     },

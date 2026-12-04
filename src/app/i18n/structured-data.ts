@@ -13,7 +13,7 @@ const SITE_URL = 'https://wursha.com';
 const ORG_ID = `${SITE_URL}/#organization`;
 const APP_ID = `${SITE_URL}/#app`;
 
-const OPERATING_SYSTEMS = { android: 'Android', ios: 'iOS, iPadOS', mac: 'macOS', windows: 'Windows', linux: 'Linux', flathub: 'Linux' } as const;
+const OPERATING_SYSTEMS = { android: 'Android', ios: 'iOS, iPadOS', mac: 'macOS', windows: 'Windows', linux: 'Linux', flathub: 'Linux', msstore: 'Windows' } as const;
 
 function organization(dict: Dict): JsonLd {
     return {

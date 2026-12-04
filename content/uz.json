@@ -312,7 +312,8 @@
             "mac": ".dmg yuklab olish",
             "windows": ".exe yuklab olish",
             "linux": ".deb yuklab olish",
-            "flathub": "Flathub"
+            "flathub": "Flathub",
+            "msstore": "Microsoft Store"
         },
         "winNote": "Windows 10 va undan yuqori."
     },

@@ -312,7 +312,8 @@
             "mac": ".dmg indir",
             "windows": ".exe indir",
             "linux": ".deb indir",
-            "flathub": "Flathub"
+            "flathub": "Flathub",
+            "msstore": "Microsoft Store"
         },
         "winNote": "Windows 10 ve üzeri."
     },

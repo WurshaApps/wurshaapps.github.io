@@ -312,7 +312,8 @@
             "mac": "‎.dmg ڈاؤن لوڈ کریں",
             "windows": "‎.exe ڈاؤن لوڈ کریں",
             "linux": "‎.deb ڈاؤن لوڈ کریں",
-            "flathub": "Flathub"
+            "flathub": "Flathub",
+            "msstore": "Microsoft Store"
         },
         "winNote": "ونڈوز 10 اور بعد کے ورژن۔"
     },

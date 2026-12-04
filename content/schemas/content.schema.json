@@ -913,7 +913,8 @@
                         "mac",
                         "windows",
                         "linux",
-                        "flathub"
+                        "flathub",
+                        "msstore"
                     ],
                     "properties": {
                         "ios": {
@@ -937,6 +938,10 @@
                             "minLength": 1
                         },
                         "flathub": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "msstore": {
                             "type": "string",
                             "minLength": 1
                         }

@@ -312,7 +312,8 @@
             "mac": ".dmg yüklə",
             "windows": ".exe yüklə",
             "linux": ".deb yüklə",
-            "flathub": "Flathub"
+            "flathub": "Flathub",
+            "msstore": "Microsoft Store"
         },
         "winNote": "Windows 10 və daha yeni."
     },

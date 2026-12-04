@@ -14,6 +14,7 @@
                 "android": "https://play.google.com/store/apps/details?id=apps.wursha.quran_madina",
                 "ios": "https://apps.apple.com/app/id1436371392",
                 "mac": "https://data.wursha.com/dl/madina-v39.1.0/QuranHolder-madina-39.1.0-universal.dmg",
+                "msstore": "https://apps.microsoft.com/detail/9NNXRT01058Z",
                 "windows": "https://data.wursha.com/dl/madina-v39.1.0/QuranHolder-madina-39.1.0.Setup.exe",
                 "linux": "https://data.wursha.com/dl/madina-v39.1.0/quranholder_39.1.0_amd64.deb"
             }

@@ -312,7 +312,8 @@
             "mac": ".dmg herunterladen",
             "windows": ".exe herunterladen",
             "linux": ".deb herunterladen",
-            "flathub": "Flathub"
+            "flathub": "Flathub",
+            "msstore": "Microsoft Store"
         },
         "winNote": "Ab Windows 10."
     },

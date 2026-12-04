@@ -85,7 +85,8 @@ async function main() {
 
         if (app.urls.mac) app.urls.mac = mac;
         if (app.urls.windows) app.urls.windows = windows;
-        // The .deb link appears with the first release that has one (urls.flathub is set by hand).
+        // The .deb link appears with the first release that has one. urls.flathub and urls.msstore are set by hand
+        // and kept: the Store pages stay the same across releases.
         if (linux) app.urls.linux = linux;
 
         if (!highestVersion || compareSemver(version, highestVersion) > 0) {

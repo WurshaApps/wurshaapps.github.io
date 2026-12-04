@@ -44,7 +44,7 @@ editions:  { list: { [madina|tajweed|warsh|qalon|shamarli]: { name, line } } }
 library:   { title, text, all }
 languages: { title, subtitle }
 account:   { title, subtitle }   // the privacy link reuses footer.privacy
-downloads: { version, columns: { mac, windows, linux, ubuntu }, links: { ios, android, mac, windows, linux, flathub }, winNote }
+downloads: { version, columns: { mac, windows, linux, ubuntu }, links: { ios, android, mac, windows, linux, flathub, msstore }, winNote }
 footer:    { about, rights, privacy, license, columns: { download, sections, about } }
 catalogs:  { breadcrumb, search, all, noResults, getApp,
              mushafs, mushaf, library, book, recitations, athkar, radio }   // one block per page; see schemas/content.schema.json
@@ -78,7 +78,7 @@ Notes:
 ## `apps.json`
 
 ```ts
-{ version: "35.0.2", apps: [{ id, accent: "#rrggbb", promoAlt: { en, ar }, release?: "madina", urls: { ios?, android?, mac?, windows? } }] }
+{ version: "35.0.2", apps: [{ id, accent: "#rrggbb", promoAlt: { en, ar }, release?: "madina", urls: { ios?, android?, mac?, windows?, msstore?, linux?, flathub? } }] }
 ```
 
 Order of `apps` is the display order. `accent` is the edition's store colour (card panel). `release` is

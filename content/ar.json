@@ -312,7 +312,8 @@
             "mac": "تنزيل ‎.dmg",
             "windows": "تنزيل ‎.exe",
             "linux": "تنزيل ‎.deb",
-            "flathub": "Flathub"
+            "flathub": "Flathub",
+            "msstore": "Microsoft Store"
         },
         "winNote": "ويندوز 10 فما فوق."
     },

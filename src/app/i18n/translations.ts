@@ -4,7 +4,7 @@ export type EditionId = 'madina' | 'tajweed' | 'warsh' | 'qalon' | 'shamarli';
 /** Screenshots in `public/shots/<set>/` (scripts/import-shots.mjs). */
 export type SceneId = 'radio' | 'tv' | 'recite' | 'meaning' | 'tartil' | 'memorize' | 'night' | 'tracks' | 'athkar' | 'share';
 /** Download targets: the stores, the Mac and Windows installers, the Linux .deb (`linux`) and Flathub. */
-export type Platform = 'ios' | 'android' | 'mac' | 'windows' | 'linux' | 'flathub';
+export type Platform = 'ios' | 'android' | 'mac' | 'windows' | 'linux' | 'flathub' | 'msstore';
 /** The home page's section tiles and feature tabs. */
 export type SectionId = 'read' | 'listen' | 'memorize' | 'reflect' | 'athkar' | 'radio';
 /** The catalog counts (`content/catalogs/stats.json`) the copy can name as `{key}`. */

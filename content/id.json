@@ -312,7 +312,8 @@
             "mac": "Unduh .dmg",
             "windows": "Unduh .exe",
             "linux": "Unduh .deb",
-            "flathub": "Flathub"
+            "flathub": "Flathub",
+            "msstore": "Microsoft Store"
         },
         "winNote": "Windows 10 dan yang lebih baru."
     },

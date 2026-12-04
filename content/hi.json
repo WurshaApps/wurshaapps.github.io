@@ -312,7 +312,8 @@
             "mac": ".dmg डाउनलोड करें",
             "windows": ".exe डाउनलोड करें",
             "linux": ".deb डाउनलोड करें",
-            "flathub": "Flathub"
+            "flathub": "Flathub",
+            "msstore": "Microsoft Store"
         },
         "winNote": "Windows 10 और उसके बाद के वर्ज़न।"
     },

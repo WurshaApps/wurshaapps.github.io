@@ -79,7 +79,13 @@
                         },
                         "windows": {
                             "type": "string",
-                            "format": "uri"
+                            "format": "uri",
+                            "description": "The newest Setup.exe, through data.wursha.com/dl/; written by scripts/update-links.mjs. With `msstore` set it is the alternative under the Windows card."
+                        },
+                        "msstore": {
+                            "type": "string",
+                            "format": "uri",
+                            "description": "The Microsoft Store page (https://apps.microsoft.com/detail/<product id>), set by hand. When present, Windows downloads open it, and `windows` becomes the alternative."
                         },
                         "mac": {
                             "type": "string",
