@@ -3,13 +3,12 @@ import { RouterLink } from '@angular/router';
 import { POSTS } from '../blog/posts';
 import { I18nService } from '../i18n/i18n.service';
 import { DEVICE_PLATFORMS } from '../shared/download';
-import { HlComponent } from '../shared/hl.component';
 import { DeviceComponent } from '../shared/device.component';
 import { IconComponent } from '../shared/icon.component';
 import { TiltDirective } from '../shared/motion';
 
 /**
- * The main app's name is the page's headline, `hero.title` the line under it, then the subtitle and the gold
+ * The main app's name is the page's headline, then the subtitle and the gold
  * «مجاني وبدون إعلانات» badge (`hero.free`). One primary button, a link to the download section where the visitor
  * picks their device, and the platforms as one line under it. The Mushaf spread floats as an open book in 3D, with the tafsir screen on a phone turned towards it;
  * both follow the pointer (`appTilt`) and enter with a short animation.
@@ -17,7 +16,7 @@ import { TiltDirective } from '../shared/motion';
 @Component({
     selector: 'app-hero',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [HlComponent, RouterLink, IconComponent, DeviceComponent, TiltDirective],
+    imports: [RouterLink, IconComponent, DeviceComponent, TiltDirective],
     template: `
         @let t = i18n.t().hero;
         @let lang = i18n.lang();
@@ -29,7 +28,6 @@ import { TiltDirective } from '../shared/motion';
                         <span>{{ t.news.text }}</span>
                     </a>
                     <h1>{{ i18n.t().editions.list.madina.name }}</h1>
-                    <p class="tagline"><app-hl [text]="t.title" /></p>
                     <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
                     <p class="sub">{{ i18n.fill(t.subtitle) }}</p>
                     <p class="free"><app-icon name="check" [size]="20" [stroke]="2.5" />{{ t.free }}</p>
@@ -71,7 +69,6 @@ import { TiltDirective } from '../shared/motion';
         .news:hover { background: rgb(246 241 228 / 0.16); color: var(--cream); }
         .badge { flex: none; padding: 2px 12px; border-radius: 999px; background: var(--gold); color: var(--on-gold); font-weight: 700; }
         h1 { font-size: clamp(56px, 8vw, 84px); line-height: 1; }
-        .tagline { font-size: clamp(26px, 3vw, 34px); font-weight: 600; line-height: 1.25; text-wrap: balance; }
         .rule { display: flex; align-items: center; gap: 10px; }
         .rule i { width: 72px; height: 1px; background: linear-gradient(to left, var(--gold), transparent); }
         .rule i:last-child { background: linear-gradient(to right, var(--gold), transparent); }

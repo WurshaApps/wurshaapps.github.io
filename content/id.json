@@ -1,7 +1,7 @@
 {
     "$schema": "./schemas/content.schema.json",
     "meta": {
-        "title": "Quran Holder: baca dengan tartil di Mushaf Anda, renungkan bersama penjelasan ulama — Wursha",
+        "title": "Quran Holder — Wursha",
         "description": "Aplikasi Quran Holder dari Wursha: {mushafs} dengan halaman aslinya, {books} tafsir, qiraat, ilmu Al-Qur'an, dan terjemahan, murattal {tartilReciters}, zikir, serta radio Al-Qur'an. Gratis dan tanpa iklan untuk iPhone, iPad, Android, Mac, Windows, dan Linux."
     },
     "brand": "Wursha",
@@ -107,7 +107,6 @@
         }
     },
     "hero": {
-        "title": "Baca dengan tartil di Mushaf Anda, *renungkan bersama penjelasan ulama*",
         "subtitle": "{mushafs} dengan halaman aslinya, {books} tafsir, qiraat, ilmu Al-Qur'an, dan terjemahan, serta murattal {tartilReciters}, dalam satu aplikasi.",
         "free": "Gratis dan tanpa iklan",
         "cta": "Unduh aplikasi",

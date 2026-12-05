@@ -1,7 +1,7 @@
 {
     "$schema": "./schemas/content.schema.json",
     "meta": {
-        "title": "Quran Holder: den Koran im eigenen Mushaf lesen und mit den Gelehrten verstehen — Wursha",
+        "title": "Quran Holder — Wursha",
         "description": "Quran Holder von Wursha: {mushafs} mit ihren Originalseiten, {books} zu Tafsir, Qira'at, Koranwissenschaften und Übersetzung, Rezitationen von {tartilReciters}, Adhkar und Koran-Radiosender. Kostenlos und ohne Werbung für iPhone, iPad, Android, Mac, Windows und Linux."
     },
     "brand": "Wursha",
@@ -107,7 +107,6 @@
         }
     },
     "hero": {
-        "title": "Den Koran im eigenen Mushaf lesen, *mit den Worten der Gelehrten verstehen*",
         "subtitle": "Hier findest du {mushafs} mit ihren Originalseiten, {books} zu Tafsir, Qira'at, Koranwissenschaften und Übersetzung und Rezitationen von {tartilReciters}.",
         "free": "Kostenlos und ohne Werbung",
         "cta": "App herunterladen",

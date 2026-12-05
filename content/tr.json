@@ -1,7 +1,7 @@
 {
     "$schema": "./schemas/content.schema.json",
     "meta": {
-        "title": "Kur'an Hafızı: Mushafınızda okuyun, âlimlerin sözleriyle tedebbür edin — Wursha",
+        "title": "Kur'an Hafızı — Wursha",
         "description": "Wursha'dan Kur'an Hafızı: asıl sayfalarıyla {mushafs}; tefsir, kıraat, Kur'an ilimleri ve mealde {books}; {tartilReciters}den tilavetler, ezkâr ve Kur'an radyoları. iPhone, iPad, Android, Mac, Windows ve Linux için ücretsiz ve reklamsız."
     },
     "brand": "Wursha",
@@ -107,7 +107,6 @@
         }
     },
     "hero": {
-        "title": "Mushafınızda okuyun, *âlimlerin sözleriyle tedebbür edin*",
         "subtitle": "Asıl sayfalarıyla {mushafs}; tefsir, kıraat, Kur'an ilimleri ve mealde {books}; {tartilReciters}den tilavetler bir arada.",
         "free": "Ücretsiz ve reklamsız",
         "cta": "Uygulamayı indir",

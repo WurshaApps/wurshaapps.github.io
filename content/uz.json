@@ -1,7 +1,7 @@
 {
     "$schema": "./schemas/content.schema.json",
     "meta": {
-        "title": "Hamil Al-Quran: Mushafingizda oʻqing, olimlar soʻzlari bilan tadabbur qiling — Wursha",
+        "title": "Hamil Al-Quran — Wursha",
         "description": "Wursha’dan Hamil Al-Quran ilovasi: asl sahifalari bilan {mushafs}; tafsir, qiroat, Qurʼon ilmlari va tarjima boʻyicha {books}; {tartilReciters} tilovatlari, azkor va Qurʼon radiolari. iPhone, iPad, Android, Mac, Windows va Linux uchun bepul va reklamasiz."
     },
     "brand": "Wursha",
@@ -107,7 +107,6 @@
         }
     },
     "hero": {
-        "title": "Mushafingizda oʻqing, *olimlar soʻzlari bilan tadabbur qiling*",
         "subtitle": "Asl sahifalari bilan {mushafs}; tafsir, qiroat, Qurʼon ilmlari va tarjima boʻyicha {books}; {tartilReciters} tilovatlari, hammasi bir joyda.",
         "free": "Bepul va reklamasiz",
         "cta": "Ilovani yuklab olish",

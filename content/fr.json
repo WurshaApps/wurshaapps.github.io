@@ -1,7 +1,7 @@
 {
     "$schema": "./schemas/content.schema.json",
     "meta": {
-        "title": "Quran Holder : le Coran dans votre Mushaf, éclairé par les savants — Wursha",
+        "title": "Quran Holder — Wursha",
         "description": "L'application Quran Holder de Wursha : {mushafs} avec leurs pages originales, {books} de tafsir, de qira'at, de sciences du Coran et de traduction, les récitations de {tartilReciters}, les adhkar et les radios du Coran. Gratuite et sans publicité sur iPhone, iPad, Android, Mac, Windows et Linux."
     },
     "brand": "Wursha",
@@ -107,7 +107,6 @@
         }
     },
     "hero": {
-        "title": "Le Coran dans votre Mushaf, *éclairé par les paroles des savants*",
         "subtitle": "Vous y trouverez {mushafs} avec leurs pages originales, {books} de tafsir, de qira'at, de sciences du Coran et de traduction, et les récitations de {tartilReciters}.",
         "free": "Gratuit et sans publicité",
         "cta": "Télécharger l'application",

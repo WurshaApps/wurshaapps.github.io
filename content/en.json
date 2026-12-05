@@ -1,7 +1,7 @@
 {
     "$schema": "./schemas/content.schema.json",
     "meta": {
-        "title": "Quran Holder: recite from your Mushaf, reflect with the scholars — Wursha",
+        "title": "Quran Holder — Wursha",
         "description": "Quran Holder by Wursha: {mushafs} with their original pages, {books} of tafsir, qira'at, Quran sciences and translation, recitations by {tartilReciters}, adhkar and Quran radio. Free, with no ads, for iPhone, iPad, Android, Mac, Windows and Linux."
     },
     "brand": "Wursha",
@@ -107,7 +107,6 @@
         }
     },
     "hero": {
-        "title": "Recite from your Mushaf, *reflect with the words of the scholars*",
         "subtitle": "{mushafs} with their original pages, {books} of tafsir, qira'at, Quran sciences and translation, and recitations by {tartilReciters}, all in one app.",
         "free": "Free, with no ads",
         "cta": "Download the app",
