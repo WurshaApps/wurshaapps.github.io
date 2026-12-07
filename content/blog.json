@@ -7,12 +7,12 @@
             "date": "2026-12-07",
             "text": {
                 "en": {
-                    "title": "The Mushafs of Morocco and Algeria, new Tartil recordings, and the meanings of the Quran in 66 languages",
+                    "title": "From Morocco and Algeria to the languages of the world: big additions to Quran Holder",
                     "author": {
                         "name": "Muhamad Assar",
                         "role": "Wursha Digital Apps"
                     },
-                    "summary": "New in Quran Holder since version 39.1, with no app update needed: two Warsh Mushafs from Morocco and Algeria, 56 new recordings in Tartil in 16 riwayat, and translations of the meanings of the Quran in 66 languages, to read, to hear in Tartil and on the radio.",
+                    "summary": "Over the past few days we have been expanding the app's library: two new Mushafs from Morocco and Algeria, 56 recitations in Tartil, and the meanings of the Quran in 66 languages. All of it reaches you with no app update.",
                     "image": {
                         "src": "blog/catalog-2026-12/00-cover.webp",
                         "alt": "The Mushafs of Morocco and Algeria: the Fatiha page of Al-Mushaf al-Muhammadi and of the Mushaf of Algeria (Arabic)"
@@ -46,12 +46,12 @@
                             "title": "🎧 New recitations in Tartil",
                             "intro": "56 new recordings by 36 reciters and imams, in 16 riwayat:",
                             "items": [
-                                "Sheikh Muftah Al-Sultani in eleven riwayat, among them Hafs with sakt via the Tayyiba, Idris from Khalaf al-Ashir, Hisham, Ruways and Rawh",
-                                "Taraweeh and Qiyam prayers by the imams of Al-Masjid Al-Haram and Al-Masjid An-Nabawi, from several years",
-                                "Warsh recitations by reciters from Morocco and Algeria, among them Abdelkabir Al-Hadidi, Mohammed Al-Kantaoui, Mohamed Mekatli Al-Ibrahimi and Riad Ait Hamou",
-                                "Recitations in the riwayat of Shu'ba, Qalon, Al-Bazzi, Al-Duri, Ibn Dhakwan and Abu Al-Harith",
-                                "Hafs reciters including Mahmoud Khalil Al-Husary (with qasr al-munfasil, and the teaching Mushaf), Kamil Al-Fishni, Mahmoud Al-Shimi and Abdul Razzaq Al-Dulaimi",
-                                "More recordings by well-known reciters: Mishary Alafasy's California khatma, Maher Al-Muaiqly's King Fahd Complex edition, and Al-Muhaisni's 1432 AH recording"
+                                "Muftah Al-Sultani in eleven riwayat: Hafs with sakt, Warsh, Al-Bazzi, Qunbul, Al-Susi, Hisham, Khalaf, Abu Al-Harith, Idris, Ruways and Rawh",
+                                "Taraweeh and Qiyam: the imams of Al-Masjid Al-Haram and Al-Masjid An-Nabawi, from several years",
+                                "Hafs: Mahmoud Khalil Al-Husary, Abdul Razzaq Al-Dulaimi, Kamil Al-Fishni, Mahmoud Al-Shimi, Shawqi Abdul Sadiq, Osama Abu Zaid, Ahmed Al-Misbahi, Abdullah Taha Serbel, Ahmed Al-Haddad, Aziz Alili, Jazza Al-Suwailih, Yahya Al-Hulaili, Basel Al-Rawi, Muhammad Suleiman Patel, Mishary Alafasy, Maher Al-Muaiqly, Muhammad Abdul Karim, Muhammad Al-Muhaisni",
+                                "Warsh: Mohamed Mekatli Al-Ibrahimi, Riad Ait Hamou, Abdelkabir Al-Hadidi, Mohammed Al-Kantaoui, Abdelali Anoun, Hassan Saleh, Al-Tazi Mohammed Chahboun, Moussa Bilal",
+                                "Shu'ba: Yasser Al-Qurashi, Fouad Al-Khamri, Youssef bin Nouh, Mahmoud Al-Shimi",
+                                "Other riwayat: Ahmed Al-Hadi Al-Alem (Qalon), Abdul Rashid Sufi (Al-Duri and Abu Al-Harith), Magdi Al-Beltagi (Ibn Dhakwan), Muhammad Awad Al-Harbawi (Al-Duri from Al-Kisai), Youssef bin Nouh (Al-Bazzi)"
                             ],
                             "image": {
                                 "src": "blog/catalog-2026-12/03-tartil.webp",
@@ -79,12 +79,12 @@
                     ]
                 },
                 "ar": {
-                    "title": "مصحفا المغرب والجزائر، وتلاوات جديدة في «ترتيل»، ومعاني القرآن بـ66 لغة",
+                    "title": "من المغرب والجزائر إلى لغات العالم: إضافات كبيرة في «حامل القرآن»",
                     "author": {
                         "name": "محمد عصر",
                         "role": "الورشة الرقمية للتطبيقات"
                     },
-                    "summary": "جديد «حامل القرآن» منذ الإصدار 39.1، ويصلك دون تحديث التطبيق: مصحفان برواية ورش من المغرب والجزائر، و56 تسجيلًا جديدًا في «ترتيل» بـ16 رواية، وترجمات لمعاني القرآن الكريم بـ66 لغة، مقروءةً ومسموعةً في «ترتيل» و«الراديو».",
+                    "summary": "عملنا خلال الأيام الماضية على توسيع مكتبة التطبيق، فأضفنا مصحفين جديدين من المغرب والجزائر، و56 تلاوة في «ترتيل»، ومعاني القرآن الكريم بـ66 لغة. وتصلكم كلها دون تحديث التطبيق.",
                     "image": {
                         "src": "blog/catalog-2026-12/00-cover.webp",
                         "alt": "مصحفا المغرب والجزائر: صفحة الفاتحة من المصحف المحمدي ومن مصحف الجزائر"
@@ -118,12 +118,12 @@
                             "title": "🎧 تلاوات جديدة في «ترتيل»",
                             "intro": "56 تسجيلًا جديدًا لـ36 قارئًا وإمامًا، بـ16 رواية:",
                             "items": [
-                                "الشيخ مفتاح السلطني بإحدى عشرة رواية، منها: حفص بالسكت من طريق الطيبة، وإدريس عن خلف العاشر، وهشام، ورويس، وروح",
-                                "صلاة التراويح والقيام لأئمة المسجد الحرام والمسجد النبوي في عدة أعوام",
-                                "تلاوات برواية ورش لقرّاء من المغرب والجزائر، منهم: عبد الكبير الحديدي، ومحمد الكنتاوي، ومحمد مقاتلي الإبراهيمي، ورياض آيت حمو",
-                                "تلاوات بروايات شعبة وقالون والبزي والدوري وابن ذكوان وأبي الحارث",
-                                "ومن قرّاء حفص: محمود خليل الحصري (مرتل بقصر المنفصل، والمصحف المعلم)، وكامل جاب الله الفشني، ومحمود الشيمي، وعبد الرزاق الدليمي",
-                                "وتسجيلات أخرى لقرّاء معروفين: ختمة كاليفورنيا لمشاري العفاسي، ونسخة مجمع الملك فهد لماهر المعيقلي، وتسجيل المحيسني عام 1432هـ"
+                                "مفتاح السلطني بإحدى عشرة رواية: حفص بالسكت، وورش، والبزي، وقنبل، والسوسي، وهشام، وخلف، وأبو الحارث، وإدريس، ورويس، وروح",
+                                "التراويح والقيام: أئمة المسجد الحرام والمسجد النبوي في عدة أعوام",
+                                "حفص: محمود خليل الحصري، عبد الرزاق الدليمي، كامل جاب الله الفشني، محمود الشيمي، شوقي عبد الصادق، أسامة أبو زيد، أحمد المصباحي، عبد الله طه سربل، أحمد الحداد، عزيز عليلي، جزاع الصويلح، يحيى الحليلي، باسل الراوي، محمد سليمان باتل، مشاري العفاسي، ماهر المعيقلي، محمد عبد الكريم، محمد المحيسني",
+                                "ورش: محمد مقاتلي الإبراهيمي، رياض آيت حمو، عبد الكبير الحديدي، محمد الكنتاوي، عبد العلي أعنون، حسن صالح، التازي محمد شهبون، موسى بلال",
+                                "شعبة: ياسر القرشي، فؤاد الخامري، يوسف بن نوح، محمود الشيمي",
+                                "روايات أخرى: أحمد الهادي العالم (قالون)، عبد الرشيد صوفي (الدوري وأبو الحارث)، مجدي البلتاجي (ابن ذكوان)، محمد عوض الحرباوي (الدوري عن الكسائي)، يوسف بن نوح (البزي)"
                             ],
                             "image": {
                                 "src": "blog/catalog-2026-12/03-tartil.webp",
