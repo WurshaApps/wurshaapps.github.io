@@ -19,11 +19,16 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const APP_STORE_PROVIDER_TOKEN = '119253327'; // as in src/app/shared/catalog.ts
 
 export const LINKS = [
-    { slug: 'madina', name: 'حَامِلُ القُرْآنِ: مصحف المدينة', play: 'apps.wursha.quran_madina', appStore: 'id1436371392', ios: 'apps.wursha.quran-madina' },
-    { slug: 'shmrly', name: 'حَامِلُ القُرْآنِ: مصحف الشمرلي', play: 'apps.wursha.mosshfshmrly', appStore: 'id1434342823', ios: 'apps.wursha.quran-shmrly' },
-    { slug: 'tjwid', name: 'حَامِلُ القُرْآنِ: مصحف التجويد', play: 'apps.wursha.quran_tjwid', appStore: 'id1509386930', ios: 'apps.wursha.quran-tjwid' },
-    { slug: 'warsh', name: 'حَامِلُ القُرْآنِ: مصحف ورش', play: 'apps.wursha.quran_warsh', appStore: 'id1436361790', ios: 'apps.wursha.quran-warsh' },
-    { slug: 'qalon', name: 'حَامِلُ القُرْآنِ: مصحف قالون', play: 'apps.wursha.quran_qalon', appStore: 'id1437326658', ios: 'apps.wursha.quran-qalon' },
+    { slug: 'madina', name: 'حَامِلُ القُرْآنِ: مصحف المدينة', play: 'apps.wursha.quran_madina', appStore: 'id1436371392', ios: 'apps.wursha.quran-madina',
+        playSigning: '24:54:7D:CA:12:9C:0D:5C:C8:56:B4:D4:20:0B:0B:E7:ED:3B:D7:0C:46:39:F9:D4:F4:6B:FB:70:DB:BB:F5:ED' },
+    { slug: 'shmrly', name: 'حَامِلُ القُرْآنِ: مصحف الشمرلي', play: 'apps.wursha.mosshfshmrly', appStore: 'id1434342823', ios: 'apps.wursha.quran-shmrly',
+        playSigning: '74:30:F0:BA:1F:92:B7:72:14:FF:1A:75:17:79:D5:7D:33:E5:02:C0:AD:94:85:2B:B8:94:DB:1D:FA:FC:5D:8D' },
+    { slug: 'tjwid', name: 'حَامِلُ القُرْآنِ: مصحف التجويد', play: 'apps.wursha.quran_tjwid', appStore: 'id1509386930', ios: 'apps.wursha.quran-tjwid',
+        playSigning: 'C3:95:11:E1:42:57:94:FA:CB:E0:B6:2C:FF:31:CC:F1:B9:E9:0F:11:B0:9F:95:E8:EE:9E:21:BF:82:39:37:BD' },
+    { slug: 'warsh', name: 'حَامِلُ القُرْآنِ: مصحف ورش', play: 'apps.wursha.quran_warsh', appStore: 'id1436361790', ios: 'apps.wursha.quran-warsh',
+        playSigning: 'FF:ED:E8:CB:85:12:95:65:4C:FF:1E:3B:85:C8:10:38:3A:DC:43:2C:D0:8E:E8:49:1D:EA:FC:2D:BB:E7:CD:9B' },
+    { slug: 'qalon', name: 'حَامِلُ القُرْآنِ: مصحف قالون', play: 'apps.wursha.quran_qalon', appStore: 'id1437326658', ios: 'apps.wursha.quran-qalon',
+        playSigning: '08:8C:8C:BC:DA:EE:AB:40:78:FF:B8:29:F8:11:DD:6C:71:42:EA:3E:1A:EF:D0:AE:29:AD:AC:D1:FC:BA:E6:C0' },
     { slug: 'hafs', name: 'حَامِلُ القُرْآنِ: مصحف حفص', play: 'apps.wursha.quran_hafs', appStore: 'id1548150589' },
 ];
 
@@ -78,10 +83,11 @@ function page({ slug, name, play, appStore }) {
 `;
 }
 
-// The apps' signing: the Apple team, and the SHA-256 of the Android key the apps reach readers with. Play App
-// Signing re-signs the AAB: its app signing key (Play Console → App integrity) must be listed too if it differs.
+// The apps' signing: the Apple team; for Android, Play's app signing key of each app (`playSigning`, Play App Signing
+// re-signs the AAB: Play Console → Test and release → App integrity, or the Play Developer API's generatedApks) and
+// the upload key that signs local and side-loaded builds.
 const APPLE_TEAM_ID = '2SN69SQ284';
-const ANDROID_CERTS = ['C9:5C:CC:72:FA:2C:8E:44:D1:A2:E4:39:E9:D9:74:1E:4A:F4:31:41:A0:B1:10:7E:30:17:EE:FD:F1:A4:4C:23'];
+const UPLOAD_CERT = 'C9:5C:CC:72:FA:2C:8E:44:D1:A2:E4:39:E9:D9:74:1E:4A:F4:31:41:A0:B1:10:7E:30:17:EE:FD:F1:A4:4C:23';
 
 function appleAppSiteAssociation() {
     const details = LINKS.filter((l) => l.ios).map((l) => ({
@@ -92,9 +98,9 @@ function appleAppSiteAssociation() {
 }
 
 function assetLinks() {
-    const statements = LINKS.filter((l) => l.ios).map((l) => ({
+    const statements = LINKS.filter((l) => l.ios && l.playSigning).map((l) => ({
         relation: ['delegate_permission/common.handle_all_urls'],
-        target: { namespace: 'android_app', package_name: l.play, sha256_cert_fingerprints: ANDROID_CERTS },
+        target: { namespace: 'android_app', package_name: l.play, sha256_cert_fingerprints: [l.playSigning, UPLOAD_CERT] },
     }));
     return `${JSON.stringify(statements, null, 2)}\n`;
 }

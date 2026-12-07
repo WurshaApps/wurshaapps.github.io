@@ -35,9 +35,10 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
   Shipped apps carry these addresses: never rename or remove one.
 - App links: any address under a short link, `/<slug>/<kind>/<args>` (a shared topic is `/madina/topic/t0012`),
   opens that edition's app where it is installed (app repo SPEC.md §17.1.13). `npm run short-links` also writes
-  `public/.well-known/apple-app-site-association` and `assetlinks.json` from the table (editions with an `ios` id;
-  the Apple team and the Android key fingerprints are at the end of the script); the Pages workflow uploads hidden
-  files for them. Without the app the address is unknown, and `404.html` sends `/<slug>/…` on to `/<slug>/`.
+  `public/.well-known/apple-app-site-association` and `assetlinks.json` from the table: editions with an `ios` id,
+  each with `playSigning`, Play's app signing key of that app; the Apple team and the upload key follow the table.
+  The Pages workflow uploads hidden files for them. Without the app the address is unknown, and `404.html` sends
+  `/<slug>/…` on to `/<slug>/`.
 - Visitor numbers, with no cookies or IDs:
   App Store and Play links carry a `wursha.com-<lang>` campaign tag (`storeUrl()` in
   `src/app/shared/catalog.ts`), read in App Store Connect (App Analytics → Campaigns) and Play Console
