@@ -33,6 +33,11 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
   `npm run short-links` from the table in `scripts/short-links.mjs`) are what the apps put in shared text. Each sends
   Android to Google Play, iPhone/iPad/Mac to the App Store (both tagged `share-<slug>`) and anything else to `/`.
   Shipped apps carry these addresses: never rename or remove one.
+- App links: any address under a short link, `/<slug>/<kind>/<args>` (a shared topic is `/madina/topic/t0012`),
+  opens that edition's app where it is installed (app repo SPEC.md §17.1.13). `npm run short-links` also writes
+  `public/.well-known/apple-app-site-association` and `assetlinks.json` from the table (editions with an `ios` id;
+  the Apple team and the Android key fingerprints are at the end of the script); the Pages workflow uploads hidden
+  files for them. Without the app the address is unknown, and `404.html` sends `/<slug>/…` on to `/<slug>/`.
 - Visitor numbers, with no cookies or IDs:
   App Store and Play links carry a `wursha.com-<lang>` campaign tag (`storeUrl()` in
   `src/app/shared/catalog.ts`), read in App Store Connect (App Analytics → Campaigns) and Play Console
@@ -47,6 +52,7 @@ to static pages, deployed to GitHub Pages by `.github/workflows/node.js.yml` on 
   page a `Book` with its author. Only facts the page shows: never add ratings or review counts the page doesn't display.
 - `404.html` is the prerendered `/404` route (`src/app/not-found/`), text in the `notFound` block. GitHub Pages serves
   it, with status 404, for any unknown address; it is Arabic, carries `noindex` and no canonical link.
+  `scripts/seo-files.mjs` puts a script first in its head that sends an app link (`/<slug>/…`) to its short link.
 - All copy lives in `content/` — see `content/README.md`. Design and copy rules: `specs/website-redesign.md`.
 
 ## Commands

@@ -6,18 +6,24 @@
 // App Store Connect (App Analytics → Campaigns) and Play Console (acquisition by UTM).
 // The slugs are frozen: shipped apps carry them. Add editions, never rename one.
 // Run `npm run short-links` after editing the table, and commit the pages.
+//
+// It also writes the app links (the app repo's SPEC.md §17.1.13): any address under an edition's short link,
+// https://wursha.com/<slug>/<kind>/<args>, opens that edition's app where it is installed (a shared topic is
+// /<slug>/topic/t0012). Each edition with an `ios` bundle id claims its own path in
+// public/.well-known/apple-app-site-association and public/.well-known/assetlinks.json; without the app, the
+// address is unknown here and 404.html sends it on to the short link (scripts/seo-files.mjs).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const APP_STORE_PROVIDER_TOKEN = '119253327'; // as in src/app/shared/catalog.ts
 
-const LINKS = [
-    { slug: 'madina', name: 'حَامِلُ القُرْآنِ: مصحف المدينة', play: 'apps.wursha.quran_madina', appStore: 'id1436371392' },
-    { slug: 'shmrly', name: 'حَامِلُ القُرْآنِ: مصحف الشمرلي', play: 'apps.wursha.mosshfshmrly', appStore: 'id1434342823' },
-    { slug: 'tjwid', name: 'حَامِلُ القُرْآنِ: مصحف التجويد', play: 'apps.wursha.quran_tjwid', appStore: 'id1509386930' },
-    { slug: 'warsh', name: 'حَامِلُ القُرْآنِ: مصحف ورش', play: 'apps.wursha.quran_warsh', appStore: 'id1436361790' },
-    { slug: 'qalon', name: 'حَامِلُ القُرْآنِ: مصحف قالون', play: 'apps.wursha.quran_qalon', appStore: 'id1437326658' },
+export const LINKS = [
+    { slug: 'madina', name: 'حَامِلُ القُرْآنِ: مصحف المدينة', play: 'apps.wursha.quran_madina', appStore: 'id1436371392', ios: 'apps.wursha.quran-madina' },
+    { slug: 'shmrly', name: 'حَامِلُ القُرْآنِ: مصحف الشمرلي', play: 'apps.wursha.mosshfshmrly', appStore: 'id1434342823', ios: 'apps.wursha.quran-shmrly' },
+    { slug: 'tjwid', name: 'حَامِلُ القُرْآنِ: مصحف التجويد', play: 'apps.wursha.quran_tjwid', appStore: 'id1509386930', ios: 'apps.wursha.quran-tjwid' },
+    { slug: 'warsh', name: 'حَامِلُ القُرْآنِ: مصحف ورش', play: 'apps.wursha.quran_warsh', appStore: 'id1436361790', ios: 'apps.wursha.quran-warsh' },
+    { slug: 'qalon', name: 'حَامِلُ القُرْآنِ: مصحف قالون', play: 'apps.wursha.quran_qalon', appStore: 'id1437326658', ios: 'apps.wursha.quran-qalon' },
     { slug: 'hafs', name: 'حَامِلُ القُرْآنِ: مصحف حفص', play: 'apps.wursha.quran_hafs', appStore: 'id1548150589' },
 ];
 
@@ -72,9 +78,35 @@ function page({ slug, name, play, appStore }) {
 `;
 }
 
-const publicDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
-for (const link of LINKS) {
-    mkdirSync(join(publicDir, link.slug), { recursive: true });
-    writeFileSync(join(publicDir, link.slug, 'index.html'), page(link));
+// The apps' signing: the Apple team, and the SHA-256 of the Android key the apps reach readers with. Play App
+// Signing re-signs the AAB: its app signing key (Play Console → App integrity) must be listed too if it differs.
+const APPLE_TEAM_ID = '2SN69SQ284';
+const ANDROID_CERTS = ['C9:5C:CC:72:FA:2C:8E:44:D1:A2:E4:39:E9:D9:74:1E:4A:F4:31:41:A0:B1:10:7E:30:17:EE:FD:F1:A4:4C:23'];
+
+function appleAppSiteAssociation() {
+    const details = LINKS.filter((l) => l.ios).map((l) => ({
+        appIDs: [`${APPLE_TEAM_ID}.${l.ios}`],
+        components: [{ '/': `/${l.slug}/*`, comment: `${l.slug}: topics and later app links` }],
+    }));
+    return `${JSON.stringify({ applinks: { details } }, null, 2)}\n`;
 }
-console.log(`Wrote ${LINKS.map((l) => `/${l.slug}`).join(' ')}`);
+
+function assetLinks() {
+    const statements = LINKS.filter((l) => l.ios).map((l) => ({
+        relation: ['delegate_permission/common.handle_all_urls'],
+        target: { namespace: 'android_app', package_name: l.play, sha256_cert_fingerprints: ANDROID_CERTS },
+    }));
+    return `${JSON.stringify(statements, null, 2)}\n`;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    const publicDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
+    for (const link of LINKS) {
+        mkdirSync(join(publicDir, link.slug), { recursive: true });
+        writeFileSync(join(publicDir, link.slug, 'index.html'), page(link));
+    }
+    mkdirSync(join(publicDir, '.well-known'), { recursive: true });
+    writeFileSync(join(publicDir, '.well-known', 'apple-app-site-association'), appleAppSiteAssociation());
+    writeFileSync(join(publicDir, '.well-known', 'assetlinks.json'), assetLinks());
+    console.log(`Wrote ${LINKS.map((l) => `/${l.slug}`).join(' ')} and the app links in /.well-known`);
+}

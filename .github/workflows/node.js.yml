@@ -58,6 +58,8 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: "dist/wdc/browser"
+          # public/.well-known: the app links' apple-app-site-association and assetlinks.json (scripts/short-links.mjs).
+          include-hidden-files: true
 
   # Its own job, as in GitHub's Pages template: deploying in the build job, a second after the upload, often finds no
   # "github-pages" artifact yet ("No artifacts named github-pages were found").

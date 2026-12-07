@@ -1,0 +1,62 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "apps.wursha.quran_madina",
+      "sha256_cert_fingerprints": [
+        "C9:5C:CC:72:FA:2C:8E:44:D1:A2:E4:39:E9:D9:74:1E:4A:F4:31:41:A0:B1:10:7E:30:17:EE:FD:F1:A4:4C:23"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "apps.wursha.mosshfshmrly",
+      "sha256_cert_fingerprints": [
+        "C9:5C:CC:72:FA:2C:8E:44:D1:A2:E4:39:E9:D9:74:1E:4A:F4:31:41:A0:B1:10:7E:30:17:EE:FD:F1:A4:4C:23"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "apps.wursha.quran_tjwid",
+      "sha256_cert_fingerprints": [
+        "C9:5C:CC:72:FA:2C:8E:44:D1:A2:E4:39:E9:D9:74:1E:4A:F4:31:41:A0:B1:10:7E:30:17:EE:FD:F1:A4:4C:23"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "apps.wursha.quran_warsh",
+      "sha256_cert_fingerprints": [
+        "C9:5C:CC:72:FA:2C:8E:44:D1:A2:E4:39:E9:D9:74:1E:4A:F4:31:41:A0:B1:10:7E:30:17:EE:FD:F1:A4:4C:23"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "apps.wursha.quran_qalon",
+      "sha256_cert_fingerprints": [
+        "C9:5C:CC:72:FA:2C:8E:44:D1:A2:E4:39:E9:D9:74:1E:4A:F4:31:41:A0:B1:10:7E:30:17:EE:FD:F1:A4:4C:23"
+      ]
+    }
+  }
+]

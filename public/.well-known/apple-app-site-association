@@ -1,0 +1,61 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "2SN69SQ284.apps.wursha.quran-madina"
+        ],
+        "components": [
+          {
+            "/": "/madina/*",
+            "comment": "madina: topics and later app links"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "2SN69SQ284.apps.wursha.quran-shmrly"
+        ],
+        "components": [
+          {
+            "/": "/shmrly/*",
+            "comment": "shmrly: topics and later app links"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "2SN69SQ284.apps.wursha.quran-tjwid"
+        ],
+        "components": [
+          {
+            "/": "/tjwid/*",
+            "comment": "tjwid: topics and later app links"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "2SN69SQ284.apps.wursha.quran-warsh"
+        ],
+        "components": [
+          {
+            "/": "/warsh/*",
+            "comment": "warsh: topics and later app links"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "2SN69SQ284.apps.wursha.quran-qalon"
+        ],
+        "components": [
+          {
+            "/": "/qalon/*",
+            "comment": "qalon: topics and later app links"
+          }
+        ]
+      }
+    ]
+  }
+}
