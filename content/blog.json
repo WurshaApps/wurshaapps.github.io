@@ -2,6 +2,157 @@
     "$schema": "./schemas/blog.schema.json",
     "posts": [
         {
+            "slug": "catalog-2026-12",
+            "version": "39.1.0",
+            "date": "2026-12-07",
+            "text": {
+                "en": {
+                    "title": "The Mushafs of Morocco and Algeria, new Tartil recordings, and the meanings of the Quran in 66 languages",
+                    "author": {
+                        "name": "Muhamad Assar",
+                        "role": "Wursha Digital Apps"
+                    },
+                    "summary": "New in Quran Holder since version 39.1, with no app update needed: two Warsh Mushafs from Morocco and Algeria, 56 new recordings in Tartil in 16 riwayat, and translations of the meanings of the Quran in 66 languages, to read, to hear in Tartil and on the radio.",
+                    "image": {
+                        "src": "blog/catalog-2026-12/00-cover.webp",
+                        "alt": "The Mushafs of Morocco and Algeria: the Fatiha page of Al-Mushaf al-Muhammadi and of the Mushaf of Algeria (Arabic)"
+                    },
+                    "sections": [
+                        {
+                            "title": "📖 Al-Mushaf al-Muhammadi (Morocco)",
+                            "intro": "Two Mushafs in the riwaya of Warsh from Nafi via al-Azraq, in the Quran Holder and Warsh apps, for version 39 and later. The first comes from the Mohammed VI Foundation for the Publication of the Holy Quran.",
+                            "items": [
+                                "Maghribi script",
+                                "638 pages"
+                            ],
+                            "image": {
+                                "src": "blog/catalog-2026-12/01-mohammadi.webp",
+                                "alt": "The Fatiha page of Al-Mushaf al-Muhammadi, Warsh from Nafi in Maghribi script, 638 pages (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "📖 The Mushaf of Algeria",
+                            "intro": "Published by the Algerian Ministry of Religious Affairs and Endowments.",
+                            "items": [
+                                "Written by Ibrahim Bouguendoura",
+                                "705 pages"
+                            ],
+                            "image": {
+                                "src": "blog/catalog-2026-12/02-jazair.webp",
+                                "alt": "The Fatiha page of the Mushaf of Algeria, Warsh from Nafi, written by Ibrahim Bouguendoura, 705 pages (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "🎧 New recitations in Tartil",
+                            "intro": "56 new recordings by 36 reciters and imams, in 16 riwayat:",
+                            "items": [
+                                "Sheikh Muftah Al-Sultani in eleven riwayat, among them Hafs with sakt via the Tayyiba, Idris from Khalaf al-Ashir, Hisham, Ruways and Rawh",
+                                "Taraweeh and Qiyam prayers by the imams of Al-Masjid Al-Haram and Al-Masjid An-Nabawi, from several years",
+                                "Warsh recitations by reciters from Morocco and Algeria, among them Abdelkabir Al-Hadidi, Mohammed Al-Kantaoui, Mohamed Mekatli Al-Ibrahimi and Riad Ait Hamou",
+                                "Recitations in the riwayat of Shu'ba, Qalon, Al-Bazzi, Al-Duri, Ibn Dhakwan and Abu Al-Harith",
+                                "Hafs reciters including Mahmoud Khalil Al-Husary (with qasr al-munfasil, and the teaching Mushaf), Kamil Al-Fishni, Mahmoud Al-Shimi and Abdul Razzaq Al-Dulaimi",
+                                "More recordings by well-known reciters: Mishary Alafasy's California khatma, Maher Al-Muaiqly's King Fahd Complex edition, and Al-Muhaisni's 1432 AH recording"
+                            ],
+                            "image": {
+                                "src": "blog/catalog-2026-12/03-tartil.webp",
+                                "alt": "New recitations in Tartil: 56 recordings, 36 reciters and imams, 16 riwayat (Arabic)"
+                            }
+                        },
+                        {
+                            "title": "🌍 The meanings of the Quran in 66 languages",
+                            "intro": "Muslims recite the Quran in one language, but many need to understand its meanings in their own. Quran Holder now has translations of the meanings of the Quran in 66 languages, to read or to hear:",
+                            "items": [
+                                "88 written translations in 60 languages",
+                                "22 recorded translations in Tartil, in 15 languages: hear the recitation and its meaning",
+                                "42 radio stations for the translation of the meanings, on the air around the clock"
+                            ],
+                            "image": {
+                                "src": "blog/catalog-2026-12/04-languages.webp",
+                                "alt": "The meanings of the Quran in 66 languages: 88 written translations, 22 recorded in Tartil and 42 radio stations, with every language named in its own script"
+                            }
+                        },
+                        {
+                            "title": "🗣️ The languages",
+                            "intro": "English, French, Spanish, Portuguese, Italian, German, Dutch, Swedish, Greek, Hungarian, Romanian, Albanian, Bosnian, Croatian, Serbian, Macedonian, Lithuanian, Russian, Turkish, Azerbaijani, Uzbek, Kyrgyz, Tajik, Uyghur, Persian, Kurdish, Pashto, Urdu, Kashmiri, Hindi, Bengali, Assamese, Punjabi, Gujarati, Tamil, Telugu, Kannada, Malayalam, Sinhala, Chinese, Japanese, Korean, Thai, Khmer, Vietnamese, Indonesian, Malay, Tagalog, Bisaya (Cebuano), Maguindanao, Swahili, Somali, Amharic, Oromo, Afar, Hausa, Yoruba, Akan, Fulani, Mooré, N'Ko, Lingala, Kinyarwanda, Kirundi, Georgian and Kabyle (Amazigh). If you have a friend who does not speak Arabic, share Quran Holder with them so they can read and hear the meanings of the Quran in their own language.",
+                            "items": []
+                        }
+                    ]
+                },
+                "ar": {
+                    "title": "مصحفا المغرب والجزائر، وتلاوات جديدة في «ترتيل»، ومعاني القرآن بـ66 لغة",
+                    "author": {
+                        "name": "محمد عصر",
+                        "role": "الورشة الرقمية للتطبيقات"
+                    },
+                    "summary": "جديد «حامل القرآن» منذ الإصدار 39.1، ويصلك دون تحديث التطبيق: مصحفان برواية ورش من المغرب والجزائر، و56 تسجيلًا جديدًا في «ترتيل» بـ16 رواية، وترجمات لمعاني القرآن الكريم بـ66 لغة، مقروءةً ومسموعةً في «ترتيل» و«الراديو».",
+                    "image": {
+                        "src": "blog/catalog-2026-12/00-cover.webp",
+                        "alt": "مصحفا المغرب والجزائر: صفحة الفاتحة من المصحف المحمدي ومن مصحف الجزائر"
+                    },
+                    "sections": [
+                        {
+                            "title": "📖 المصحف المحمدي",
+                            "intro": "أضفنا مصحفين برواية ورش عن نافع من طريق الأزرق، تجدهما في تطبيقَي «حامل القرآن» و«ورش»، ويحتاجان الإصدار 39 أو أحدث. أولهما «المصحف المحمدي» من إصدار مؤسسة محمد السادس لنشر المصحف الشريف بالمملكة المغربية.",
+                            "items": [
+                                "بالخط المغربي",
+                                "في 638 صفحة"
+                            ],
+                            "image": {
+                                "src": "blog/catalog-2026-12/01-mohammadi.webp",
+                                "alt": "صفحة الفاتحة من المصحف المحمدي، برواية ورش عن نافع بالخط المغربي، في 638 صفحة"
+                            }
+                        },
+                        {
+                            "title": "📖 مصحف الجزائر",
+                            "intro": "من إصدار وزارة الشؤون الدينية والأوقاف بالجمهورية الجزائرية.",
+                            "items": [
+                                "بخط إبراهيم بوقندورة",
+                                "في 705 صفحات"
+                            ],
+                            "image": {
+                                "src": "blog/catalog-2026-12/02-jazair.webp",
+                                "alt": "صفحة الفاتحة من مصحف الجزائر، برواية ورش عن نافع، بخط إبراهيم بوقندورة، في 705 صفحات"
+                            }
+                        },
+                        {
+                            "title": "🎧 تلاوات جديدة في «ترتيل»",
+                            "intro": "56 تسجيلًا جديدًا لـ36 قارئًا وإمامًا، بـ16 رواية:",
+                            "items": [
+                                "الشيخ مفتاح السلطني بإحدى عشرة رواية، منها: حفص بالسكت من طريق الطيبة، وإدريس عن خلف العاشر، وهشام، ورويس، وروح",
+                                "صلاة التراويح والقيام لأئمة المسجد الحرام والمسجد النبوي في عدة أعوام",
+                                "تلاوات برواية ورش لقرّاء من المغرب والجزائر، منهم: عبد الكبير الحديدي، ومحمد الكنتاوي، ومحمد مقاتلي الإبراهيمي، ورياض آيت حمو",
+                                "تلاوات بروايات شعبة وقالون والبزي والدوري وابن ذكوان وأبي الحارث",
+                                "ومن قرّاء حفص: محمود خليل الحصري (مرتل بقصر المنفصل، والمصحف المعلم)، وكامل جاب الله الفشني، ومحمود الشيمي، وعبد الرزاق الدليمي",
+                                "وتسجيلات أخرى لقرّاء معروفين: ختمة كاليفورنيا لمشاري العفاسي، ونسخة مجمع الملك فهد لماهر المعيقلي، وتسجيل المحيسني عام 1432هـ"
+                            ],
+                            "image": {
+                                "src": "blog/catalog-2026-12/03-tartil.webp",
+                                "alt": "تلاوات جديدة في «ترتيل»: 56 تسجيلًا لـ36 قارئًا وإمامًا بـ16 رواية"
+                            }
+                        },
+                        {
+                            "title": "🌍 معاني القرآن الكريم بـ66 لغة",
+                            "intro": "يقرأ المسلمون القرآن بلغة واحدة، لكن كثيرًا منهم يحتاج إلى فهم معانيه بلغته. لذلك صار في «حامل القرآن» ترجمات لمعاني القرآن الكريم بـ66 لغة، تقرؤها أو تستمع إليها:",
+                            "items": [
+                                "88 ترجمة مكتوبة بـ60 لغة",
+                                "22 ترجمة مسموعة في «ترتيل» بـ15 لغة، تسمع فيها التلاوة ومعناها",
+                                "42 إذاعة لترجمة معاني القرآن في «الراديو»، تبثّ بلا انقطاع"
+                            ],
+                            "image": {
+                                "src": "blog/catalog-2026-12/04-languages.webp",
+                                "alt": "معاني القرآن بلغات العالم: 88 ترجمة مكتوبة، و22 مسموعة في «ترتيل»، و42 إذاعة، وكل لغة مكتوبة باسمها في لغتها"
+                            }
+                        },
+                        {
+                            "title": "🗣️ اللغات المتاحة",
+                            "intro": "الإنجليزية، الفرنسية، الإسبانية، البرتغالية، الإيطالية، الألمانية، الهولندية، السويدية، اليونانية، المجرية، الرومانية، الألبانية، البوسنية، الكرواتية، الصربية، المقدونية، الليتوانية، الروسية، التركية، الأذرية، الأوزبكية، القيرغيزية، الطاجيكية، الأويغورية، الفارسية، الكردية، البشتو، الأردية، الكشميرية، الهندية، البنغالية، الأسامية، البنجابية، الغجراتية، التاميلية، التيلوغوية، الكنادية، المليبارية، السنهالية، الصينية، اليابانية، الكورية، التايلندية، الخميرية، الفيتنامية، الإندونيسية، الملايوية، التاغالوغية، البيسايا، المجندناو، السواحلية، الصومالية، الأمهرية، الأورومية، العفرية، الهوسا، اليوروبا، الأكانية، الفُلانية، المورية، الإنكو، اللينغالا، الكينيارواندية، الكيروندية، الجورجية، الأمازيغية القبائلية. وإن كان لك أخ أو صديق لا يتكلم العربية، فشاركه «حامل القرآن» ليقرأ معاني القرآن ويسمعها بلغته.",
+                            "items": []
+                        }
+                    ]
+                }
+            }
+        },
+        {
             "slug": "v39-1",
             "version": "39.1.0",
             "date": "2026-12-03",
